@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Instructor-only: everything that isn't student-facing lives in the PRIVATE companion repo
+# TCU-DCDA/DCDA30833_instructor (cloned beside this one): session plans, build status and
+# planning notes, the approval proposal, authoring prompts, deck sources, the student-template
+# seed, and the working rules (CLAUDE.md, loaded here through a per-machine CLAUDE.local.md stub).
+# The guard workflow enforces it.
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+live_coding/
+proposal/
+templates/
+old_files/
+context/build_status.md
+context/semester_schedule.md
+context/labs_and_projects.md
+context/examples_policy.md
+context/repo_setup_instructor.md
+context/dcda30833_context.md
+context/meta_*.md
+slide_decks/*.md
+slide_decks/*.pptx
+*_quotes.md
+webgpu-and-memory-notes.md
+writ40363_borrowing_analysis.md

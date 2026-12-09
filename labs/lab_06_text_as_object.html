@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAB 6 — Text as Object — DCDA 30833</title>
+  <link rel="stylesheet" href="../assets/assignment.css">
+  <style>:root { --accent: #2f8f86; }</style>
+</head>
+<body>
+  <div class="accent-band"></div>
+  <div class="sheet">
+    <div class="crumb"><a href="../index.html">DCDA 30833</a> &nbsp;/&nbsp; Labs</div>
+    <nav class="subnav">
+      <a href="../index.html#schedule">Schedule</a>
+      <a href="../index.html#theory">Theory Sheets</a>
+      <a href="../index.html#decks">Slide Decks</a>
+      <a href="../index.html#resources">Tools &amp; Resources</a>
+    </nav>
+    <div class="content">
+<h1 id="lab-6--text-as-object">LAB 6 — Text as Object</h1>
+<p><strong>Course:</strong> DCDA 30833 — Creative Coding for the
+Humanities<br />
+<strong>Due:</strong> Week 7 (Wednesday)<br />
+<strong>Tools:</strong> p5.js<br />
+<strong>Submission:</strong> GitHub link to your sketch</p>
+<hr />
+<h2 id="purpose">Purpose</h2>
+<p>This lab treats <strong>text as visual and spatial material</strong>
+— letters and words as <em>shapes</em>, not as carriers of a
+message.</p>
+<p>You will build a sketch that uses <strong>a single word or a single
+letter</strong>, with all variation coming from how that text is placed
+in space:</p>
+<ul>
+<li>size</li>
+<li>position</li>
+<li>rotation</li>
+<li>repetition</li>
+<li>density and overlap</li>
+</ul>
+<p>By refusing to let the words <em>say</em> something, you will
+discover how much rhythm, texture, and mood emerge when type stops being
+read and starts being <strong>seen</strong>.</p>
+<p>This is the typographic counterpart to LAB 4's one-hue constraint and
+LAB 8's one-pitch constraint: one unit of text, many spatial states.</p>
+<hr />
+<h2 id="core-idea">Core Idea</h2>
+<p>You are not writing a message.</p>
+<p>You are designing a <strong>system that treats text as a
+shape</strong>.</p>
+<p>One word. Many positions, sizes, and orientations.</p>
+<p>The test: if a viewer could not read your word — if it were in a
+script they didn't know — would the piece still hold together as a
+system? If yes, the <em>form</em> is doing the work, not the
+meaning.</p>
+<hr />
+<h2 id="restrictions">Restrictions</h2>
+<p>You <strong>must use</strong>:</p>
+<ul>
+<li><code>text()</code> and <code>textSize()</code></li>
+<li>A <strong>single word or single letter</strong> (choose one and
+never add others)</li>
+<li>Spatial transformation: <code>translate()</code>,
+<code>rotate()</code>, <code>scale()</code>, loops</li>
+<li>Variation through <strong>size, position, rotation, repetition, or
+density</strong></li>
+</ul>
+<p>You <strong>may not use</strong>:</p>
+<ul>
+<li>Multiple words arranged into a phrase or sentence</li>
+<li>Anything that depends on the viewer <em>reading</em> the word to
+"work"</li>
+<li>Images or external assets</li>
+<li>Color as the main variable (keep it simple — this lab is about
+spatial form, not palette)</li>
+</ul>
+<p>If your sketch reads like a caption or a slogan, you have probably
+violated the constraint.</p>
+<hr />
+<h2
+id="suggested-system-prompts-choose-one-or-invent-your-own">Suggested
+System Prompts (Choose One or Invent Your Own)</h2>
+<ul>
+<li><strong>Letter Field:</strong> one letter repeated across a grid,
+each cell rotated or scaled by a rule.</li>
+<li><strong>Word Decay:</strong> a word repeated down the canvas,
+transformed a little more each time until it dissolves into
+texture.</li>
+<li><strong>Density Map:</strong> text size or spacing mapped to
+position, so the word thickens and thins across the canvas.</li>
+<li><strong>Orbiting Type:</strong> the letters of one word placed
+around a center and rotated over time.</li>
+<li><strong>Typographic Weather:</strong> a single word drifting and
+accumulating like particles (use controlled randomness from LAB 3).</li>
+</ul>
+<hr />
+<h2 id="starter-template">Starter Template</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> word <span class="op">=</span> <span class="st">&quot;system&quot;</span><span class="op">;</span> <span class="co">// pick ONE word — its meaning is not the point</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">setup</span>() {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">createCanvas</span>(<span class="dv">400</span><span class="op">,</span> <span class="dv">400</span>)<span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">textAlign</span>(CENTER<span class="op">,</span> CENTER)<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">noStroke</span>()<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fill</span>(<span class="dv">20</span>)<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">draw</span>() {</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">background</span>(<span class="dv">240</span>)<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> count <span class="op">=</span> <span class="dv">12</span><span class="op">;</span>            <span class="co">// how many times the word appears</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">translate</span>(width <span class="op">/</span> <span class="dv">2</span><span class="op">,</span> height <span class="op">/</span> <span class="dv">2</span>)<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> count<span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">push</span>()<span class="op">;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> angle <span class="op">=</span> (TWO_PI <span class="op">/</span> count) <span class="op">*</span> i<span class="op">;</span>   <span class="co">// spread around a circle</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rotate</span>(angle)<span class="op">;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">translate</span>(<span class="dv">0</span><span class="op">,</span> <span class="op">-</span><span class="dv">120</span>)<span class="op">;</span>                 <span class="co">// push outward from center</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">textSize</span>(<span class="fu">map</span>(i<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> count<span class="op">,</span> <span class="dv">12</span><span class="op">,</span> <span class="dv">40</span>))<span class="op">;</span> <span class="co">// size as spatial variable</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">text</span>(word<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pop</span>()<span class="op">;</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Change <code>word</code>, <code>count</code>, the transformations,
+and the mapping. Try removing <code>background()</code> for
+accumulation, or adding <code>frameCount</code> for motion.</p>
+<hr />
+<h2 id="reflection-35-sentences">Reflection (3–5 Sentences)</h2>
+<p>Answer briefly:</p>
+<ol type="1">
+<li>What happened to the word's meaning as it became shape and
+texture?</li>
+<li>Which spatial variable — size, position, rotation, repetition, or
+density — did the most work?</li>
+<li>Could a viewer who could not read the word still experience the
+system? Why or why not?</li>
+</ol>
+<hr />
+<h2 id="what-this-lab-prepares-you-for">What This Lab Prepares You
+For</h2>
+<p>Next, in <strong>LAB 7 — Prompt as Material</strong>, you will
+generate and curate text through an AI assistant, treating language
+itself as a system that pushes back.</p>
+<p>Together, these two labs build toward <strong>PROJECT 4 — Animated
+&amp; Interactive Concrete Poem</strong> (Week 8), where you will add
+<strong>motion</strong> and <strong>interaction</strong> to
+text-as-material. This lab gives you the spatial grammar of type
+<em>before</em> those new forces enter.</p>
+<hr />
+<p><em>End of LAB 6</em></p>
+    </div>
+    <div class="sheet-footer">
+      DCDA 30833 — Creative Coding for the Humanities · <a href="../index.html">Back to schedule</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Guard against instructor-only material ever being tracked in this PUBLIC student-facing repo.
+# It lives ONLY in the private TCU-DCDA/DCDA30833_instructor repo: session plans (live_coding/),
+# build status and planning notes, the approval proposal, the authoring meta-prompts, deck sources,
+# the student-template seed, and CLAUDE.md. This check makes an accidental commit fail loudly.
+name: Guard instructor-only files
+
+on: [push, pull_request]
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if instructor-only files are tracked
+        run: |
+          hits=$(git ls-files -- 'CLAUDE.md' 'CLAUDE.local.md' '.claude/*' \
+                   'live_coding/*' 'proposal/*' 'templates/*' 'old_files/*' \
+                   'context/build_status.md' 'context/semester_schedule.md' \
+                   'context/labs_and_projects.md' 'context/examples_policy.md' \
+                   'context/repo_setup_instructor.md' 'context/dcda30833_context.md' \
+                   'context/meta_*.md' 'slide_decks/*.md' 'slide_decks/*.pptx' \
+                   '*_quotes.md' 'webgpu-and-memory-notes.md' 'writ40363_borrowing_analysis.md')
+          if [ -n "$hits" ]; then
+            echo "::error::Instructor-only files are tracked in this public repo:"
+            echo "$hits"
+            echo "Remove them (git rm) — they belong only in the private instructor repo."
+            exit 1
+          fi
+          echo "OK — no instructor-only files tracked."

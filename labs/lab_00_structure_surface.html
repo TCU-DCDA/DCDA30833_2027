@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAB 0 — Structure & Surface as Systems — DCDA 30833</title>
+  <link rel="stylesheet" href="../assets/assignment.css">
+  <style>:root { --accent: #c1352b; }</style>
+</head>
+<body>
+  <div class="accent-band"></div>
+  <div class="sheet">
+    <div class="crumb"><a href="../index.html">DCDA 30833</a> &nbsp;/&nbsp; Labs</div>
+    <nav class="subnav">
+      <a href="../index.html#schedule">Schedule</a>
+      <a href="../index.html#theory">Theory Sheets</a>
+      <a href="../index.html#decks">Slide Decks</a>
+      <a href="../index.html#resources">Tools &amp; Resources</a>
+    </nav>
+    <div class="related-deck"><span class="rlabel">Related slides</span><a href="../slide_decks/deployment/index.html">Publishing as Part of the System</a></div>
+    <div class="content">
+<h1 id="lab-0-----structure--surface-as-systems">LAB 0 --- Structure
+&amp; Surface as Systems</h1>
+<p><strong>Course:</strong> DCDA 30833 --- Creative Coding for the
+Humanities<br />
+<strong>Due:</strong> Week 2 (Monday)<br />
+<strong>Tools:</strong> HTML + CSS<br />
+<strong>Submission:</strong> GitHub link to your lab folder</p>
+<hr />
+<h2 id="before-you-start">Before You Start</h2>
+<p>You don't need prior HTML or CSS for this lab. Everything here was
+built live in Wednesday's session, and the <a
+href="../theory_sheets/html_css_cheatsheet.html">HTML &amp; CSS cheat
+sheet</a> covers it all. If your intro course was in Python, start
+there.</p>
+<p><strong>Your files</strong> are already in your repo, in
+<code>labs/lab-00-structure-surface/</code>: an <code>index.html</code>
+with the page skeleton and an empty <code>style.css</code>, already
+linked. Do your work in those two files.</p>
+<p><strong>To see your page,</strong> open <code>index.html</code> in a
+browser (double-click it, or drag it into a window) and refresh after
+every save. Right-click anything and choose <em>Inspect</em> to see the
+nesting the browser actually built.</p>
+<p><strong>The five ideas you need:</strong></p>
+<ol type="1">
+<li><strong>Elements nest.</strong> Anything between
+<code>&lt;div&gt;</code> and <code>&lt;/div&gt;</code> is
+<em>inside</em> that div. Indent your code so you can see what holds
+what. Every tag you open, close.</li>
+<li><strong>Block vs. inline.</strong> <code>&lt;section&gt;</code>,
+<code>&lt;div&gt;</code>, and <code>&lt;p&gt;</code> stack vertically;
+<code>&lt;span&gt;</code> marks a piece <em>within</em> a line.</li>
+<li><strong>Classes name roles.</strong> Write
+<code>&lt;div class="obligation"&gt;</code> in HTML, and
+<code>.obligation { ... }</code> in CSS (note the dot) to write a rule
+for every element with that role.</li>
+<li><strong>A rule is selector + declarations.</strong>
+<code>.obligation { padding: 1rem; color: #333; }</code> One rule
+applies to every match.</li>
+<li><strong><code>:hover</code> is a state.</strong>
+<code>.obligation:hover { ... }</code> applies only while the pointer is
+over it.</li>
+</ol>
+<p>Expect one surprise in Part 1: the browser will not show your
+nesting. That's not a bug. It's the point of Part 2.</p>
+<hr />
+<h2 id="purpose">Purpose</h2>
+<p>This lab introduces the core idea that <strong>structure and rules
+already create meaning</strong>, even before motion, sound, or
+JavaScript.</p>
+<p>You will treat:</p>
+<ul>
+<li><strong>HTML as a structural system</strong></li>
+<li><strong>CSS as a rule-based visual system</strong></li>
+</ul>
+<p>This is not about making a "pretty webpage." It is about designing a
+<strong>system of relationships</strong>.</p>
+<hr />
+<h2 id="part-1-----structural-portrait-html-only">Part 1 --- Structural
+Portrait (HTML Only)</h2>
+<p>Create a simple HTML page that represents <em>something about
+you</em> using <strong>structure only</strong>.</p>
+<h3 id="rules">Rules</h3>
+<ul>
+<li>Use only:
+<ul>
+<li><code>div</code></li>
+<li><code>section</code></li>
+<li><code>p</code></li>
+<li><code>span</code></li>
+</ul></li>
+<li><strong>No CSS yet</strong></li>
+<li><strong>No images</strong></li>
+<li><strong>No styling</strong></li>
+<li>Focus entirely on:
+<ul>
+<li>hierarchy</li>
+<li>grouping</li>
+<li>containment</li>
+</ul></li>
+</ul>
+<p>Think in terms of: - layers - categories - relationships - emphasis
+through nesting</p>
+<p>This is a <strong>portrait built from structure</strong>, not
+appearance.</p>
+<hr />
+<h2 id="part-2-----surface-as-a-rule-system-css">Part 2 --- Surface as a
+Rule System (CSS)</h2>
+<p>Now add a CSS file and apply <strong>class-based rules</strong>.</p>
+<h3 id="your-css-must-include">Your CSS must include:</h3>
+<ul>
+<li>Background color</li>
+<li>Text color</li>
+<li>Spacing (padding or margin)</li>
+<li><strong>At least one hover state</strong></li>
+</ul>
+<h3 id="restrictions">Restrictions</h3>
+<ul>
+<li>Do not manually position elements for visual composition</li>
+<li>Do not use images</li>
+<li>Let the <strong>rules themselves produce the visual
+effect</strong></li>
+</ul>
+<hr />
+<h2 id="reflection-3--5-sentences">Reflection (3--5 Sentences)</h2>
+<p>Answer briefly:</p>
+<ol type="1">
+<li>What structural decision shaped the page the most?</li>
+<li>What single CSS rule changed the mood the most?</li>
+<li>How is this already a "system," even without motion?</li>
+</ol>
+<hr />
+<h2 id="what-this-lab-prepares-you-for">What This Lab Prepares You
+For</h2>
+<p>Next week, you will: - Add <strong>time</strong> - Add
+<strong>motion</strong> - Add <strong>behavior</strong></p>
+<p>This lab proves you already know how to build expressive systems
+before JavaScript enters the picture.</p>
+    </div>
+    <div class="sheet-footer">
+      DCDA 30833 — Creative Coding for the Humanities · <a href="../index.html">Back to schedule</a>
+    </div>
+  </div>
+</body>
+</html>

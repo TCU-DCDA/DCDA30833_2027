@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DCDA 30833 — Creative Coding for the Humanities</title>
+  <style>
+    :root {
+      --wall: #f4f3ee;        /* gallery wall, warm white */
+      --wall-2: #ecebe5;
+      --ink: #1a1a18;
+      --ink-soft: #56564f;
+      --faint: #6a6a61;
+      --line: #d8d7cf;
+      --grey-tile: #9b988f;   /* Richter grey — not yet authored */
+      --grey-studio: #c7c4ba; /* lighter grey — studio week */
+      --link-hover: #b5322a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--wall);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+    a:hover { color: var(--link-hover); border-color: var(--link-hover); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+
+    /* ---- Hero color chart (Richter "256 Colours") ---- */
+    .chart-band {
+      display: grid;
+      grid-template-columns: repeat(26, 1fr);
+      width: 100%;
+      height: 64px;
+      gap: 0;
+    }
+    .chart-band span { display: block; }
+
+    header { padding: 2.4rem 0 1.6rem; border-bottom: 1px solid var(--line); }
+    .course-id { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
+    h1 { font-size: 2.15rem; font-weight: 700; letter-spacing: -0.02em; margin: 0.3rem 0 0.2rem; }
+    .term { color: var(--ink-soft); font-size: 0.95rem; }
+    .through-line { color: var(--faint); font-style: italic; margin-top: 0.7rem; font-size: 0.92rem; }
+
+    .quicklinks { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .quicklinks a {
+      border: 1px solid var(--line); border-radius: 2px; padding: 0.3rem 0.8rem;
+      font-size: 0.8rem; background: #fff;
+    }
+    .quicklinks a:hover { border-color: var(--link-hover); }
+
+    /* in-page nav */
+    nav.toc { display: flex; flex-wrap: wrap; gap: 1.4rem; margin: 1.6rem 0 0; font-size: 0.82rem; }
+    nav.toc a { border: none; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.1em; }
+    nav.toc a:hover { color: var(--link-hover); }
+
+    h2.section {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--ink-soft); margin: 3.4rem 0 0.4rem;
+      border-left: 7px solid var(--sec, var(--ink-soft)); padding-left: 0.55rem;
+    }
+    .section-note { color: var(--faint); font-size: 0.84rem; margin: 0 0 1.3rem; }
+
+    /* ---- Semester grid = color chart ---- */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    /* Grounded tile, but the color field is large enough to read as a color
+       plate — not a thin Monopoly-style stripe atop a white card. */
+    .card { background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .swatch { height: 90px; width: 100%; }
+    .body { padding: 0.75rem 0.9rem 0.85rem; display: flex; flex-direction: column; flex: 1; }
+    .wk { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--faint); font-weight: 600; }
+    .card h3 { font-size: 0.97rem; font-weight: 600; margin: 0.2rem 0 0.1rem; letter-spacing: -0.01em; line-height: 1.25; }
+    .mode { font-size: 0.76rem; color: var(--ink-soft); margin-bottom: 0.45rem; }
+    .topics { font-size: 0.79rem; color: var(--faint); margin: 0 0 0.75rem; }
+    .due { margin-top: auto; border-top: 1px solid var(--line); padding-top: 0.6rem; display: flex; flex-direction: column; gap: 0.32rem; }
+    .item { font-size: 0.82rem; display: flex; gap: 0.45rem; align-items: baseline; }
+    .item .label { color: var(--faint); font-size: 0.76rem; min-width: 3.4em; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+    .item.todo .name { color: var(--faint); }
+    .item.todo .name::after { content: " · not yet authored"; font-size: 0.76rem; font-style: italic; color: var(--faint); }
+    .studio { font-size: 0.78rem; color: var(--faint); font-style: italic; }
+
+    /* Deck reference within a week card */
+    .deck-ref { font-size: 0.76rem; margin: 0 0 0.75rem; line-height: 1.5; }
+    .deck-ref .dlabel { text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); font-size: 0.76rem; margin-right: 0.45em; font-weight: 600; }
+    .deck-ref a { color: var(--ink); border-bottom: 1px solid var(--line); }
+    .deck-ref a:hover { color: var(--link-hover); border-color: var(--link-hover); }
+
+    /* ---- Precedents in motion (live sketch embeds) ---- */
+    /* ---- Precedent cards (flow inline as ordinary grid tiles) ---- */
+    .precedent-card .pc-thumb-link { display: block; }
+    .precedent-card .pc-thumb {
+      display: block; width: 100%; aspect-ratio: 1 / 1;
+      border: 0; pointer-events: none; background: var(--wall);
+    }
+    .precedent-card .pc-soon {
+      width: 100%; aspect-ratio: 1 / 1; background: var(--wall);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--faint); font-size: 0.76rem; letter-spacing: 0.12em;
+    }
+    .precedent-card .pc-kind {
+      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .precedent-card .pc-artist { font-size: 0.74rem; color: var(--ink-soft); margin-bottom: 0.4rem; }
+    .precedent-card .pc-link { margin-top: auto; font-size: 0.82rem; }
+    .precedent-card .pc-link a { color: var(--ink); border-bottom: 1px solid var(--line); }
+    .precedent-card .pc-link a:hover { color: var(--link-hover); border-color: var(--link-hover); }
+
+    /* ---- Resource panels ---- */
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; }
+    .panel { background: color-mix(in srgb, var(--sec, #fff) 10%, #fff); border: 1px solid var(--line); border-top: 4px solid var(--sec, var(--line)); padding: 1.1rem 1.3rem; }
+    .panel h3 { margin: 0 0 0.8rem; font-size: 0.95rem; }
+    .panel ul { margin: 0; padding: 0; list-style: none; }
+    .panel li { padding: 0.3rem 0; font-size: 0.86rem; border-bottom: 1px solid var(--line); }
+    .panel li:last-child { border-bottom: none; }
+    .panel li .sub { color: var(--faint); font-size: 0.76rem; }
+
+    footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--faint); font-size: 0.78rem; line-height: 1.7; }
+    footer a { color: var(--ink-soft); }
+    .colophon { margin-top: 0.6rem; font-style: italic; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero: a Richter-style color chart strip -->
+  <div class="chart-band" aria-hidden="true">
+    <span style="background:#c1352b"></span><span style="background:#e0792e"></span><span style="background:#f2c12e"></span><span style="background:#a7b53b"></span><span style="background:#3f8a4f"></span><span style="background:#2f8f86"></span><span style="background:#4aa8c4"></span><span style="background:#3f7cc4"></span><span style="background:#2f4b9b"></span><span style="background:#6b4a9e"></span><span style="background:#a8408b"></span><span style="background:#d56a8f"></span><span style="background:#8a5a3c"></span>
+    <span style="background:#6e7038"></span><span style="background:#d9603f"></span><span style="background:#c98a3c"></span><span style="background:#6fb38a"></span><span style="background:#7a3b5c"></span><span style="background:#2f4b9b"></span><span style="background:#f2c12e"></span><span style="background:#3f8a4f"></span><span style="background:#c1352b"></span><span style="background:#6b4a9e"></span><span style="background:#2f8f86"></span><span style="background:#e0792e"></span><span style="background:#a8408b"></span>
+  </div>
+
+  <div class="wrap">
+
+    <header>
+      <div class="course-id">DCDA 30833 · Spring 2027</div>
+      <h1>Creative Coding for the Humanities</h1>
+      <div class="term">Generative art · interactive poetry · sound · data — as humanities inquiry</div>
+      <div class="through-line">Form = Content · Systems Dramatize States · Discovery over Expression</div>
+
+      <div class="quicklinks">
+        <a href="https://github.com/TCU-DCDA/DCDA30833_2027">GitHub Repository</a>
+        <a href="https://editor.p5js.org/" target="_blank" rel="noopener">p5.js Editor</a>
+        <a href="context/student_calendar.html">Course Schedule</a>
+      </div>
+
+      <nav class="toc">
+        <a href="#schedule">Schedule</a>
+        <a href="#theory">Theory Sheets</a>
+        <a href="#decks">Slide Decks</a>
+        <a href="#resources">Tools &amp; Resources</a>
+      </nav>
+    </header>
+
+    <h2 class="section" id="schedule" style="--sec:#c1352b">Semester Schedule</h2>
+    <p class="section-note">
+      MW · 80-minute sessions. Each week is a tile in the chart — color where the assignment is written,
+      <em>Richter grey</em> where it is still to come.
+      For dates and what is due at each meeting, see the <a href="context/student_calendar.html">Course Schedule</a>.
+      <br><br>
+      <strong>How a unit runs:</strong> <b>Lab</b> (build the grammar) → <b>Autopsy</b> (take a precedent apart) → <b>Project</b> (synthesize). Every project opens with a precedent study — taking a system apart, not copying a look.
+    </p>
+
+    <div class="grid">
+
+      <!-- Week 1 -->
+      <div class="card">
+        <div class="swatch" style="background:#c1352b"></div>
+        <div class="body">
+          <div class="wk">Week 1</div>
+          <h3>Structure → Surface → Behavior</h3>
+          <div class="mode">Structure &amp; Interface</div>
+          <p class="topics">HTML as structure · CSS as rule system · Canvas · enable GitHub Pages</p>
+          <div class="deck-ref"><span class="dlabel">Slides</span><a href="slide_decks/discovery_over_expression/index.html">Discovery over Expression</a> · <a href="slide_decks/deployment/index.html">Publishing as Part of the System</a></div>
+          <div class="due">
+            <div class="item"><span class="label">Lab 0</span><span class="name"><a href="labs/lab_00_structure_surface.html">Structure &amp; Surface as Systems</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 2 -->
+      <div class="card">
+        <div class="swatch" style="background:#2f4b9b"></div>
+        <div class="body">
+          <div class="wk">Week 2</div>
+          <h3>Time Enters the System</h3>
+          <div class="mode">Image / Motion</div>
+          <p class="topics">p5.js animation · frameCount · deterministic motion</p>
+          <div class="deck-ref"><span class="dlabel">Autopsy</span><a href="projects/project_01_system_based_shape_self_portrait.html#precedents-----system-autopsy-in-class">Precedents — System Autopsy</a></div>
+          <div class="due">
+            <div class="item"><span class="label">Lab 1</span><span class="name"><a href="labs/lab_01_rule_without_random.html">Rule Without Random</a></span></div>
+            <div class="item"><span class="label">Proj 1</span><span class="name"><a href="projects/project_01_system_based_shape_self_portrait.html">System-Based Shape Self-Portrait</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Precedent · close of Unit 1 → Project 1 -->
+      <div class="card precedent-card" style="border-top:3px solid #2f4b9b">
+        <a class="pc-thumb-link" href="sketches/interruptions.html" title="Open Interruptions full-size">
+          <iframe class="pc-thumb" src="sketches/interruptions.html" loading="lazy" tabindex="-1" title="Interruptions (live)"></iframe>
+        </a>
+        <div class="body">
+          <div class="pc-kind">Precedent · Autopsy</div>
+          <h3>Interruptions</h3>
+          <div class="pc-artist">after Vera Molnár</div>
+          <div class="pc-link"><a href="projects/project_01_system_based_shape_self_portrait.html#precedents-----system-autopsy-in-class">Take it apart → Project 1</a></div>
+        </div>
+      </div>
+
+      <!-- Week 3 -->
+      <div class="card">
+        <div class="swatch" style="background:#f2c12e"></div>
+        <div class="body">
+          <div class="wk">Week 3</div>
+          <h3>Randomness as Material</h3>
+          <div class="mode">Image / Motion</div>
+          <p class="topics">random() vs rules · probability as design</p>
+          <div class="due">
+            <div class="item"><span class="label">Lab 2</span><span class="name"><a href="labs/lab_02_random_without_design.html">Random Without Design</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 4 -->
+      <div class="card">
+        <div class="swatch" style="background:#3f8a4f"></div>
+        <div class="body">
+          <div class="wk">Week 4</div>
+          <h3>Generative Visual Identity</h3>
+          <div class="mode">Image / Emergence</div>
+          <p class="topics">Larger rule-based systems</p>
+          <div class="deck-ref"><span class="dlabel">Slides</span><a href="slide_decks/the_sublime/index.html">The Sublime &amp; Discovery</a></div>
+          <div class="deck-ref"><span class="dlabel">Autopsy</span><a href="projects/project_02_generative_visual_study.html#precedents-----system-autopsy-in-class">Precedents — System Autopsy</a></div>
+          <div class="due">
+            <div class="item"><span class="label">Lab 3</span><span class="name"><a href="labs/lab_03_controlled_randomness.html">Controlled Randomness</a></span></div>
+            <div class="item"><span class="label">Proj 2</span><span class="name"><a href="projects/project_02_generative_visual_study.html">Generative Visual Study</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Precedent · close of Unit 2 → Project 2 -->
+      <div class="card precedent-card" style="border-top:3px solid #3f8a4f">
+        <a class="pc-thumb-link" href="sketches/schotter.html" title="Open Schotter full-size">
+          <iframe class="pc-thumb" src="sketches/schotter.html" loading="lazy" tabindex="-1" title="Schotter (live)"></iframe>
+        </a>
+        <div class="body">
+          <div class="pc-kind">Precedent · Autopsy</div>
+          <h3>Schotter</h3>
+          <div class="pc-artist">after Georg Nees</div>
+          <div class="pc-link"><a href="projects/project_02_generative_visual_study.html#precedents-----system-autopsy-in-class">Take it apart → Project 2</a></div>
+        </div>
+      </div>
+
+      <!-- Week 5 -->
+      <div class="card">
+        <div class="swatch" style="background:#6b4a9e"></div>
+        <div class="body">
+          <div class="wk">Week 5</div>
+          <h3>Color as Structure</h3>
+          <div class="mode">Image / Color</div>
+          <p class="topics">HSB vs RGB · palette as constraint</p>
+          <div class="due">
+            <div class="item"><span class="label">Lab 4</span><span class="name"><a href="labs/lab_04_one_hue_world.html">One-Hue World</a></span></div>
+            <div class="item"><span class="label">Lab 5</span><span class="name"><a href="labs/lab_05_palette_as_prison.html">Palette as Prison</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 6 -->
+      <div class="card">
+        <div class="swatch" style="background:#e0792e"></div>
+        <div class="body">
+          <div class="wk">Week 6</div>
+          <h3>Algorithmic Drawing &amp; Mark-Making</h3>
+          <div class="mode">Image / Gesture</div>
+          <p class="topics">Particle marks · opacity &amp; layering</p>
+          <div class="deck-ref"><span class="dlabel">Autopsy</span><a href="projects/project_03_algorithmic_color_composition.html#precedents-----system-autopsy-in-class">Precedents — System Autopsy</a></div>
+          <div class="due">
+            <div class="item"><span class="label">Proj 3</span><span class="name"><a href="projects/project_03_algorithmic_color_composition.html">Algorithmic Color Composition</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Precedent · close of Unit 3 → Project 3 -->
+      <div class="card precedent-card" style="border-top:3px solid #e0792e">
+        <a class="pc-thumb-link" href="sketches/homage.html" title="Open Homage full-size">
+          <iframe class="pc-thumb" src="sketches/homage.html" loading="lazy" tabindex="-1" title="Homage (live)"></iframe>
+        </a>
+        <div class="body">
+          <div class="pc-kind">Precedent · Autopsy</div>
+          <h3>Homage</h3>
+          <div class="pc-artist">after Josef Albers</div>
+          <div class="pc-link"><a href="projects/project_03_algorithmic_color_composition.html#precedents-----system-autopsy-in-class">Take it apart → Project 3</a></div>
+        </div>
+      </div>
+
+      <!-- Week 7 -->
+      <div class="card">
+        <div class="swatch" style="background:#2f8f86"></div>
+        <div class="body">
+          <div class="wk">Week 7</div>
+          <h3>Text as Spatial Material</h3>
+          <div class="mode">Text / Visual Language</div>
+          <p class="topics">Text as shape · letter-level animation</p>
+          <div class="due">
+            <div class="item"><span class="label">Lab 6</span><span class="name"><a href="labs/lab_06_text_as_object.html">Text as Object</a></span></div>
+            <div class="item"><span class="label">Lab 7</span><span class="name"><a href="labs/lab_07_prompt_as_material.html">Prompt as Material</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 8 -->
+      <div class="card">
+        <div class="swatch" style="background:#d56a8f"></div>
+        <div class="body">
+          <div class="wk">Week 8</div>
+          <h3>Interactive Poetry Systems</h3>
+          <div class="mode">Text / Interaction</div>
+          <p class="topics">Motion + text + interaction</p>
+          <div class="deck-ref"><span class="dlabel">Autopsy</span><a href="projects/project_04_animated_interactive_concrete_poem.html#precedents-----system-autopsy-in-class">Precedents — System Autopsy</a></div>
+          <div class="due">
+            <div class="item"><span class="label">Proj 4</span><span class="name"><a href="projects/project_04_animated_interactive_concrete_poem.html">Animated &amp; Interactive Concrete Poem</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Precedent · close of Unit 4 → Project 4 -->
+      <div class="card precedent-card" style="border-top:3px solid #d56a8f">
+        <a class="pc-thumb-link" href="sketches/concrete_poem.html" title="Open Silencio full-size (move the mouse)">
+          <iframe class="pc-thumb" src="sketches/concrete_poem.html" loading="lazy" tabindex="-1" title="Silencio (kinetic)"></iframe>
+        </a>
+        <div class="body">
+          <div class="pc-kind">Precedent · Autopsy</div>
+          <h3>Silencio</h3>
+          <div class="pc-artist">after Eugen Gomringer · kinetic</div>
+          <div class="pc-link"><a href="projects/project_04_animated_interactive_concrete_poem.html#precedents-----system-autopsy-in-class">Take it apart → Project 4</a></div>
+        </div>
+      </div>
+
+      <!-- Week 9 -->
+      <div class="card">
+        <div class="swatch" style="background:#a8408b"></div>
+        <div class="body">
+          <div class="wk">Week 9</div>
+          <h3>Sound as Expressive System</h3>
+          <div class="mode">Sound / Time</div>
+          <p class="topics">Tone.js · synthesis fundamentals</p>
+          <div class="due">
+            <div class="item"><span class="label">Lab 8</span><span class="name"><a href="labs/lab_08_envelope_only.html">Envelope Only</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 10 -->
+      <div class="card">
+        <div class="swatch" style="background:#a8408b"></div>
+        <div class="body">
+          <div class="wk">Week 10</div>
+          <h3>Rhythm &amp; Sonification</h3>
+          <div class="mode">Sound / Pattern</div>
+          <p class="topics">Sequencing · pattern over melody</p>
+          <div class="due">
+            <div class="item"><span class="label">Lab 9</span><span class="name"><a href="labs/lab_09_rhythm_without_notes.html">Rhythm Without Notes</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 11 -->
+      <div class="card">
+        <div class="swatch" style="background:#a8408b"></div>
+        <div class="body">
+          <div class="wk">Week 11</div>
+          <h3>Interactive Audio Systems</h3>
+          <div class="mode">Sound / Interaction</div>
+          <p class="topics">Multimodal mapping</p>
+          <div class="deck-ref"><span class="dlabel">Autopsy</span><a href="projects/project_05_generative_sound_system.html#precedents--system-autopsy-in-class">Precedents — System Autopsy</a></div>
+          <div class="due">
+            <div class="item"><span class="label">Proj 5</span><span class="name"><a href="projects/project_05_generative_sound_system.html">Generative Sound / Sonified System</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 12 -->
+      <div class="card">
+        <div class="swatch" style="background:#4aa8c4"></div>
+        <div class="body">
+          <div class="wk">Week 12</div>
+          <h3>Data as Poetic Constraint</h3>
+          <div class="mode">Data / Mapping</div>
+          <p class="topics">CSV / JSON · data → behavior</p>
+          <div class="due">
+            <div class="item"><span class="label">Lab 10</span><span class="name"><a href="labs/lab_10_mapping_without_message.html">Mapping Without Message</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 13 -->
+      <div class="card">
+        <div class="swatch" style="background:#4aa8c4"></div>
+        <div class="body">
+          <div class="wk">Week 13</div>
+          <h3>Data-Driven Systems</h3>
+          <div class="mode">Data / Emergence</div>
+          <p class="topics">Expressive data systems</p>
+          <div class="deck-ref"><span class="dlabel">Autopsy</span><a href="projects/project_06_data_driven_system.html#precedents--system-autopsy-in-class">Precedents — System Autopsy</a></div>
+          <div class="due">
+            <div class="item"><span class="label">Lab 11</span><span class="name"><a href="labs/lab_11_three_mappings.html">Three Mappings, Same Data</a></span></div>
+            <div class="item"><span class="label">Proj 6</span><span class="name"><a href="projects/project_06_data_driven_system.html">Data-Driven Expressive System</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 14 -->
+      <div class="card">
+        <div class="swatch" style="background:#8a5a3c"></div>
+        <div class="body">
+          <div class="wk">Week 14</div>
+          <h3>Translation &amp; Failure</h3>
+          <div class="mode">Conceptual Transfer</div>
+          <p class="topics">System identity across rewrites · glitch as generative force</p>
+          <div class="due">
+            <div class="item"><span class="label">Lab 12</span><span class="name"><a href="labs/lab_12_system_identity_translation.html">System Identity Translation</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Week 15 -->
+      <div class="card">
+        <div class="swatch" style="background:var(--grey-studio)"></div>
+        <div class="body">
+          <div class="wk">Week 15</div>
+          <h3>Final System Studio</h3>
+          <div class="mode">Integration</div>
+          <p class="topics">Full build · critique &amp; refinement</p>
+          <div class="due">
+            <div class="item"><span class="label">Lab 13</span><span class="name"><a href="labs/lab_13_failure_harvest.html">Failure Harvest</a></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finals — May 10–14 -->
+      <div class="card">
+        <div class="swatch" style="background:#7a3b5c"></div>
+        <div class="body">
+          <div class="wk">Finals · May 10–14</div>
+          <h3>Exhibition &amp; Publication</h3>
+          <div class="mode">Public Systems</div>
+          <p class="topics">Public demo · portfolio · written reflection</p>
+          <div class="deck-ref"><span class="dlabel">Autopsy</span><a href="projects/project_07_final_expressive_generative_system.html#precedents--system-autopsy-in-class">Precedents — System Autopsy</a></div>
+          <div class="due">
+            <div class="item"><span class="label">Final</span><span class="name"><a href="projects/project_07_final_expressive_generative_system.html">Expressive Generative System — Public Exhibition</a></span></div>
+            <div class="item"><span class="label">Portfolio</span><span class="name"><a href="projects/final_portfolio.html">Published Work &amp; Self-Evaluation</a></span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h2 class="section" id="theory" style="--sec:#6b4a9e">Theory Sheets</h2>
+    <p class="section-note">Reference cheat sheets — technical concepts framed for humanities inquiry.</p>
+    <div class="cols" style="--sec:#6b4a9e">
+      <div class="panel">
+        <h3>Cheat sheets</h3>
+        <ul>
+          <li><a href="theory_sheets/color_theory_cheatsheet.html">Color Theory</a></li>
+          <li><a href="theory_sheets/drawing_theory_cheatsheet.html">Drawing Theory</a></li>
+          <li><a href="theory_sheets/generative_art_cheatsheet.html">Generative Art</a></li>
+          <li><a href="theory_sheets/html_css_cheatsheet.html">HTML &amp; CSS</a></li>
+          <li><a href="theory_sheets/interactive_poetry_cheatsheet.html">Interactive Poetry</a></li>
+          <li><a href="theory_sheets/sound_design_cheatsheet.html">Sound Design</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Course foundations</h3>
+        <ul>
+          <li><a href="context/syllabus.html">Syllabus</a> <span class="sub">— start here</span></li>
+          <li><a href="context/collaboration.html">Collaboration in Computer Art</a> <span class="sub">— reading</span></li>
+          <li><a href="context/ai_policy.html">AI in This Course</a> <span class="sub">— policy</span></li>
+          <li><a href="context/theory_foundations.html">Theory Foundations</a></li>
+          <li><a href="context/working_from_examples.html">Working from Examples</a> <span class="sub">— policy</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section" id="decks" style="--sec:#2f8f86">Slide Decks</h2>
+    <p class="section-note">In-class conceptual and technical presentations.</p>
+    <div class="cols" style="--sec:#2f8f86">
+      <div class="panel">
+        <h3>Decks</h3>
+        <ul>
+          <li><a href="slide_decks/discovery_over_expression/index.html">Discovery over Expression</a></li>
+          <li><a href="slide_decks/the_sublime/index.html">The Sublime &amp; Discovery</a></li>
+          <li><a href="slide_decks/deployment/index.html">Publishing as Part of the System</a> <span class="sub">— deployment</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section" id="resources" style="--sec:#e0792e">Tools &amp; Resources</h2>
+    <p class="section-note">External platforms and documentation.</p>
+    <div class="cols" style="--sec:#e0792e">
+      <div class="panel">
+        <h3>Make</h3>
+        <ul>
+          <li><a href="https://editor.p5js.org/" target="_blank" rel="noopener">p5.js Web Editor</a></li>
+          <li><a href="https://p5js.org/reference/" target="_blank" rel="noopener">p5.js Reference</a></li>
+          <li><a href="https://tonejs.github.io/" target="_blank" rel="noopener">Tone.js</a> <span class="sub">— sound</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Publish</h3>
+        <ul>
+          <li><a href="https://github.com/TCU-DCDA/DCDA30833_2027">Course GitHub Repository</a></li>
+          <li><a href="context/github_classroom_structure.html">Student Repos &amp; Deployment</a></li>
+          <li><a href="https://docs.github.com/pages" target="_blank" rel="noopener">GitHub Pages Docs</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      DCDA 30833 — Creative Coding for the Humanities · Spring 2027 · Dr. Curt Rode<br>
+      <a href="https://github.com/TCU-DCDA/DCDA30833_2027">github.com/TCU-DCDA/DCDA30833_2027</a>
+      <div class="colophon">
+        Visual design after Gerhard Richter's <em>Color Charts</em> — flat color arranged within a fixed system,
+        and grey where a work is yet to be made. The schedule mirrors <code>context/semester_schedule.md</code>;
+        grey tiles mark content not yet authored.
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

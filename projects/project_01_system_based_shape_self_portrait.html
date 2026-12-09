@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT 1 — System-Based Shape Self-Portrait — DCDA 30833</title>
+  <link rel="stylesheet" href="../assets/assignment.css">
+  <style>:root { --accent: #2f4b9b; }</style>
+</head>
+<body>
+  <div class="accent-band"></div>
+  <div class="sheet">
+    <div class="crumb"><a href="../index.html">DCDA 30833</a> &nbsp;/&nbsp; Projects</div>
+    <nav class="subnav">
+      <a href="../index.html#schedule">Schedule</a>
+      <a href="../index.html#theory">Theory Sheets</a>
+      <a href="../index.html#decks">Slide Decks</a>
+      <a href="../index.html#resources">Tools &amp; Resources</a>
+    </nav>
+    <div class="related-deck"><span class="rlabel">Related slides</span><a href="../slide_decks/discovery_over_expression/index.html">Discovery over Expression</a></div>
+    <div class="content">
+<h1 id="project-1-----system-based-shape-self-portrait">PROJECT 1 ---
+System-Based Shape Self-Portrait</h1>
+<p><strong>Course:</strong> DCDA 30833 --- Creative Coding for the
+Humanities<br />
+<strong>Due:</strong> Week 2 (Wednesday)<br />
+<strong>Tools:</strong> p5.js<br />
+<strong>Submission:</strong> GitHub link to your project folder + short
+written reflection</p>
+<hr />
+<h2 id="purpose">Purpose</h2>
+<p>This project is your first full <strong>creative coding
+system</strong> in the course.</p>
+<p>You are not making a drawing <em>of</em> yourself. You are designing
+a <strong>rule-based visual system</strong> that behaves in a way that
+reflects something about how you think, move, repeat, organize, or
+change.</p>
+<p>This project builds directly from:</p>
+<ul>
+<li><strong>LAB 0 --- Structure &amp; Surface as Systems</strong></li>
+<li><strong>LAB 1 --- Rule Without Random</strong></li>
+</ul>
+<p>At this stage, your system must be:</p>
+<ul>
+<li><strong>fully rule-based</strong></li>
+<li><strong>deterministic</strong></li>
+<li><strong>free of randomness</strong></li>
+</ul>
+<p>This ensures that your focus is on <strong>structure and
+behavior</strong>, not chance.</p>
+<hr />
+<h2 id="precedents-----system-autopsy-in-class">Precedents --- System
+Autopsy (In-Class)</h2>
+<blockquote>
+<p><strong>How examples work in this course:</strong> you will always be
+shown examples --- but here, an example is a <strong>system to take
+apart, not an image to reproduce.</strong> You'll see how a work was
+made, and the range of outcomes its rules can produce, more often than a
+single finished "right answer." There is no result to match: a strong
+system can generate many different outcomes, including ones no one has
+made yet.</p>
+</blockquote>
+<p><em>Why take other makers' work apart? Because you are always
+collaborating with what came before — the autopsy just makes it
+deliberate. See <a href="../context/collaboration.html">Collaboration in
+Computer Art</a>.</em></p>
+<p>Before you build, take apart how others have made systems in this
+mode. The point is not to imitate a look but to <strong>reverse-engineer
+behavior</strong>: treat each work as a rule set to recover, not a style
+to copy.</p>
+<p><strong>Look at:</strong></p>
+<ul>
+<li><strong>Sol LeWitt --- Wall Drawings:</strong> the written
+instruction <em>is</em> the work; many different executions satisfy the
+same rule.</li>
+<li><strong>Vera Molnár:</strong> geometric systems built from
+repetition and small, controlled deviations.</li>
+<li><strong>Manfred Mohr:</strong> forms generated algorithmically from
+a single underlying structure (the cube).</li>
+</ul>
+<p><strong>Where to find them (free):</strong></p>
+<ul>
+<li>Sol LeWitt — <a
+href="https://artsandculture.google.com/story/sol-lewitt-a-wall-drawing-retrospective-mass-moca/ygWRcTdreqHKIA"><em>A
+Wall Drawing Retrospective</em> on Google Arts &amp; Culture</a> and <a
+href="https://massmoca.org/event/walldrawing289/">MASS MoCA's Wall
+Drawing 289</a>, which shows an instruction and its execution — the
+written rule <em>is</em> the work</li>
+<li>Vera Molnár — <a
+href="https://openprocessing.org/sketch/584871/"><em>Interruptions</em>
+recreation on OpenProcessing</a>, a <a
+href="https://cagrimmett.com/2022/03/08/how-to-create-vera-molnars-structure-de-quadrilateres-in-p5-js/">p5.js
+walkthrough</a>, and our own <a
+href="../sketches/interruptions.html">live recreation</a></li>
+<li>Manfred Mohr — <a href="https://www.emohr.com/">emohr.com</a> (his
+own algorithm notes)</li>
+</ul>
+<div class="sketch-strip">
+<figure><iframe src="../sketches/interruptions.html" title="Interruptions (live recreation)" loading="lazy"></iframe><figcaption>Our live <strong>Interruptions</strong> recreation (after Molnár) — move the mouse; <a href="../sketches/interruptions.html">open full size</a></figcaption></figure>
+</div>
+
+<p><strong>Autopsy questions (ask of each):</strong></p>
+<ol type="1">
+<li>What is the generating rule? Could you restate it as a few lines of
+pseudocode?</li>
+<li>What is fixed, and where --- if anywhere --- does variation
+enter?</li>
+<li>Which single constraint is doing the most work?</li>
+<li>What state or behavior does the system dramatize, setting aside
+"what it means"?</li>
+<li>If you changed one rule, what would happen?</li>
+</ol>
+<p><em>In class: examine 2--3 of these together at the project's launch
+(~20--30 minutes), then carry the same questions into your own
+build.</em></p>
+<hr />
+<h2 id="core-requirements">Core Requirements</h2>
+<ul>
+<li>Use <strong>p5.js</strong></li>
+<li>Be <strong>rule-based only</strong> (no randomness, no noise)</li>
+<li>Use:
+<ul>
+<li>motion</li>
+<li>repetition</li>
+<li>transformation</li>
+</ul></li>
+<li>Run continuously using <code>draw()</code></li>
+<li>Produce a recognizable <strong>system identity</strong></li>
+<li>Default canvas: <code>400 × 400</code></li>
+</ul>
+<hr />
+<h2 id="what-you-may-use">What You May Use</h2>
+<ul>
+<li><code>frameCount</code></li>
+<li><code>sin()</code> and <code>cos()</code></li>
+<li>loops</li>
+<li><code>translate()</code>, <code>rotate()</code>,
+<code>scale()</code></li>
+</ul>
+<hr />
+<h2 id="what-you-may-not-use">What You May NOT Use</h2>
+<ul>
+<li><code>random()</code></li>
+<li><code>noise()</code></li>
+<li>images</li>
+<li>external data</li>
+</ul>
+<hr />
+<h2 id="reflection-5--7-sentences">Reflection (5--7 Sentences)</h2>
+<p>What rule defines your system?<br />
+How does it change over time?<br />
+What surprised you?</p>
+<hr />
+<h2 id="course-arc">Course Arc</h2>
+<p>This project establishes your ability to design <strong>pure
+rule-based form</strong>.</p>
+    </div>
+    <div class="sheet-footer">
+      DCDA 30833 — Creative Coding for the Humanities · <a href="../index.html">Back to schedule</a>
+    </div>
+  </div>
+</body>
+</html>

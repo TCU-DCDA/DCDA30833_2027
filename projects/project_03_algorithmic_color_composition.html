@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT 3 — Algorithmic Color Composition — DCDA 30833</title>
+  <link rel="stylesheet" href="../assets/assignment.css">
+  <style>:root { --accent: #e0792e; }</style>
+</head>
+<body>
+  <div class="accent-band"></div>
+  <div class="sheet">
+    <div class="crumb"><a href="../index.html">DCDA 30833</a> &nbsp;/&nbsp; Projects</div>
+    <nav class="subnav">
+      <a href="../index.html#schedule">Schedule</a>
+      <a href="../index.html#theory">Theory Sheets</a>
+      <a href="../index.html#decks">Slide Decks</a>
+      <a href="../index.html#resources">Tools &amp; Resources</a>
+    </nav>
+    <div class="content">
+<h1 id="project-3-----algorithmic-color-composition">PROJECT 3 ---
+Algorithmic Color Composition</h1>
+<p><strong>Course:</strong> DCDA 30833 --- Creative Coding for the
+Humanities<br />
+<strong>Due:</strong> Week 6 (Wednesday)<br />
+<strong>Tools:</strong> p5.js<br />
+<strong>Submission:</strong> GitHub link to your project folder + short
+written reflection</p>
+<hr />
+<h2 id="purpose">Purpose</h2>
+<p>This project shifts your attention from <strong>form and
+motion</strong> to <strong>color as a system</strong>.</p>
+<p>Color is not decoration here. It is:</p>
+<ul>
+<li>structure</li>
+<li>behavior</li>
+<li>constraint</li>
+<li>identity</li>
+</ul>
+<p>You will build a generative system where <strong>color rules drive
+the composition</strong>.</p>
+<p>This project synthesizes:</p>
+<ul>
+<li><strong>PROJECT 2 --- Generative Visual Study</strong></li>
+<li><strong>LAB 4 --- One-Hue World</strong></li>
+<li><strong>LAB 5 --- Palette as Prison</strong></li>
+</ul>
+<hr />
+<h2 id="precedents-----system-autopsy-in-class">Precedents --- System
+Autopsy (In-Class)</h2>
+<blockquote>
+<p><strong>How examples work in this course:</strong> you will always be
+shown examples --- but here, an example is a <strong>system to take
+apart, not an image to reproduce.</strong> You'll see how a work was
+made, and the range of outcomes its rules can produce, more often than a
+single finished "right answer." There is no result to match: a strong
+system can generate many different outcomes, including ones no one has
+made yet.</p>
+</blockquote>
+<p><em>Why take other makers' work apart? Because you are always
+collaborating with what came before — the autopsy just makes it
+deliberate. See <a href="../context/collaboration.html">Collaboration in
+Computer Art</a>.</em></p>
+<p>Before you build, take apart how others have treated color as a
+system rather than decoration. The point is not to imitate a palette but
+to <strong>reverse-engineer behavior</strong>: recover the rules that
+govern <em>which</em> colors appear, <em>where</em>, and <em>how
+often.</em></p>
+<p><strong>Look at:</strong></p>
+<ul>
+<li><strong>Josef Albers --- <em>Homage to the Square</em>:</strong>
+color as relational and behavioral --- the same color reads differently
+depending on its neighbors.</li>
+<li><strong>Gerhard Richter --- <em>Color Charts</em>:</strong> a fixed
+palette arranged by chance within a strict system (the logic behind this
+course site).</li>
+<li><strong>Bridget Riley:</strong> systematic color and the perceptual
+effects of constrained repetition.</li>
+</ul>
+<p><strong>Where to find them (free):</strong></p>
+<ul>
+<li>Josef Albers — <a href="https://www.albersfoundation.org/">the
+Albers Foundation</a>, a <a
+href="https://medium.com/@romapandya49/making-a-generative-recreation-of-paintings-by-vera-molnar-and-josef-albers-in-p5-js-436ce07462e7">p5.js
+recreation</a>, and our own <a href="../sketches/homage.html">live
+recreation</a></li>
+<li>Gerhard Richter — <a href="https://www.gerhard-richter.com/">Colour
+Charts at gerhard-richter.com</a></li>
+<li>Bridget Riley — <a
+href="https://www.tate.org.uk/tate-etc/issue-66-summer-2025/true-stripes-bridget-riley"><em>True
+Stripes</em> at Tate Etc</a> (view-only; observe the system)</li>
+</ul>
+<p><strong>Autopsy questions (ask of each):</strong></p>
+<ol type="1">
+<li>What is the color rule? Could you restate it as a few lines of
+pseudocode?</li>
+<li>What is fixed about the palette, and where does selection or chance
+enter?</li>
+<li>Which single constraint is doing the most work?</li>
+<li>What state or behavior does the color system dramatize, setting
+aside "what it means"?</li>
+<li>If you changed one rule, what would happen?</li>
+</ol>
+<p><em>In class: examine 2--3 of these together at the project's launch
+(~20--30 minutes), then carry the same questions into your own
+build.</em></p>
+<hr />
+<h2 id="core-requirements">Core Requirements</h2>
+<p>Your system must:</p>
+<ul>
+<li>Be <strong>fully generative</strong></li>
+<li>Use:
+<ul>
+<li>a <strong>restricted palette</strong></li>
+<li>or a <strong>single-hue system</strong></li>
+</ul></li>
+<li>Demonstrate:
+<ul>
+<li>value shifts</li>
+<li>saturation changes</li>
+<li>or probabilistic color behavior</li>
+</ul></li>
+<li>Maintain a consistent <strong>color identity</strong></li>
+<li>Produce variation over time or refresh</li>
+</ul>
+<hr />
+<h2 id="color-system-requirements">Color System Requirements</h2>
+<p>You must choose <strong>one</strong>:</p>
+<ol type="1">
+<li><strong>Single-Hue System</strong>
+<ul>
+<li>One hue</li>
+<li>All variation through value and saturation</li>
+</ul></li>
+<li><strong>Limited Palette System</strong>
+<ul>
+<li>3--5 colors maximum</li>
+<li>All selections chosen probabilistically from this palette</li>
+</ul></li>
+</ol>
+<p>You may not use unconstrained RGB randomness.</p>
+<hr />
+<h2 id="technical-requirements">Technical Requirements</h2>
+<ul>
+<li>Use <strong>p5.js</strong></li>
+<li>Default canvas: <code>400 × 400</code></li>
+<li>No images</li>
+<li>No external data</li>
+<li>Color must be generated algorithmically</li>
+</ul>
+<hr />
+<h2 id="process-documentation-requirements">Process Documentation
+Requirements</h2>
+<p>Your project folder must include:</p>
+<ul>
+<li><code>sketch.js</code></li>
+<li>A <code>README.md</code> explaining:
+<ul>
+<li>the palette or hue system</li>
+<li>how variation is produced</li>
+<li>what constraints shape color behavior</li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="reflection-5--7-sentences">Reflection (5--7 Sentences)</h2>
+<p>How did limiting color change your thinking? Which color rule
+mattered most? Did structure or color feel more dominant in this system?
+What surprised you visually?</p>
+<hr />
+<h2 id="how-this-project-fits-the-course-arc">How This Project Fits the
+Course Arc</h2>
+<p>This project trains you to treat <strong>color as behavior</strong>,
+not surface.</p>
+<p>Next, you will apply systems thinking to:</p>
+<ul>
+<li><strong>drawing and mark-making</strong></li>
+<li><strong>particles, stroke, and gesture</strong></li>
+</ul>
+<hr />
+<p><em>End of PROJECT 3</em></p>
+    </div>
+    <div class="sheet-footer">
+      DCDA 30833 — Creative Coding for the Humanities · <a href="../index.html">Back to schedule</a>
+    </div>
+  </div>
+</body>
+</html>
