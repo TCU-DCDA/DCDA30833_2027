@@ -4,7 +4,7 @@
 **Due:** Finals period, May 10–14 — public exhibition at our assigned block
 **Studio:** Week 15 (final build Monday; in-progress critique Wednesday)
 **Tools:** Your choice, from anything the course has used
-**Submission:** GitHub link to your project folder + artist statement; live on GitHub Pages
+**Submission:** In the Final Project dropbox in D2L, your project folder's GitHub URL and its live URL (the folder holds your artist statement)
 
 ---
 
@@ -131,15 +131,15 @@ Address:
 The terms from PROJECT 5 and PROJECT 6 apply — see
 [AI in This Course](../context/ai_policy.html).
 
-At this point you have used AI as material (LAB 7), as a collaborator on a sound
-system (PROJECT 5), and as a data assistant with its own quiet agenda
-(PROJECT 6). For the final, the requirement is simply that the account be
-complete:
+By now you have met AI as material (LAB 7), and had the option of working with
+it as a collaborator on a sound system (PROJECT 5) and as a data assistant with
+its own quiet agenda (PROJECT 6). For the final, whether or not you use it, the
+requirement is that the account be complete:
 
 - **`ai_log.md`** — tool, prompts, what you kept, what you rejected and why
 - **The Explanation Test** — you can explain every line you submit, and you will
   be asked to, at the exhibition
-- Using no AI is a documented methodological choice; state it in the README
+- Using no AI is a documented methodological choice; state it in `ai_log.md`
 
 ---
 
@@ -162,7 +162,7 @@ Your project folder must include:
 - `README.md`: the rule, the constraint, what to look for, how long to watch,
   and any sources or data citations
 - `statement.md`: your artist statement
-- `ai_log.md`, if applicable
+- `ai_log.md`: required. If you used no AI, one line saying so is enough.
 
 ---
 

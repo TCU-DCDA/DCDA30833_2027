@@ -53,6 +53,7 @@ dcda30833-[username]/
 │   │   ├── index.html
 │   │   ├── sketch.js
 │   │   ├── README.md           # Artist statement
+│   │   ├── reflection.md       # Reflection questions
 │   │   └── assets/
 │   ├── project-02-generative-visual/
 │   ├── project-03-color-composition/
@@ -75,7 +76,7 @@ dcda30833-[username]/
 - Reduces cognitive overhead (no juggling multiple repos)
 
 **Trade-offs:**
-- All work lives together, so there are no per-assignment submissions to track separately
+- All work lives together, but each assignment is still turned in on its own: two links in its D2L dropbox (see [Turning In Work](#turning-in-work))
 - Critique sessions require navigating to subfolders
 - Larger repo size by end of semester
 
@@ -101,6 +102,8 @@ project-XX-[name]/
 ├── index.html          # HTML wrapper
 ├── sketch.js           # Main code
 ├── README.md           # Artist statement (300-500 words)
+├── reflection.md       # Answers to the project's reflection questions
+├── ai_log.md           # From PROJECT 5 on, required (one line if you used no AI)
 ├── assets/             # Images, sounds, data files
 └── process/            # Optional: screenshots, iterations, notes
 ```
@@ -297,9 +300,24 @@ in Week 1, and use that copy all semester.
      copy the HTTPS URL, then run `git clone [url]` and `cd [repo-name]` to move
      into the new folder.
 4. Enable GitHub Pages once (see [GitHub Pages Setup](#github-pages-setup)).
-5. **Share the repository URL with the instructor** (through the sheet or form shared in class).
+5. When LAB 0 is done, turn it in: submit its **folder URL** and **live URL**
+   in the LAB 0 dropbox in D2L (see [Turning In Work](#turning-in-work)).
 
-That's all: copy the template, share the URL.
+That's all: copy the template, enable Pages, and turn in Lab 0.
+
+### Turning In Work
+
+Every lab and project is turned in the same way. In that assignment's
+**D2L dropbox**, submit two links:
+
+1. **The GitHub URL of its folder**, e.g.
+   `https://github.com/[username]/[repo-name]/tree/main/labs/lab-00-structure-surface`
+   (open the folder on GitHub and copy the address bar)
+2. **Its live URL**, e.g.
+   `https://[username].github.io/[repo-name]/labs/lab-00-structure-surface/`
+
+Open both links yourself before you submit. If the live one doesn't load, see
+[Troubleshooting](#troubleshooting-the-common-failures).
 
 ---
 
@@ -328,22 +346,26 @@ Your live site root will be:
 5. Write `reflection.md` before the due date
 6. Commit the finished work, **including the reflection**
 7. Push to GitHub: `git push`, then open the lab's live URL to confirm it's there
+8. Submit the folder URL and live URL in the lab's D2L dropbox
 
 ### Project Workflow
 
 1. Navigate to `projects/` and find your project folder
 2. Develop iteratively, committing often
 3. Document process in `process/` folder (optional but encouraged)
-4. Write artist statement in `README.md`
-5. Push final version before critique
-6. Be prepared to run code live in class
+4. Write your artist statement in `README.md` (300–500 words; the Final
+   Project's goes in `statement.md`) and your reflection in `reflection.md`
+5. From PROJECT 5 on, keep `ai_log.md` (one line if you used no AI)
+6. Push final version before critique, and submit the folder URL and live URL
+   in the project's D2L dropbox
+7. Be prepared to run code live in class
 
 ### End of Semester
 
 1. Populate `portfolio/index.html` with links to your best work
 2. Write your final reflection in `portfolio/reflection.md`
 3. Confirm GitHub Pages is still serving (enabled back in Week 1) — your work has been live all semester
-4. Submit your portfolio URL: `https://[username].github.io/[repo-name]/portfolio/`
+4. In the Final Portfolio dropbox in D2L, submit your repository's GitHub URL and your portfolio URL: `https://[username].github.io/[repo-name]/portfolio/`
 
 ---
 

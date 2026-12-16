@@ -3,7 +3,7 @@
 **Course:** DCDA 30833 — Creative Coding for the Humanities
 **Due:** Week 13 (Wednesday)
 **Tools:** p5.js (Tone.js optional) + a real dataset
-**Submission:** GitHub link to your project folder + short written reflection
+**Submission:** In the PROJECT 6 dropbox in D2L, your project folder's GitHub URL and its live URL (the folder holds your artist statement and reflection)
 
 ---
 
@@ -147,7 +147,7 @@ something other than you**.
 - **Keep `ai_log.md`** — tool, prompts, what you kept, what you rejected and why.
   Include any place the assistant changed your data without being asked.
 
-Using no AI is a documented choice; say so in the README.
+Using no AI is a documented choice; say so in `ai_log.md` (one line is enough).
 
 ---
 
@@ -166,16 +166,19 @@ Using no AI is a documented choice; say so in the README.
 Your project folder must include:
 
 - `index.html`, `sketch.js`, and your data file
-- `README.md` explaining:
+- `README.md`: your artist statement (300–500 words), addressing:
     - the dataset, its source, its retrieval date, and who made it and why
     - the mapping, stated as a defensible correspondence
     - **the refusal** — what the system will not show, and why that one
     - what you did with rows that didn't parse cleanly
-- `ai_log.md`, if you used an assistant
+- `ai_log.md`: required. If you used no AI, one line saying so is enough.
+- `reflection.md`: your answers to the reflection questions below
 
 ---
 
 ## Reflection (5–7 Sentences)
+
+Answer in `reflection.md` in your project folder.
 
 Whose decisions were already inside your dataset before you touched it — what did
 someone else decide to count, and to leave uncounted? Having built three mappings

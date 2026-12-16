@@ -3,8 +3,7 @@
 **Course:** DCDA 30833 --- Creative Coding for the Humanities\
 **Due:** Week 2 (Wednesday)\
 **Tools:** p5.js\
-**Submission:** GitHub link to your project folder + short written
-reflection
+**Submission:** In the PROJECT 1 dropbox in D2L, your project folder's GitHub URL and its live URL (the folder holds your artist statement and reflection)
 
 ------------------------------------------------------------------------
 
@@ -114,7 +113,22 @@ treat each work as a rule set to recover, not a style to copy.
 
 ------------------------------------------------------------------------
 
+## Process Documentation Requirements
+
+Your project folder must include:
+
+-   `index.html` and `sketch.js`
+-   A `README.md` artist statement (300--500 words) addressing:
+    -   What rules govern the system?
+    -   What behavior emerges from those rules?
+    -   What did you discover by building it?
+-   `reflection.md`: your answers to the reflection questions below
+
+------------------------------------------------------------------------
+
 ## Reflection (5--7 Sentences)
+
+Answer in `reflection.md` in your project folder.
 
 What rule defines your system?\
 How does it change over time?\

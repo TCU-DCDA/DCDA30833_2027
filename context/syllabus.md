@@ -232,7 +232,9 @@ There are none. All assessment is project-based.
 
 Each major project is accompanied by a short **artist statement** (300–500
 words) articulating the conceptual stakes of the system and the decisions behind
-its behavior — what the system does, not what you meant by it.
+its behavior — what the system does, not what you meant by it. It lives in the
+project folder's `README.md`; the Final Project's runs 400–600 words, in
+`statement.md`.
 
 ### Labs, Presentations & Critiques
 
@@ -264,6 +266,10 @@ percentage weight. The full set of work expected of you is:
 | Critique participation | Ongoing | Throughout |
 | Final Project | 1 | Finals period |
 | Final Portfolio & self-evaluation | 1 | Finals week |
+
+**Submitting work.** Every lab and project lives in your course repository and
+is live on GitHub Pages. To turn one in, submit two links in its **D2L
+dropbox**: the GitHub URL of its folder and its live URL.
 
 Your final grade is arrived at through the self-evaluation described below,
 based on the whole of that record.

@@ -3,7 +3,7 @@
 **Course:** DCDA 30833 — Creative Coding for the Humanities
 **Due:** Week 8 (Monday)
 **Tools:** p5.js + AI assistant (Claude, ChatGPT, or similar)
-**Submission:** GitHub link to your lab folder
+**Submission:** In the LAB 7 dropbox in D2L, your lab folder's GitHub URL and its live URL
 
 ---
 
@@ -80,11 +80,11 @@ Your lab folder should contain:
 lab-07-prompt-as-material/
 ├── index.html
 ├── sketch.js
-├── conversation.md      # Annotated excerpts (see below)
+├── ai_log.md           # Annotated excerpts (see below)
 └── reflection.md
 ```
 
-### conversation.md Format
+### ai_log.md Format
 
 Document **3-5 key moments** from your AI conversation. For each:
 

@@ -3,7 +3,7 @@
 **Course:** DCDA 30833 --- Creative Coding for the Humanities\
 **Due:** Week 2 (Monday)\
 **Tools:** HTML + CSS\
-**Submission:** GitHub link to your lab folder
+**Submission:** In the LAB 0 dropbox in D2L, your lab folder's GitHub URL and its live URL
 
 ------------------------------------------------------------------------
 

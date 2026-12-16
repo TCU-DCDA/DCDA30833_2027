@@ -3,7 +3,7 @@
 **Course:** DCDA 30833 — Creative Coding for the Humanities
 **Due:** Finals week
 **Tools:** GitHub Pages (already running since Week 1)
-**Submission:** The URL of your published portfolio
+**Submission:** In the Final Portfolio dropbox in D2L, your repository's GitHub URL and your portfolio's live URL
 
 ---
 
@@ -107,7 +107,7 @@ through. That conversation is part of the design, not a penalty.
 - [ ] Every link tested from outside your own machine
 - [ ] Reflection (600–900 words) published or committed
 - [ ] Self-evaluation (300–500 words) with a proposed grade
-- [ ] Repository readable — READMEs present, `ai_log.md` where applicable
+- [ ] Repository readable — READMEs present, `ai_log.md` in every project from PROJECT 5 on
 
 ---
 
