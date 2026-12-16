@@ -124,7 +124,7 @@ collaborator, continuous with the rest.
 It also means the collaboration is *part of the work*, not scaffolding to hide.
 In a course where systems dramatize states, *how* you worked with your
 collaborators is itself something the work performs — which is why documenting
-the exchange (an annotated `conversation.md`) exposes the form rather than
+the exchange (an annotated `ai_log.md`) exposes the form rather than
 burdening it.
 
 ## Where this leads

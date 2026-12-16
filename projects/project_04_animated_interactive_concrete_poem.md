@@ -3,8 +3,7 @@
 **Course:** DCDA 30833 --- Creative Coding for the Humanities\
 **Due:** Week 8 (Wednesday)\
 **Tools:** p5.js (optionally with AI-generated text from LAB 7)\
-**Submission:** GitHub link to your project folder + short written
-reflection
+**Submission:** In the PROJECT 4 dropbox in D2L, your project folder's GitHub URL and its live URL (the folder holds your artist statement and reflection)
 
 ------------------------------------------------------------------------
 
@@ -123,11 +122,15 @@ Your project folder must include:
     -   What rule moves the text?
     -   What does the interaction change?
     -   What state does the system dramatize?
+    -   End with **2--3 questions** you most want addressed in feedback (they count toward the word range)
 -   If you used AI text: a note on what it contributed and what you curated
+-   `reflection.md`: your answers to the reflection questions below
 
 ------------------------------------------------------------------------
 
 ## Reflection (5--7 Sentences)
+
+Answer in `reflection.md` in your project folder.
 
 What rule governs your text's behavior?\
 What does the reader's interaction actually change?\

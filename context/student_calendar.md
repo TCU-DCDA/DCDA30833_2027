@@ -67,7 +67,7 @@ automatically live at its own URL.
 | Day | Topic | In class | Due |
 | :--- | :--- | :--- | :--- |
 | **Mon** Feb 1 | What does randomness reveal — and destroy? | Live build: let the machine roll, then tame it one rule at a time. Aside: seeding AI. | — |
-| **Wed** Feb 3 | Studio | Work session on LAB 2. *Last day to drop with a W.* | <span class="chip chip-key">[LAB 2](../labs/lab_02_random_without_design.html)</span> |
+| **Wed** Feb 3 | Studio | Work session on LAB 2. *Last day to withdraw with no penalty (W grade).* | <span class="chip chip-key">[LAB 2](../labs/lab_02_random_without_design.html)</span> |
 
 ### Week 4 (Feb 8–10) — Generative Visual Systems
 

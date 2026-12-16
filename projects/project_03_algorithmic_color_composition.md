@@ -3,8 +3,7 @@
 **Course:** DCDA 30833 --- Creative Coding for the Humanities\
 **Due:** Week 6 (Wednesday)\
 **Tools:** p5.js\
-**Submission:** GitHub link to your project folder + short written
-reflection
+**Submission:** In the PROJECT 3 dropbox in D2L, your project folder's GitHub URL and its live URL (the folder holds your artist statement and reflection)
 
 ------------------------------------------------------------------------
 
@@ -126,14 +125,18 @@ You may not use unconstrained RGB randomness.
 Your project folder must include:
 
 -   `sketch.js`
--   A `README.md` explaining:
+-   A `README.md` artist statement (300--500 words) addressing:
     -   the palette or hue system
     -   how variation is produced
     -   what constraints shape color behavior
+    -   End with **2--3 questions** you most want addressed in feedback (they count toward the word range)
+-   `reflection.md`: your answers to the reflection questions below
 
 ------------------------------------------------------------------------
 
 ## Reflection (5--7 Sentences)
+
+Answer in `reflection.md` in your project folder.
 
 How did limiting color change your thinking? Which color rule mattered
 most? Did structure or color feel more dominant in this system? What

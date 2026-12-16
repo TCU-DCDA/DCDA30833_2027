@@ -3,7 +3,7 @@
 **Course:** DCDA 30833 — Creative Coding for the Humanities
 **Due:** Week 12 (Wednesday)
 **Tools:** p5.js + a CSV or JSON file
-**Submission:** GitHub link to your sketch (include the data file)
+**Submission:** In the LAB 10 dropbox in D2L, your lab folder's GitHub URL and its live URL (commit the data file with it)
 
 ---
 

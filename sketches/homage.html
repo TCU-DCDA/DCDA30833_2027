@@ -48,18 +48,20 @@ function renderArt() {
   // pick four distinct palette colors for the four nested squares
   const chosen = shuffle(PALETTE.slice()).slice(0, 4);
 
-  const S = width * 0.84;              // outermost square size
+  const S = min(width, height) * 0.84;   // outermost square: sized from the shorter side so it always fits
   const cx = width / 2;
   const baseY = height / 2;
   const sizes = [1.0, 0.74, 0.5, 0.28];    // size fraction per nested layer
 
-  background(chosen[0]);
+  // a neutral field, so the outermost square (the "painting") reads as a square
+  background(244, 243, 238);
 
   for (let i = 0; i < 4; i++) {
     const s = S * sizes[i];
-    // shift each smaller square UP, leaving more room at the bottom —
-    // Albers' signature off-center nesting
-    const cy = baseY - (S - s) * 0.17;
+    // shift each smaller square DOWN: the band below it is half as wide as the
+    // bands at its sides, the band above one and a half times as wide.
+    // That is Albers' signature off-center nesting.
+    const cy = baseY + (S - s) * 0.25;
     fill(chosen[i]);
     rect(cx, cy, s, s);
   }

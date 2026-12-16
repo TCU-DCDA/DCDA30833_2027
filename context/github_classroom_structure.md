@@ -20,6 +20,10 @@ This minimizes overhead, shows the full semester arc in commit history, and natu
 
 **Created from template:** [`DCDA30833-template`](https://github.com/TCU-DCDA/DCDA30833-template) (a GitHub *template repository* — see [Getting Your Repository](#getting-your-repository) below)
 
+This is the layout by the **end** of the semester. The template starts you off
+with Labs 0 and 1 and Project 1 already in place (starter files included); you
+add the other lab folders as you go, and fill the empty project folders.
+
 ```
 dcda30833-[username]/
 ├── README.md
@@ -49,6 +53,7 @@ dcda30833-[username]/
 │   │   ├── index.html
 │   │   ├── sketch.js
 │   │   ├── README.md           # Artist statement
+│   │   ├── reflection.md       # Reflection questions
 │   │   └── assets/
 │   ├── project-02-generative-visual/
 │   ├── project-03-color-composition/
@@ -71,7 +76,7 @@ dcda30833-[username]/
 - Reduces cognitive overhead (no juggling multiple repos)
 
 **Trade-offs:**
-- All work lives together, so there are no per-assignment submissions to track separately
+- All work lives together, but each assignment is still turned in on its own: two links in its D2L dropbox (see [Turning In Work](#turning-in-work))
 - Critique sessions require navigating to subfolders
 - Larger repo size by end of semester
 
@@ -97,6 +102,8 @@ project-XX-[name]/
 ├── index.html          # HTML wrapper
 ├── sketch.js           # Main code
 ├── README.md           # Artist statement (300-500 words)
+├── reflection.md       # Answers to the project's reflection questions
+├── ai_log.md           # From PROJECT 5 on, required (one line if you used no AI)
 ├── assets/             # Images, sounds, data files
 └── process/            # Optional: screenshots, iterations, notes
 ```
@@ -283,11 +290,34 @@ in Week 1, and use that copy all semester.
 ### Week 1
 
 1. Open the [template repo](https://github.com/TCU-DCDA/DCDA30833-template) and click **"Use this template" → "Create a new repository."**
-2. Name it (e.g., `dcda30833-yourname`) and make it **Public.**
-3. Clone it, and enable GitHub Pages once (see [Workflow for Students](#workflow-for-students)).
-4. **Share the repository URL with the instructor** (through the sheet or form shared in class).
+2. Set **Owner** to your own GitHub account, name it (e.g., `dcda30833-yourname`),
+   choose **Public**, and click **Create repository**. You are now on *your*
+   copy; check that the address shows your username, not `TCU-DCDA`.
+3. Clone **your copy**, not the template:
+   - **GitHub Desktop:** File → Clone repository → pick `dcda30833-yourname` →
+     choose where to save it → Clone.
+   - **Command line:** on your repo's page, click the green **Code** button and
+     copy the HTTPS URL, then run `git clone [url]` and `cd [repo-name]` to move
+     into the new folder.
+4. Enable GitHub Pages once (see [GitHub Pages Setup](#github-pages-setup)).
+5. When LAB 0 is done, turn it in: submit its **folder URL** and **live URL**
+   in the LAB 0 dropbox in D2L (see [Turning In Work](#turning-in-work)).
 
-That's all: copy the template, share the URL.
+That's all: copy the template, enable Pages, and turn in Lab 0.
+
+### Turning In Work
+
+Every lab and project is turned in the same way. In that assignment's
+**D2L dropbox**, submit two links:
+
+1. **The GitHub URL of its folder**, e.g.
+   `https://github.com/[username]/[repo-name]/tree/main/labs/lab-00-structure-surface`
+   (open the folder on GitHub and copy the address bar)
+2. **Its live URL**, e.g.
+   `https://[username].github.io/[repo-name]/labs/lab-00-structure-surface/`
+
+Open both links yourself before you submit. If the live one doesn't load, see
+[Troubleshooting](#troubleshooting-the-common-failures).
 
 ---
 
@@ -296,8 +326,8 @@ That's all: copy the template, share the URL.
 ### Initial Setup (Week 1)
 
 1. Create your repo from the [course template](https://github.com/TCU-DCDA/DCDA30833-template) ("Use this template" → "Create a new repository"), or accept the GitHub Classroom link if your section uses it
-2. Clone your repo locally
-3. Open in VS Code
+2. Clone your repo locally (your copy, not the template; see [Getting Your Repository](#getting-your-repository))
+3. Open the cloned folder in VS Code
 4. Familiarize yourself with the folder structure
 5. **Enable GitHub Pages now, not at the end of the semester** (Settings → Pages → Source: Deploy from a branch → Branch: `main`, folder: `/ (root)` → Save). Once Lab 0 is pushed, it is live on the web — and so is every lab and project after it. Deployment becomes a routine part of each assignment, not a finals-week scramble.
 
@@ -307,28 +337,36 @@ Your live site root will be:
 ### Weekly Lab Workflow
 
 1. Pull latest (if working across machines): `git pull`
-2. Navigate to `labs/` and create new folder: `lab-XX-name/`
-3. Add `index.html`, `sketch.js`, `reflection.md`
-4. Code, experiment, break things
-5. Commit frequently with meaningful messages
-6. Write reflection before the due date
-7. Push to GitHub: `git push`
+2. Find or make the lab's folder. **Labs 0 and 1 are already in your repo**
+   with their starter files; work in those. From Lab 2 on, create
+   `labs/lab-XX-name/` and add `index.html`, `sketch.js`, and `reflection.md`
+   (copying Lab 1's `index.html` is the easiest way to get a working wrapper)
+3. Code, experiment, break things
+4. Commit frequently with meaningful messages
+5. Write `reflection.md` before the due date
+6. Commit the finished work, **including the reflection**
+7. Push to GitHub: `git push`, then open the lab's live URL to confirm it's there
+8. Submit the folder URL and live URL in the lab's D2L dropbox
 
 ### Project Workflow
 
 1. Navigate to `projects/` and find your project folder
 2. Develop iteratively, committing often
 3. Document process in `process/` folder (optional but encouraged)
-4. Write artist statement in `README.md`
-5. Push final version before critique
-6. Be prepared to run code live in class
+4. Write your artist statement in `README.md` (300–500 words; the Final
+   Project's goes in `statement.md`), ending with the 2–3 questions you most
+   want addressed in feedback, and your reflection in `reflection.md`
+5. From PROJECT 5 on, keep `ai_log.md` (one line if you used no AI)
+6. Push final version before critique, and submit the folder URL and live URL
+   in the project's D2L dropbox
+7. Be prepared to run code live in class
 
 ### End of Semester
 
 1. Populate `portfolio/index.html` with links to your best work
 2. Write your final reflection in `portfolio/reflection.md`
 3. Confirm GitHub Pages is still serving (enabled back in Week 1) — your work has been live all semester
-4. Submit your portfolio URL: `https://[username].github.io/[repo-name]/portfolio/`
+4. In the Final Portfolio dropbox in D2L, submit your repository's GitHub URL and your portfolio URL: `https://[username].github.io/[repo-name]/portfolio/`
 
 ---
 
@@ -338,7 +376,8 @@ You need only a little Git. We cover it in Week 1 alongside Lab 0.
 
 **Essential commands:**
 ```bash
-git clone [url]          # Get the repo (once, at start)
+git clone [url]          # Get your copy (once, at start)
+cd [repo-name]           # Move into it: run every other command from inside this folder
 git pull                 # Download any changes
 git add .                # Stage all changes
 git commit -m "message"  # Save snapshot
@@ -346,6 +385,18 @@ git push                 # Upload to GitHub
 ```
 
 **GUI Alternative:** You can use GitHub Desktop or VS Code's built-in Source Control panel to avoid command line entirely. Both work well for this workflow.
+
+**First time on the command line?** Two one-time steps:
+- **Tell Git who you are** before your first commit:
+  `git config --global user.name "Your Name"` and
+  `git config --global user.email "you@example.com"` (use the email on your
+  GitHub account). See GitHub's
+  [setting your username in Git](https://docs.github.com/en/get-started/git-basics/setting-your-username-in-git).
+- **Signing in to push:** GitHub no longer accepts your account password on the
+  command line. The simplest fix is to sign in to GitHub Desktop, which stores
+  your login; otherwise Git will ask you to sign in through the browser, or you
+  can use a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+  GitHub Desktop users can skip both steps.
 
 **Commit message tips:**
 - Describe what changed: "Add color variation to grid"
@@ -376,11 +427,15 @@ With root serving, everything is reachable by its folder path:
 | Any lab | `https://[username].github.io/[repo-name]/labs/lab-03-controlled-randomness/` |
 | Any project | `https://[username].github.io/[repo-name]/projects/project-01-self-portrait/` |
 
-A URL resolves to a folder only if that folder contains an `index.html`. (Optionally, add an `index.html` at the repo root that links to all work — a semester-long landing page.)
+A URL resolves to a folder only if that folder contains an `index.html`. Your repo root already has one, a landing page linking to Labs, Projects, and Portfolio; make it your own as the semester goes on.
+
+**Your first live check:** after enabling Pages, open your Lab 0 page directly at
+`https://[username].github.io/[repo-name]/labs/lab-00-structure-surface/`. The
+root URL shows the landing page, not Lab 0.
 
 ### Troubleshooting (the common failures)
 
-- **Blank page / 404 right after enabling:** Pages can take 1–2 minutes to build and publish the first time. Wait, then hard-refresh.
+- **Blank page / 404 right after enabling:** the first build usually takes a minute or two but can take up to 10. Check **Settings → Pages**: when it shows "Your site is live at…", click **Visit site**. The **Actions** tab shows the build in progress. Don't change settings while it's still building.
 - **404 on a sketch folder:** that folder is missing an `index.html`, or the URL doesn't match the folder name.
 - **Works locally, blank when live:** almost always a **case-sensitivity** mismatch. GitHub Pages is case-sensitive; `Sketch.js` referenced as `sketch.js` fails on the server though it worked on macOS/Windows. Match capitalization exactly.
 - **Sketch loads but is empty:** open the browser console (F12). A failed `<script src>` path or a missing library tag is the usual cause.

@@ -3,8 +3,7 @@
 **Course:** DCDA 30833 --- Creative Coding for the Humanities\
 **Due:** Week 2 (Wednesday)\
 **Tools:** p5.js\
-**Submission:** GitHub link to your project folder + short written
-reflection
+**Submission:** In the PROJECT 1 dropbox in D2L, your project folder's GitHub URL and its live URL (the folder holds your artist statement and reflection)
 
 ------------------------------------------------------------------------
 
@@ -64,7 +63,7 @@ treat each work as a rule set to recover, not a style to copy.
 -   Manfred Mohr — [emohr.com](https://www.emohr.com/) (his own algorithm notes)
 
 <div class="sketch-strip">
-<figure><iframe src="../sketches/interruptions.html" title="Interruptions (live recreation)" loading="lazy"></iframe><figcaption>Our live <strong>Interruptions</strong> recreation (after Molnár) — move the mouse; <a href="../sketches/interruptions.html">open full size</a></figcaption></figure>
+<figure><iframe src="../sketches/interruptions.html" title="Interruptions (live recreation)" loading="lazy"></iframe><figcaption>Our live <strong>Interruptions</strong> recreation (after Molnár) — click to redraw (it also redraws every six seconds); <a href="../sketches/interruptions.html">open full size</a></figcaption></figure>
 </div>
 
 **Autopsy questions (ask of each):**
@@ -114,7 +113,23 @@ treat each work as a rule set to recover, not a style to copy.
 
 ------------------------------------------------------------------------
 
+## Process Documentation Requirements
+
+Your project folder must include:
+
+-   `index.html` and `sketch.js`
+-   A `README.md` artist statement (300--500 words) addressing:
+    -   What rules govern the system?
+    -   What behavior emerges from those rules?
+    -   What did you discover by building it?
+    -   End with **2--3 questions** you most want addressed in feedback (they count toward the word range)
+-   `reflection.md`: your answers to the reflection questions below
+
+------------------------------------------------------------------------
+
 ## Reflection (5--7 Sentences)
+
+Answer in `reflection.md` in your project folder.
 
 What rule defines your system?\
 How does it change over time?\

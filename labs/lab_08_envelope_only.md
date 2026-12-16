@@ -3,7 +3,7 @@
 **Course:** DCDA 30833 — Creative Coding for the Humanities
 **Due:** Week 9 (Wednesday)
 **Tools:** p5.js + Tone.js
-**Submission:** GitHub link to your sketch
+**Submission:** In the LAB 8 dropbox in D2L, your lab folder's GitHub URL and its live URL
 
 ---
 

@@ -42,6 +42,10 @@ student)</h3>
 href="https://github.com/TCU-DCDA/DCDA30833-template"><code>DCDA30833-template</code></a>
 (a GitHub <em>template repository</em> — see <a
 href="#getting-your-repository">Getting Your Repository</a> below)</p>
+<p>This is the layout by the <strong>end</strong> of the semester. The
+template starts you off with Labs 0 and 1 and Project 1 already in place
+(starter files included); you add the other lab folders as you go, and
+fill the empty project folders.</p>
 <pre><code>dcda30833-[username]/
 ├── README.md
 ├── labs/
@@ -70,6 +74,7 @@ href="#getting-your-repository">Getting Your Repository</a> below)</p>
 │   │   ├── index.html
 │   │   ├── sketch.js
 │   │   ├── README.md           # Artist statement
+│   │   ├── reflection.md       # Reflection questions
 │   │   └── assets/
 │   ├── project-02-generative-visual/
 │   ├── project-03-color-composition/
@@ -92,8 +97,9 @@ href="#getting-your-repository">Getting Your Repository</a> below)</p>
 </ul>
 <p><strong>Trade-offs:</strong></p>
 <ul>
-<li>All work lives together, so there are no per-assignment submissions
-to track separately</li>
+<li>All work lives together, but each assignment is still turned in on
+its own: two links in its D2L dropbox (see <a
+href="#turning-in-work">Turning In Work</a>)</li>
 <li>Critique sessions require navigating to subfolders</li>
 <li>Larger repo size by end of semester</li>
 </ul>
@@ -111,6 +117,8 @@ to track separately</li>
 ├── index.html          # HTML wrapper
 ├── sketch.js           # Main code
 ├── README.md           # Artist statement (300-500 words)
+├── reflection.md       # Answers to the project&#39;s reflection questions
+├── ai_log.md           # From PROJECT 5 on, required (one line if you used no AI)
 ├── assets/             # Images, sounds, data files
 └── process/            # Optional: screenshots, iterations, notes</code></pre>
 <h4 id="portfolio-portfolio">Portfolio (<code>portfolio/</code>)</h4>
@@ -275,14 +283,40 @@ your own copy of it once, in Week 1, and use that copy all semester.</p>
 href="https://github.com/TCU-DCDA/DCDA30833-template">template repo</a>
 and click <strong>"Use this template" → "Create a new
 repository."</strong></li>
-<li>Name it (e.g., <code>dcda30833-yourname</code>) and make it
-<strong>Public.</strong></li>
-<li>Clone it, and enable GitHub Pages once (see <a
-href="#workflow-for-students">Workflow for Students</a>).</li>
-<li><strong>Share the repository URL with the instructor</strong>
-(through the sheet or form shared in class).</li>
+<li>Set <strong>Owner</strong> to your own GitHub account, name it
+(e.g., <code>dcda30833-yourname</code>), choose <strong>Public</strong>,
+and click <strong>Create repository</strong>. You are now on
+<em>your</em> copy; check that the address shows your username, not
+<code>TCU-DCDA</code>.</li>
+<li>Clone <strong>your copy</strong>, not the template:
+<ul>
+<li><strong>GitHub Desktop:</strong> File → Clone repository → pick
+<code>dcda30833-yourname</code> → choose where to save it → Clone.</li>
+<li><strong>Command line:</strong> on your repo's page, click the green
+<strong>Code</strong> button and copy the HTTPS URL, then run
+<code>git clone [url]</code> and <code>cd [repo-name]</code> to move
+into the new folder.</li>
+</ul></li>
+<li>Enable GitHub Pages once (see <a href="#github-pages-setup">GitHub
+Pages Setup</a>).</li>
+<li>When LAB 0 is done, turn it in: submit its <strong>folder
+URL</strong> and <strong>live URL</strong> in the LAB 0 dropbox in D2L
+(see <a href="#turning-in-work">Turning In Work</a>).</li>
 </ol>
-<p>That's all: copy the template, share the URL.</p>
+<p>That's all: copy the template, enable Pages, and turn in Lab 0.</p>
+<h3 id="turning-in-work">Turning In Work</h3>
+<p>Every lab and project is turned in the same way. In that assignment's
+<strong>D2L dropbox</strong>, submit two links:</p>
+<ol type="1">
+<li><strong>The GitHub URL of its folder</strong>, e.g.
+<code>https://github.com/[username]/[repo-name]/tree/main/labs/lab-00-structure-surface</code>
+(open the folder on GitHub and copy the address bar)</li>
+<li><strong>Its live URL</strong>, e.g.
+<code>https://[username].github.io/[repo-name]/labs/lab-00-structure-surface/</code></li>
+</ol>
+<p>Open both links yourself before you submit. If the live one doesn't
+load, see <a
+href="#troubleshooting-the-common-failures">Troubleshooting</a>.</p>
 <hr />
 <h2 id="workflow-for-students">Workflow for Students</h2>
 <h3 id="initial-setup-week-1">Initial Setup (Week 1)</h3>
@@ -291,8 +325,9 @@ href="#workflow-for-students">Workflow for Students</a>).</li>
 href="https://github.com/TCU-DCDA/DCDA30833-template">course
 template</a> ("Use this template" → "Create a new repository"), or
 accept the GitHub Classroom link if your section uses it</li>
-<li>Clone your repo locally</li>
-<li>Open in VS Code</li>
+<li>Clone your repo locally (your copy, not the template; see <a
+href="#getting-your-repository">Getting Your Repository</a>)</li>
+<li>Open the cloned folder in VS Code</li>
 <li>Familiarize yourself with the folder structure</li>
 <li><strong>Enable GitHub Pages now, not at the end of the
 semester</strong> (Settings → Pages → Source: Deploy from a branch →
@@ -306,14 +341,20 @@ finals-week scramble.</li>
 <h3 id="weekly-lab-workflow">Weekly Lab Workflow</h3>
 <ol type="1">
 <li>Pull latest (if working across machines): <code>git pull</code></li>
-<li>Navigate to <code>labs/</code> and create new folder:
-<code>lab-XX-name/</code></li>
-<li>Add <code>index.html</code>, <code>sketch.js</code>,
-<code>reflection.md</code></li>
+<li>Find or make the lab's folder. <strong>Labs 0 and 1 are already in
+your repo</strong> with their starter files; work in those. From Lab 2
+on, create <code>labs/lab-XX-name/</code> and add
+<code>index.html</code>, <code>sketch.js</code>, and
+<code>reflection.md</code> (copying Lab 1's <code>index.html</code> is
+the easiest way to get a working wrapper)</li>
 <li>Code, experiment, break things</li>
 <li>Commit frequently with meaningful messages</li>
-<li>Write reflection before the due date</li>
-<li>Push to GitHub: <code>git push</code></li>
+<li>Write <code>reflection.md</code> before the due date</li>
+<li>Commit the finished work, <strong>including the
+reflection</strong></li>
+<li>Push to GitHub: <code>git push</code>, then open the lab's live URL
+to confirm it's there</li>
+<li>Submit the folder URL and live URL in the lab's D2L dropbox</li>
 </ol>
 <h3 id="project-workflow">Project Workflow</h3>
 <ol type="1">
@@ -321,8 +362,14 @@ finals-week scramble.</li>
 <li>Develop iteratively, committing often</li>
 <li>Document process in <code>process/</code> folder (optional but
 encouraged)</li>
-<li>Write artist statement in <code>README.md</code></li>
-<li>Push final version before critique</li>
+<li>Write your artist statement in <code>README.md</code> (300–500
+words; the Final Project's goes in <code>statement.md</code>), ending
+with the 2–3 questions you most want addressed in feedback, and your
+reflection in <code>reflection.md</code></li>
+<li>From PROJECT 5 on, keep <code>ai_log.md</code> (one line if you used
+no AI)</li>
+<li>Push final version before critique, and submit the folder URL and
+live URL in the project's D2L dropbox</li>
 <li>Be prepared to run code live in class</li>
 </ol>
 <h3 id="end-of-semester">End of Semester</h3>
@@ -333,7 +380,8 @@ work</li>
 <code>portfolio/reflection.md</code></li>
 <li>Confirm GitHub Pages is still serving (enabled back in Week 1) —
 your work has been live all semester</li>
-<li>Submit your portfolio URL:
+<li>In the Final Portfolio dropbox in D2L, submit your repository's
+GitHub URL and your portfolio URL:
 <code>https://[username].github.io/[repo-name]/portfolio/</code></li>
 </ol>
 <hr />
@@ -342,14 +390,31 @@ your work has been live all semester</li>
 0.</p>
 <p><strong>Essential commands:</strong></p>
 <div class="sourceCode" id="cb12"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="pp">[</span><span class="ss">url</span><span class="pp">]</span>          <span class="co"># Get the repo (once, at start)</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull                 <span class="co"># Download any changes</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .                <span class="co"># Stage all changes</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;message&quot;</span>  <span class="co"># Save snapshot</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                 <span class="co"># Upload to GitHub</span></span></code></pre></div>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="pp">[</span><span class="ss">url</span><span class="pp">]</span>          <span class="co"># Get your copy (once, at start)</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="pp">[</span><span class="ss">repo</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span>           <span class="co"># Move into it: run every other command from inside this folder</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull                 <span class="co"># Download any changes</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .                <span class="co"># Stage all changes</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;message&quot;</span>  <span class="co"># Save snapshot</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                 <span class="co"># Upload to GitHub</span></span></code></pre></div>
 <p><strong>GUI Alternative:</strong> You can use GitHub Desktop or VS
 Code's built-in Source Control panel to avoid command line entirely.
 Both work well for this workflow.</p>
+<p><strong>First time on the command line?</strong> Two one-time
+steps:</p>
+<ul>
+<li><strong>Tell Git who you are</strong> before your first commit:
+<code>git config --global user.name "Your Name"</code> and
+<code>git config --global user.email "you@example.com"</code> (use the
+email on your GitHub account). See GitHub's <a
+href="https://docs.github.com/en/get-started/git-basics/setting-your-username-in-git">setting
+your username in Git</a>.</li>
+<li><strong>Signing in to push:</strong> GitHub no longer accepts your
+account password on the command line. The simplest fix is to sign in to
+GitHub Desktop, which stores your login; otherwise Git will ask you to
+sign in through the browser, or you can use a <a
+href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">personal
+access token</a>. GitHub Desktop users can skip both steps.</li>
+</ul>
 <p><strong>Commit message tips:</strong></p>
 <ul>
 <li>Describe what changed: "Add color variation to grid"</li>
@@ -402,15 +467,22 @@ the portfolio.</p>
 </tbody>
 </table>
 <p>A URL resolves to a folder only if that folder contains an
-<code>index.html</code>. (Optionally, add an <code>index.html</code> at
-the repo root that links to all work — a semester-long landing
-page.)</p>
+<code>index.html</code>. Your repo root already has one, a landing page
+linking to Labs, Projects, and Portfolio; make it your own as the
+semester goes on.</p>
+<p><strong>Your first live check:</strong> after enabling Pages, open
+your Lab 0 page directly at
+<code>https://[username].github.io/[repo-name]/labs/lab-00-structure-surface/</code>.
+The root URL shows the landing page, not Lab 0.</p>
 <h3 id="troubleshooting-the-common-failures">Troubleshooting (the common
 failures)</h3>
 <ul>
-<li><strong>Blank page / 404 right after enabling:</strong> Pages can
-take 1–2 minutes to build and publish the first time. Wait, then
-hard-refresh.</li>
+<li><strong>Blank page / 404 right after enabling:</strong> the first
+build usually takes a minute or two but can take up to 10. Check
+<strong>Settings → Pages</strong>: when it shows "Your site is live
+at…", click <strong>Visit site</strong>. The <strong>Actions</strong>
+tab shows the build in progress. Don't change settings while it's still
+building.</li>
 <li><strong>404 on a sketch folder:</strong> that folder is missing an
 <code>index.html</code>, or the URL doesn't match the folder name.</li>
 <li><strong>Works locally, blank when live:</strong> almost always a

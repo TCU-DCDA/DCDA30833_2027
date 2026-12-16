@@ -3,8 +3,7 @@
 **Course:** DCDA 30833 --- Creative Coding for the Humanities\
 **Due:** Week 4 (Wednesday)\
 **Tools:** p5.js\
-**Submission:** GitHub link to your project folder + short written
-reflection
+**Submission:** In the PROJECT 2 dropbox in D2L, your project folder's GitHub URL and its live URL (the folder holds your artist statement and reflection)
 
 ------------------------------------------------------------------------
 
@@ -92,7 +91,23 @@ special attention to *where chance is let in and how it is bounded.*
 
 ------------------------------------------------------------------------
 
+## Process Documentation Requirements
+
+Your project folder must include:
+
+-   `index.html` and `sketch.js`
+-   A `README.md` artist statement (300--500 words) addressing:
+    -   What rules govern the system?
+    -   How do chance and constraint work together in it?
+    -   What did you discover by building it?
+    -   End with **2--3 questions** you most want addressed in feedback (they count toward the word range)
+-   `reflection.md`: your answers to the reflection questions below
+
+------------------------------------------------------------------------
+
 ## Reflection (5--7 Sentences)
+
+Answer in `reflection.md` in your project folder.
 
 What rule defines the system?\
 Where does randomness enter?\

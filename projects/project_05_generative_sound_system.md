@@ -3,7 +3,7 @@
 **Course:** DCDA 30833 — Creative Coding for the Humanities
 **Due:** Week 11 (Wednesday)
 **Tools:** p5.js + Tone.js
-**Submission:** GitHub link to your project folder + short written reflection
+**Submission:** In the PROJECT 5 dropbox in D2L, your project folder's GitHub URL and its live URL (the folder holds your artist statement and reflection)
 
 ---
 
@@ -161,8 +161,8 @@ it — and keep the discipline from LAB 7:
   The rejections are the interesting part — they are where your judgment is
   visible.
 
-If you use no AI at all, say so in the README. That is also a documented
-methodological choice, not an omission.
+If you use no AI at all, say so in `ai_log.md`; one line is enough. That is
+also a documented methodological choice, not an omission.
 
 ---
 
@@ -171,16 +171,20 @@ methodological choice, not an omission.
 Your project folder must include:
 
 - `index.html` and `sketch.js`
-- `README.md` explaining:
+- `README.md`: your artist statement (300–500 words), addressing:
     - the organizing principle you chose, and why
     - the rule, stated plainly enough that someone could reimplement it
     - the constraint you imposed on yourself
     - what the visual layer reports on
-- `ai_log.md`, if you used an assistant
+    - End with **2–3 questions** you most want addressed in feedback (they count toward the word range)
+- `ai_log.md`: required. If you used no AI, one line saying so is enough.
+- `reflection.md`: your answers to the reflection questions below
 
 ---
 
 ## Reflection (5–7 Sentences)
+
+Answer in `reflection.md` in your project folder.
 
 What did your system do that you did not plan? Where did you have to stop
 yourself from composing — from placing an event because it sounded good rather

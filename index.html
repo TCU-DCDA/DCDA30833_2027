@@ -80,6 +80,7 @@
     .mode { font-size: 0.76rem; color: var(--ink-soft); margin-bottom: 0.45rem; }
     .topics { font-size: 0.79rem; color: var(--faint); margin: 0 0 0.75rem; }
     .due { margin-top: auto; border-top: 1px solid var(--line); padding-top: 0.6rem; display: flex; flex-direction: column; gap: 0.32rem; }
+    .due::before { content: "Due this week"; color: var(--faint); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
     .item { font-size: 0.82rem; display: flex; gap: 0.45rem; align-items: baseline; }
     .item .label { color: var(--faint); font-size: 0.76rem; min-width: 3.4em; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
     .item.todo .name { color: var(--faint); }
@@ -161,7 +162,7 @@
     <p class="section-note">
       MW · 80-minute sessions. Each week is a tile in the chart — color where the assignment is written,
       <em>Richter grey</em> where it is still to come.
-      For dates and what is due at each meeting, see the <a href="context/student_calendar.html">Course Schedule</a>.
+      Each card lists what is <strong>due</strong> that week. For the exact day and what happens at each meeting, see the <a href="context/student_calendar.html">Course Schedule</a>.
       <br><br>
       <strong>How a unit runs:</strong> <b>Lab</b> (build the grammar) → <b>Autopsy</b> (take a precedent apart) → <b>Project</b> (synthesize). Every project opens with a precedent study — taking a system apart, not copying a look.
     </p>
@@ -175,10 +176,10 @@
           <div class="wk">Week 1</div>
           <h3>Structure → Surface → Behavior</h3>
           <div class="mode">Structure &amp; Interface</div>
-          <p class="topics">HTML as structure · CSS as rule system · Canvas · enable GitHub Pages</p>
+          <p class="topics">HTML as structure · CSS as rule system · enable GitHub Pages</p>
           <div class="deck-ref"><span class="dlabel">Slides</span><a href="slide_decks/discovery_over_expression/index.html">Discovery over Expression</a> · <a href="slide_decks/deployment/index.html">Publishing as Part of the System</a></div>
           <div class="due">
-            <div class="item"><span class="label">Lab 0</span><span class="name"><a href="labs/lab_00_structure_surface.html">Structure &amp; Surface as Systems</a></span></div>
+            <div class="item"><span class="name">Nothing due yet; LAB 0 starts here</span></div>
           </div>
         </div>
       </div>
@@ -193,6 +194,7 @@
           <p class="topics">p5.js animation · frameCount · deterministic motion</p>
           <div class="deck-ref"><span class="dlabel">Autopsy</span><a href="projects/project_01_system_based_shape_self_portrait.html#precedents-----system-autopsy-in-class">Precedents — System Autopsy</a></div>
           <div class="due">
+            <div class="item"><span class="label">Lab 0</span><span class="name"><a href="labs/lab_00_structure_surface.html">Structure &amp; Surface as Systems</a></span></div>
             <div class="item"><span class="label">Lab 1</span><span class="name"><a href="labs/lab_01_rule_without_random.html">Rule Without Random</a></span></div>
             <div class="item"><span class="label">Proj 1</span><span class="name"><a href="projects/project_01_system_based_shape_self_portrait.html">System-Based Shape Self-Portrait</a></span></div>
           </div>
@@ -231,7 +233,7 @@
         <div class="swatch" style="background:#3f8a4f"></div>
         <div class="body">
           <div class="wk">Week 4</div>
-          <h3>Generative Visual Identity</h3>
+          <h3>Generative Visual Systems</h3>
           <div class="mode">Image / Emergence</div>
           <p class="topics">Larger rule-based systems</p>
           <div class="deck-ref"><span class="dlabel">Slides</span><a href="slide_decks/the_sublime/index.html">The Sublime &amp; Discovery</a></div>
@@ -266,7 +268,6 @@
           <p class="topics">HSB vs RGB · palette as constraint</p>
           <div class="due">
             <div class="item"><span class="label">Lab 4</span><span class="name"><a href="labs/lab_04_one_hue_world.html">One-Hue World</a></span></div>
-            <div class="item"><span class="label">Lab 5</span><span class="name"><a href="labs/lab_05_palette_as_prison.html">Palette as Prison</a></span></div>
           </div>
         </div>
       </div>
@@ -281,6 +282,7 @@
           <p class="topics">Particle marks · opacity &amp; layering</p>
           <div class="deck-ref"><span class="dlabel">Autopsy</span><a href="projects/project_03_algorithmic_color_composition.html#precedents-----system-autopsy-in-class">Precedents — System Autopsy</a></div>
           <div class="due">
+            <div class="item"><span class="label">Lab 5</span><span class="name"><a href="labs/lab_05_palette_as_prison.html">Palette as Prison</a></span></div>
             <div class="item"><span class="label">Proj 3</span><span class="name"><a href="projects/project_03_algorithmic_color_composition.html">Algorithmic Color Composition</a></span></div>
           </div>
         </div>
@@ -309,7 +311,6 @@
           <p class="topics">Text as shape · letter-level animation</p>
           <div class="due">
             <div class="item"><span class="label">Lab 6</span><span class="name"><a href="labs/lab_06_text_as_object.html">Text as Object</a></span></div>
-            <div class="item"><span class="label">Lab 7</span><span class="name"><a href="labs/lab_07_prompt_as_material.html">Prompt as Material</a></span></div>
           </div>
         </div>
       </div>
@@ -324,6 +325,7 @@
           <p class="topics">Motion + text + interaction</p>
           <div class="deck-ref"><span class="dlabel">Autopsy</span><a href="projects/project_04_animated_interactive_concrete_poem.html#precedents-----system-autopsy-in-class">Precedents — System Autopsy</a></div>
           <div class="due">
+            <div class="item"><span class="label">Lab 7</span><span class="name"><a href="labs/lab_07_prompt_as_material.html">Prompt as Material</a></span></div>
             <div class="item"><span class="label">Proj 4</span><span class="name"><a href="projects/project_04_animated_interactive_concrete_poem.html">Animated &amp; Interactive Concrete Poem</a></span></div>
           </div>
         </div>
@@ -526,8 +528,8 @@
       <a href="https://github.com/TCU-DCDA/DCDA30833_2027">github.com/TCU-DCDA/DCDA30833_2027</a>
       <div class="colophon">
         Visual design after Gerhard Richter's <em>Color Charts</em> — flat color arranged within a fixed system,
-        and grey where a work is yet to be made. The schedule mirrors <code>context/semester_schedule.md</code>;
-        grey tiles mark content not yet authored.
+        and grey where a work is yet to be made. Dates and due days are in the
+        <a href="context/student_calendar.html">course schedule</a>; the light grey tile marks the final studio week.
       </div>
     </footer>
 

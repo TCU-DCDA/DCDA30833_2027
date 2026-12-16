@@ -77,10 +77,13 @@ turn in code or text you cannot explain.**
 
 ## Show your collaboration
 
-- When a lab or project uses AI, keep a short **`conversation.md`** (an AI log):
-  a few annotated moments — your prompt, what the AI gave you, and *why it
-  mattered* (a surprise, a redirection, a failure, a discovery). LAB 7 already
-  asks for this.
+- When a lab or project uses AI, keep a short **`ai_log.md`** (an AI log)
+  in its folder: a few annotated moments — your prompt, what the AI gave you,
+  and *why it mattered* (a surprise, a redirection, a failure, a discovery).
+  LAB 7 already asks for this.
+- **From PROJECT 5 on, every project includes `ai_log.md`, AI or not.** If you
+  used no AI, one line saying so is enough: opting out is a documented choice,
+  not an omission.
 - **Credit AI in your `README.md`:** which tool, used for what. State plainly
   that AI-generated material was reviewed, run, and shaped by you.
 
