@@ -219,10 +219,12 @@ How fast the crossroads vanish depends on the source: a few stanzas run out by
 - Show the state. Highlighting the last *n* words makes the machine's whole
   memory visible.
 
-**Precedents:** Andrey Markov developed the idea in 1913 by counting vowel and
-consonant sequences in Pushkin's *Eugene Onegin*: the method was literary from
-the start. Claude Shannon's 1948 "A Mathematical Theory of Communication"
-generated letter- and word-level "approximations to English" the same way.
+**Precedents:** Andrey Markov introduced the chains in 1906 as pure probability
+theory, then in 1913 turned them on literature, counting vowel and consonant
+sequences in the first 20,000 letters of Pushkin's *Eugene Onegin*. Claude
+Shannon's 1948 "A Mathematical Theory of Communication" generated letter- and
+word-level "approximations to English" the same way, by hand: open a book at
+random, find the current letter, record the one that follows.
 Allison Parrish's `shmarkov.py` is the version our sketches port.
 
 **See it run:** [markov.html](../sketches/markov.html) (Dickinson),
