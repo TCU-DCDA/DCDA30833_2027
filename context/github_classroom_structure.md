@@ -18,7 +18,7 @@ This minimizes overhead, shows the full semester arc in commit history, and natu
 
 ### Course Repository (1 per student)
 
-**Created from template:** `dcda30833` (a GitHub *template repository* — see [Getting Your Repository](#getting-your-repository) below)
+**Created from template:** [`DCDA30833-template`](https://github.com/TCU-DCDA/DCDA30833-template) (a GitHub *template repository* — see [Getting Your Repository](#getting-your-repository) below)
 
 ```
 dcda30833-[username]/
@@ -282,7 +282,7 @@ in Week 1, and use that copy all semester.
 
 ### Week 1
 
-1. Open the template repo and click **"Use this template" → "Create a new repository."**
+1. Open the [template repo](https://github.com/TCU-DCDA/DCDA30833-template) and click **"Use this template" → "Create a new repository."**
 2. Name it (e.g., `dcda30833-yourname`) and make it **Public.**
 3. Clone it, and enable GitHub Pages once (see [Workflow for Students](#workflow-for-students)).
 4. **Share the repository URL with the instructor** (through the sheet or form shared in class).
@@ -295,7 +295,7 @@ That's all: copy the template, share the URL.
 
 ### Initial Setup (Week 1)
 
-1. Create your repo from the course template ("Use this template" → "Create a new repository"), or accept the GitHub Classroom link if your section uses it
+1. Create your repo from the [course template](https://github.com/TCU-DCDA/DCDA30833-template) ("Use this template" → "Create a new repository"), or accept the GitHub Classroom link if your section uses it
 2. Clone your repo locally
 3. Open in VS Code
 4. Familiarize yourself with the folder structure
