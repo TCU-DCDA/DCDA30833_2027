@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markov chain: missing (after Allison Parrish's shmarkov.py) — DCDA 30833</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #f4f3ee; color: #1a1a1a;
+                 font-family: monospace; overflow: hidden; }
+    body { display: flex; flex-direction: column; }
+    #controls { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center;
+                padding: 10px 32px; border-bottom: 1px solid #d8d6cc; font-size: 13px; }
+    #controls button { font: inherit; padding: 2px 10px; cursor: pointer; }
+    details { flex-basis: 100%; }
+    textarea { width: 100%; height: 140px; font: inherit; margin-top: 6px; box-sizing: border-box; }
+    #stage { flex: 1; min-height: 0; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+
+<div id="controls">
+  <label>order n <input type="range" id="order" min="1" max="8" value="1"> <span id="orderVal">1</span></label>
+  <span>unit:
+    <label><input type="radio" name="level" value="word" checked> word</label>
+    <label><input type="radio" name="level" value="char"> char</label>
+  </span>
+  <button id="playBtn">pause</button>
+  <button id="stepBtn">step</button>
+  <button id="batchBtn">20 lines at once</button>
+  <label>speed <input type="range" id="speed" min="1" max="30" value="6"></label>
+  <details>
+    <summary>source text: "missing," Curt Rode (one line = one sequence; edit and retrain)</summary>
+<textarea id="corpus">I miss the mischief
+I never let myself get into
+I miss my brother
+the friends we were while
+he was starting to drink
+I miss the feeling in yoga
+on being on the brink
+of something, of
+feeling that on the other side
+—of what?—
+there's a happiness I've never known
+a happiness behind a screen
+of darkness gotten to
+by holding a position
+so long my muscles
+began to shake
+sometimes I miss
+the loneliness of bachelorhood
+the loneliness of not knowing
+how to engage
+or the loneliness
+of not knowing
+that I am engaging or engaged
+I hope someday to miss
+the unease I feel around people
+even the ones I love
+my inability to live
+without my guard
+
+I miss not being able to
+finish reading a poem
+because I had to start
+writing one
+I miss staying up until 4 am
+working on poems
+I miss believing that I started
+writing because I wanted
+to gain control of my mumbling
+I miss the fireworks
+I miss being able to sleep
+after drinking beer
+I miss learning
+how to be inbalanced
+unfair, frequently cruel
+I miss believing
+I have something to say
+I miss my arrogant posturing.
+I miss my dad walking
+I miss my sister's birth control pills
+my mom's nostalgia loop
+I miss my grandfather's keeping
+change in an old Sucrets tin
+I miss the impulsiveness
+that aggravates me in Wes and Dylan
+I miss believing that I may need to settle
+I miss the chances I had
+to cheat on Melissa
+
+I miss marijuana
+I miss not knowing
+what I know
+of my mind
+I miss how Kelly would whine
+and lick her paws
+when my parents were out of town
+I miss her distress
+the teeth she used to bite
+neighborhood friends
+I miss the feeling
+that I don't want children
+I miss the down-heartedness
+I used to feel coming
+back to Fort Worth
+I miss the clarity of hopelessness
+I miss not wanting my father to die
+I miss not wanting a better car
+I miss feeling that I could
+give comfort when I meant to give comfort
+I miss not knowing I give comfort
+by hanging around, by being here
+by drawing breath
+and saying nothing
+apparently, I give comfort in my sleep
+I wish I understood why people love me
+where their energy or enthusiasm
+for me comes from</textarea>
+    <button id="retrainBtn">retrain</button>
+  </details>
+</div>
+<div id="stage"></div>
+
+<script>
+// MARKOV CHAIN — a p5.js port of Allison Parrish's shmarkov.py (2018, MIT license).
+//
+// SOURCE: "missing," a Stir Fry Text by Curt Rode
+// (vispo.com/StirFryTexts/curt/missing/). The source text is the poem's three
+// 28-line passages, one poem line per sequence; the blank/"stir" passage is left out.
+//
+// Two ways to recombine the same lines: the Stir Fry piece swaps lines by
+// POSITION (slot 5 of one passage for slot 5 of another), while this chain
+// joins them at shared WORDS. Every "I miss" is a crossroads into another line.
+//
+// The SYSTEM (what an autopsy should recover):
+//   - Read the source text one line at a time. Each line is a SEQUENCE of units
+//     (words or characters).
+//   - Slide a window of n units along each line. For every window, record which
+//     unit came next. A window is called an n-gram, and n is the chain's ORDER.
+//   - To generate: start from a real line opening, look up the last n units (the
+//     STATE), pick one recorded follower at random, append it, and repeat.
+//   - A special END marker (null here, None in Python) lets the chain learn
+//     where lines stop.
+//
+// The chain only ever sees its state: no grammar, no plan, no memory past n.
+// Watch the highlighted state and the follower bars below it. Where the source
+// offers one follower, the chain copies. Where it offers several (a crossroads
+// like "the" or "And"), it can jump from one line of the source into another.
+// Raise n and the crossroads disappear until the chain only reproduces the source.
+//
+// The first five functions are line-for-line ports of shmarkov.py and keep its
+// names (camelCase in place of snake_case). Everything after them is display.
+
+const MAX_GEN = 100;   // same default cap as shmarkov.py
+
+// ---------------------------------------------------------------------------
+// 1. THE MODEL  (shmarkov.py: add_to_model, markov_model_from_sequences)
+// ---------------------------------------------------------------------------
+
+// Python can use a tuple like ('the', 'cat') as a dictionary key. JavaScript
+// Map keys compare arrays by identity, not contents, so two separate
+// ['the', 'cat'] arrays would count as different keys. We join each window into
+// one string, using a separator character that never appears in normal text.
+function keyOf(gram) {
+  return gram.join("\u0001");
+}
+
+function addToModel(model, n, seq) {
+  seq = [...seq, null];                       // null marks "the line ended here"
+  for (let i = 0; i < seq.length - n; i++) {
+    const gram = seq.slice(i, i + n);         // a window of n units
+    const nextItem = seq[i + n];              // whatever came right after it
+    const key = keyOf(gram);
+    if (!model.has(key)) model.set(key, []);
+    // Repeats are kept on purpose: a follower seen 3 times appears 3 times in
+    // the list, so a random pick from the list is automatically weighted.
+    model.get(key).push(nextItem);
+  }
+}
+
+function markovModelFromSequences(n, sequences) {
+  const model = new Map();
+  for (const item of sequences) addToModel(model, n, item);
+  return model;
+}
+
+// ---------------------------------------------------------------------------
+// 2. GENERATION  (shmarkov.py: gen_from_model, markov_generate_from_sequences)
+// ---------------------------------------------------------------------------
+
+// One step of the chain. This is the body of gen_from_model's loop, pulled out
+// into its own function so the animation can call it one step at a time.
+function nextStep(model, n, output) {
+  const state = output.slice(-n);              // the last n units: all the chain knows
+  const followers = model.get(keyOf(state));
+  return { state, followers, next: random(followers) };  // p5's random(array) picks one
+}
+
+function genFromModel(n, model, start, maxGen = MAX_GEN) {
+  const output = [...start];
+  for (let i = 0; i < maxGen; i++) {
+    const { next } = nextStep(model, n, output);
+    if (next === null) break;                  // the chain reached a learned ending
+    output.push(next);
+  }
+  return output;
+}
+
+function markovGenerateFromSequences(n, sequences, count, maxGen = MAX_GEN) {
+  // Only start from real line openings, so output begins the way the source does.
+  const starts = sequences.filter(s => s.length >= n).map(s => s.slice(0, n));
+  const model = markovModelFromSequences(n, sequences);
+  const results = [];
+  for (let i = 0; i < count; i++) results.push(genFromModel(n, model, random(starts), maxGen));
+  return results;
+}
+
+// ---------------------------------------------------------------------------
+// 3. READING THE SOURCE  (shmarkov.py: markov_generate_from_lines_in_file)
+// ---------------------------------------------------------------------------
+
+// The algorithm never changes. Only the unit changes: characters joined with
+// "", or words joined with " ".
+let n = 1;
+let level = "word";
+let glue = " ";
+let sequences, model, starts;
+
+function train() {
+  const lines = document.getElementById("corpus").value.split("\n");
+  glue = level === "char" ? "" : " ";
+  sequences = lines.map(line =>
+    level === "char"
+      ? [...line.trim()]                              // "cat" -> ["c", "a", "t"]
+      : line.trim().split(/\s+/).filter(w => w !== "")  // "the cat" -> ["the", "cat"]
+  );
+  starts = sequences.filter(s => s.length >= n).map(s => s.slice(0, n));
+  model = markovModelFromSequences(n, sequences);
+  finished = [];
+  output = [];
+  newLine();
+}
+
+// ---------------------------------------------------------------------------
+// 4. WATCHING IT WALK  (display only: not part of shmarkov.py)
+// ---------------------------------------------------------------------------
+
+const PAPER = [244, 243, 238];
+const INK = 26;
+const ACCENT = [196, 84, 44];
+const ACCENT_LIGHT = [240, 205, 185];
+
+let output = [];        // the line being generated
+let stepsTaken = 0;
+let done = false;       // reached END or MAX_GEN
+let last = null;        // { state, followers, next } from the most recent step
+let appended = false;   // did the most recent step add a unit to the line?
+let finished = [];      // completed lines, newest first
+let playing = true;
+let lastStepFrame = 0;
+
+function newLine() {
+  if (output.length > 0) finished.unshift(output.join(glue));
+  finished = finished.slice(0, 60);
+  last = null;
+  appended = false;
+  done = false;
+  stepsTaken = 0;
+  output = starts.length > 0 ? [...random(starts)] : [];
+}
+
+function step() {
+  if (starts.length === 0) return;
+  if (done) { newLine(); return; }
+  last = nextStep(model, n, output);
+  appended = false;
+  stepsTaken++;
+  if (last.next === null || stepsTaken >= MAX_GEN) done = true;
+  else { output.push(last.next); appended = true; }
+}
+
+function setup() {
+  const stage = document.getElementById("stage");
+  createCanvas(stage.clientWidth, stage.clientHeight).parent(stage);
+  textFont("monospace");
+  wireControls();
+  train();
+}
+
+function draw() {
+  background(...PAPER);
+  const margin = 32;
+  const maxW = width - margin * 2;
+
+  // advance the chain on a timer; linger a little on each finished line
+  const delay = 60 / Number(document.getElementById("speed").value);
+  if (playing && frameCount - lastStepFrame > (done ? delay * 4 : delay)) {
+    step();
+    lastStepFrame = frameCount;
+  }
+
+  if (starts.length === 0) {
+    label(`no source line is ${n} ${level === "char" ? "characters" : "words"} long: lower n`, margin, 40);
+    return;
+  }
+
+  // --- the line being generated ---
+  // Highlight the state that was just looked up, and draw the unit it produced
+  // in the accent color, so the line matches the panel below. Before the first
+  // step (or after an [end]), nothing was added: highlight the last n units.
+  let y = 34;
+  label(`generating · order n = ${n} · ${level} level · ${model.size} states in the model`, margin, y);
+  y += 38;
+  const stateEnd = appended ? output.length - 1 : output.length;   // exclusive
+  const chosenIndex = appended ? output.length - 1 : -1;
+  const end = drawSequence(output, margin, y, maxW, 22, stateEnd - n, stateEnd, chosenIndex);
+  if (done) {
+    fill(150);
+    textSize(14);
+    text(last && last.next === null ? " [end]" : " [max_gen reached]", end.x, end.y);
+  }
+  y = end.y + 46;
+
+  // --- the lookup: state -> followers recorded in the source ---
+  if (last) {
+    label("state", margin, y);
+    fill(...ACCENT);
+    textSize(16);
+    text(last.state.map(show).join(level === "word" ? " " : ""), margin + 70, y + 1);
+    y += 26;
+    label("followed in the source by", margin, y);
+    y += 22;
+    y = drawFollowers(last.followers, last.next, margin, y, maxW);
+  } else {
+    label("the line opens with a real line opening from the source; press step or wait", margin, y);
+    y += 30;
+  }
+
+  // --- earlier lines, fading with age ---
+  y += 24;
+  if (finished.length > 0) label("earlier lines", margin, y);
+  y += 24;
+  textSize(15);
+  for (let i = 0; i < finished.length && y < height - 10; i++) {
+    fill(INK, map(i, 0, 12, 220, 70, true));
+    text(finished[i], margin, y, maxW);
+    y += 22 * max(1, ceil(textWidth(finished[i]) / maxW));
+  }
+}
+
+// Draw a sequence unit by unit so the state and the chosen unit can be marked.
+function drawSequence(items, x0, y0, maxW, size, stateStart, stateEnd, chosenIndex) {
+  textSize(size);
+  const lineH = size * 1.55;
+  let x = x0, y = y0;
+  for (let i = 0; i < items.length; i++) {
+    const unit = items[i];
+    const w = textWidth(unit);
+    if (x + w > x0 + maxW && x > x0) { x = x0; y += lineH; }
+    if (i >= stateStart && i < stateEnd) {
+      noStroke();
+      fill(...ACCENT_LIGHT);
+      rect(x - 2, y - size * 0.95, max(w, textWidth(" ")) + 4, size * 1.3, 3);
+    }
+    fill(i === chosenIndex ? color(...ACCENT) : color(INK));
+    text(unit, x, y);
+    x += textWidth(unit + glue);
+  }
+  return { x, y };
+}
+
+// One bar per distinct follower. Bar length = share of the list, which is
+// exactly the chance random(followers) picks it.
+function drawFollowers(followers, chosen, x0, y, maxW) {
+  const counts = new Map();
+  for (const f of followers) counts.set(f, (counts.get(f) || 0) + 1);
+  let rows = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+
+  const maxRows = 8;
+  const hidden = rows.length - maxRows;
+  if (hidden > 0) {
+    const chosenRow = rows.find(r => r[0] === chosen);
+    rows = rows.slice(0, maxRows);
+    if (!rows.includes(chosenRow)) rows[maxRows - 1] = chosenRow;  // always show the pick
+  }
+
+  const labelW = min(180, maxW * 0.3);
+  const barMax = min(360, maxW - labelW - 80);
+  textSize(14);
+  for (const [item, count] of rows) {
+    const isChosen = item === chosen;
+    fill(isChosen ? color(...ACCENT) : color(INK));
+    text(show(item), x0, y);
+    noStroke();
+    fill(isChosen ? color(...ACCENT) : color(INK, 60));
+    rect(x0 + labelW, y - 11, max(2, barMax * count / followers.length), 12, 2);
+    fill(120);
+    text(`${count}/${followers.length}`, x0 + labelW + barMax + 12, y);
+    y += 20;
+  }
+  if (hidden > 0) { fill(120); text(`+ ${hidden} more`, x0, y); y += 20; }
+  if (counts.size === 1) {
+    fill(120);
+    text("only one option here: the chain is copying the source", x0, y + 4);
+    y += 24;
+  }
+  return y;
+}
+
+// Make invisible or special units readable in the panels.
+function show(item) {
+  if (item === null) return "[end]";
+  if (item === " ") return "␣";   // visible space
+  return item;
+}
+
+function label(s, x, y) {
+  noStroke();
+  fill(120);
+  textSize(12);
+  text(s.toUpperCase(), x, y);
+}
+
+// ---------------------------------------------------------------------------
+// 5. CONTROLS
+// ---------------------------------------------------------------------------
+
+function wireControls() {
+  const orderSlider = document.getElementById("order");
+  orderSlider.addEventListener("input", () => {
+    n = Number(orderSlider.value);
+    document.getElementById("orderVal").textContent = n;
+    train();
+  });
+  document.querySelectorAll("input[name=level]").forEach(radio =>
+    radio.addEventListener("change", () => { level = radio.value; train(); })
+  );
+  document.getElementById("retrainBtn").addEventListener("click", train);
+  // opening the source panel shrinks the stage; resize the canvas to match
+  document.querySelector("details").addEventListener("toggle", windowResized);
+  document.getElementById("stepBtn").addEventListener("click", () => {
+    playing = false;
+    document.getElementById("playBtn").textContent = "play";
+    step();
+  });
+  document.getElementById("playBtn").addEventListener("click", e => {
+    playing = !playing;
+    e.target.textContent = playing ? "pause" : "play";
+  });
+  // the same thing shmarkov.py does from the command line: 20 lines, no animation
+  document.getElementById("batchBtn").addEventListener("click", () => {
+    if (starts.length === 0) return;
+    const batch = markovGenerateFromSequences(n, sequences, 20).map(s => s.join(glue));
+    finished = batch.concat(finished).slice(0, 60);
+  });
+}
+
+function windowResized() {
+  const stage = document.getElementById("stage");
+  resizeCanvas(stage.clientWidth, stage.clientHeight);
+}
+</script>
+</body>
+</html>

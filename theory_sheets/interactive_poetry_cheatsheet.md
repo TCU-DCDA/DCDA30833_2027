@@ -155,8 +155,85 @@ text(sub, 50, 50);
 
 ## 7. Generative Poetry Patterns
 
-### Markov Chains (Simple)
-Generate new text based on probabilities.
+### Markov Chains
+A machine that only remembers the last few words. Read a source text and record,
+for every run of *n* words, which word came next. Then walk those records: look
+at the last *n* words you've written (the **state**), pick one of their recorded
+followers at random, add it, repeat. The number *n* is the chain's **order**.
+
+```js
+// BUILD: for every run of n words, record the word that followed it
+function buildModel(lines, n) {
+  let model = {};
+  for (let line of lines) {
+    let words = line.trim().split(/\s+/).concat([null]);  // null = "the line ended here"
+    for (let i = 0; i < words.length - n; i++) {
+      let state = words.slice(i, i + n).join(" ");
+      if (!model[state]) model[state] = [];
+      model[state].push(words[i + n]);  // keep repeats: the list IS the probability
+    }
+  }
+  return model;
+}
+
+// WALK: look up the last n words, pick a follower, repeat
+function generate(model, start, n) {
+  let out = start.split(" ");          // start with n words that open a source line
+  while (out.length < 100) {
+    let state = out.slice(-n).join(" ");
+    let next = random(model[state]);   // p5's random(array) picks one item
+    if (next === null) break;          // reached a place where a line ended
+    out.push(next);
+  }
+  return out.join(" ");
+}
+
+let lines = ["the cat sat on the mat", "the dog sat on the log"];
+let model = buildModel(lines, 1);
+text(generate(model, "the", 1), 20, 50);   // e.g. "the dog sat on the mat"
+```
+
+**Where it gets interesting: crossroads.** A state with only one recorded
+follower forces the chain to copy the source. A state with several ("the,"
+"and," "I miss") is a crossroads where the chain can leave one sentence and
+continue in another. The output is made at the crossroads.
+
+**The dial is *n*:**
+
+| Order | Behavior |
+|---|---|
+| Low (1 word, 2–3 letters) | Wanders a lot. Novel, often ungrammatical; at letter level it invents words. |
+| Middle | Locally plausible, globally adrift: every phrase sounds right, the whole never arrives. |
+| High | Crossroads vanish. The chain recites its source. |
+
+How fast the crossroads vanish depends on the source: a few stanzas run out by
+*n* = 3, while a 4,000-word essay still branches at *n* = 4.
+
+**Things to try:**
+- Change the unit: split into letters (`[...line]`) instead of words. Same
+  algorithm, different material.
+- Feed it two sources at once. Shared words become crossroads *between* texts.
+- Compare lineated verse to prose. One sequence per line means the chain starts
+  and stops where the source's lines do, so lineation becomes part of the
+  system.
+- Show the state. Highlighting the last *n* words makes the machine's whole
+  memory visible.
+
+**Precedents:** Andrey Markov developed the idea in 1913 by counting vowel and
+consonant sequences in Pushkin's *Eugene Onegin*: the method was literary from
+the start. Claude Shannon's 1948 "A Mathematical Theory of Communication"
+generated letter- and word-level "approximations to English" the same way.
+Allison Parrish's `shmarkov.py` is the version our sketches port.
+
+**See it run:** [markov.html](../sketches/markov.html) (Dickinson),
+[markov_bass_deaf.html](../sketches/markov_bass_deaf.html) (an essay),
+[markov_missing.html](../sketches/markov_missing.html) (a lineated poem). Each
+shows the state and its follower list as the chain walks.
+
+**Why it matters for the AI thread:** a language model also predicts the next
+word from the words before it. The difference is scale and opacity. A Markov
+chain passes the Explanation Test completely: every word it writes can be traced
+to a list you can read.
 
 ### Grammar-Based Systems
 Define structures:

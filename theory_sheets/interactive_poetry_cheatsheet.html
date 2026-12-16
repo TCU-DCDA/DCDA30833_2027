@@ -165,8 +165,105 @@ Time</h3>
 </ul>
 <hr />
 <h2 id="7-generative-poetry-patterns">7. Generative Poetry Patterns</h2>
-<h3 id="markov-chains-simple">Markov Chains (Simple)</h3>
-<p>Generate new text based on probabilities.</p>
+<h3 id="markov-chains">Markov Chains</h3>
+<p>A machine that only remembers the last few words. Read a source text
+and record, for every run of <em>n</em> words, which word came next.
+Then walk those records: look at the last <em>n</em> words you've
+written (the <strong>state</strong>), pick one of their recorded
+followers at random, add it, repeat. The number <em>n</em> is the
+chain's <strong>order</strong>.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// BUILD: for every run of n words, record the word that followed it</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">buildModel</span>(lines<span class="op">,</span> n) {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> model <span class="op">=</span> {}<span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> line <span class="kw">of</span> lines) {</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> words <span class="op">=</span> line<span class="op">.</span><span class="fu">trim</span>()<span class="op">.</span><span class="fu">split</span>(<span class="ss">/</span><span class="sc">\s+</span><span class="ss">/</span>)<span class="op">.</span><span class="fu">concat</span>([<span class="kw">null</span>])<span class="op">;</span>  <span class="co">// null = &quot;the line ended here&quot;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> words<span class="op">.</span><span class="at">length</span> <span class="op">-</span> n<span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      <span class="kw">let</span> state <span class="op">=</span> words<span class="op">.</span><span class="fu">slice</span>(i<span class="op">,</span> i <span class="op">+</span> n)<span class="op">.</span><span class="fu">join</span>(<span class="st">&quot; &quot;</span>)<span class="op">;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (<span class="op">!</span>model[state]) model[state] <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>      model[state]<span class="op">.</span><span class="fu">push</span>(words[i <span class="op">+</span> n])<span class="op">;</span>  <span class="co">// keep repeats: the list IS the probability</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> model<span class="op">;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">// WALK: look up the last n words, pick a follower, repeat</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">generate</span>(model<span class="op">,</span> start<span class="op">,</span> n) {</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> out <span class="op">=</span> start<span class="op">.</span><span class="fu">split</span>(<span class="st">&quot; &quot;</span>)<span class="op">;</span>          <span class="co">// start with n words that open a source line</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> (out<span class="op">.</span><span class="at">length</span> <span class="op">&lt;</span> <span class="dv">100</span>) {</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> state <span class="op">=</span> out<span class="op">.</span><span class="fu">slice</span>(<span class="op">-</span>n)<span class="op">.</span><span class="fu">join</span>(<span class="st">&quot; &quot;</span>)<span class="op">;</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> next <span class="op">=</span> <span class="fu">random</span>(model[state])<span class="op">;</span>   <span class="co">// p5&#39;s random(array) picks one item</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (next <span class="op">===</span> <span class="kw">null</span>) <span class="cf">break</span><span class="op">;</span>          <span class="co">// reached a place where a line ended</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    out<span class="op">.</span><span class="fu">push</span>(next)<span class="op">;</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> out<span class="op">.</span><span class="fu">join</span>(<span class="st">&quot; &quot;</span>)<span class="op">;</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> lines <span class="op">=</span> [<span class="st">&quot;the cat sat on the mat&quot;</span><span class="op">,</span> <span class="st">&quot;the dog sat on the log&quot;</span>]<span class="op">;</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> model <span class="op">=</span> <span class="fu">buildModel</span>(lines<span class="op">,</span> <span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="fu">generate</span>(model<span class="op">,</span> <span class="st">&quot;the&quot;</span><span class="op">,</span> <span class="dv">1</span>)<span class="op">,</span> <span class="dv">20</span><span class="op">,</span> <span class="dv">50</span>)<span class="op">;</span>   <span class="co">// e.g. &quot;the dog sat on the mat&quot;</span></span></code></pre></div>
+<p><strong>Where it gets interesting: crossroads.</strong> A state with
+only one recorded follower forces the chain to copy the source. A state
+with several ("the," "and," "I miss") is a crossroads where the chain
+can leave one sentence and continue in another. The output is made at
+the crossroads.</p>
+<p><strong>The dial is <em>n</em>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low (1 word, 2–3 letters)</td>
+<td>Wanders a lot. Novel, often ungrammatical; at letter level it
+invents words.</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td>Locally plausible, globally adrift: every phrase sounds right, the
+whole never arrives.</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Crossroads vanish. The chain recites its source.</td>
+</tr>
+</tbody>
+</table>
+<p>How fast the crossroads vanish depends on the source: a few stanzas
+run out by <em>n</em> = 3, while a 4,000-word essay still branches at
+<em>n</em> = 4.</p>
+<p><strong>Things to try:</strong></p>
+<ul>
+<li>Change the unit: split into letters (<code>[...line]</code>) instead
+of words. Same algorithm, different material.</li>
+<li>Feed it two sources at once. Shared words become crossroads
+<em>between</em> texts.</li>
+<li>Compare lineated verse to prose. One sequence per line means the
+chain starts and stops where the source's lines do, so lineation becomes
+part of the system.</li>
+<li>Show the state. Highlighting the last <em>n</em> words makes the
+machine's whole memory visible.</li>
+</ul>
+<p><strong>Precedents:</strong> Andrey Markov developed the idea in 1913
+by counting vowel and consonant sequences in Pushkin's <em>Eugene
+Onegin</em>: the method was literary from the start. Claude Shannon's
+1948 "A Mathematical Theory of Communication" generated letter- and
+word-level "approximations to English" the same way. Allison Parrish's
+<code>shmarkov.py</code> is the version our sketches port.</p>
+<p><strong>See it run:</strong> <a
+href="../sketches/markov.html">markov.html</a> (Dickinson), <a
+href="../sketches/markov_bass_deaf.html">markov_bass_deaf.html</a> (an
+essay), <a
+href="../sketches/markov_missing.html">markov_missing.html</a> (a
+lineated poem). Each shows the state and its follower list as the chain
+walks.</p>
+<p><strong>Why it matters for the AI thread:</strong> a language model
+also predicts the next word from the words before it. The difference is
+scale and opacity. A Markov chain passes the Explanation Test
+completely: every word it writes can be traced to a list you can
+read.</p>
 <h3 id="grammar-based-systems">Grammar-Based Systems</h3>
 <p>Define structures:</p>
 <pre><code>S → NP VP
@@ -206,7 +303,7 @@ NP → &quot;the&quot; ADJ NOUN</code></pre>
 <li>attach sounds to interactions</li>
 </ul>
 <p>Minimal example:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>synth<span class="op">.</span><span class="fu">triggerAttackRelease</span>(<span class="st">&quot;C4&quot;</span><span class="op">,</span> <span class="st">&quot;8n&quot;</span>)<span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>synth<span class="op">.</span><span class="fu">triggerAttackRelease</span>(<span class="st">&quot;C4&quot;</span><span class="op">,</span> <span class="st">&quot;8n&quot;</span>)<span class="op">;</span></span></code></pre></div>
 <hr />
 <h2 id="10-visual--poetic-composition-tips">10. Visual + Poetic
 Composition Tips</h2>
