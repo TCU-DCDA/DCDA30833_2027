@@ -43,8 +43,13 @@ function renderArt() {
   randomSeed(floor(millis()));
   background(244, 243, 238);
 
-  const step = (width - MARGIN * 2) / GRID;
+  // a square field sized from the shorter side, centered, so the whole grid
+  // stays visible on a wide projector as well as in a square thumbnail
+  const side = min(width, height) - MARGIN * 2;
+  const step = side / GRID;
   const len = step * 0.9;
+  const x0 = (width - side) / 2;
+  const y0 = (height - side) / 2;
 
   // a few random rectangular "interruptions" where nothing is drawn
   const holes = [];
@@ -61,8 +66,8 @@ function renderArt() {
   for (let r = 0; r < GRID; r++) {
     for (let c = 0; c < GRID; c++) {
       if (inHole(c, r)) continue;            // the interruption
-      const x = MARGIN + step * (c + 0.5);
-      const y = MARGIN + step * (r + 0.5);
+      const x = x0 + step * (c + 0.5);
+      const y = y0 + step * (r + 0.5);
       const a = random(-1, 1) * JITTER;       // small angle disorder
       push();
       translate(x, y);

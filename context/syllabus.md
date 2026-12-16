@@ -35,9 +35,10 @@
 | :--- | :--- |
 | Monday, January 18 | Martin Luther King, Jr. holiday — no class |
 | Tuesday, January 19 | First day of classes (our first meeting is Wednesday, January 20) |
-| Sunday, January 24 | Last day to add or drop without record |
-| Wednesday, February 3 | Last day to drop a course with a W |
+| Monday, January 25 | Last day for enrollment or changing classes |
+| Wednesday, February 3 | Last day to withdraw from a course with no penalty (W grade) |
 | March 15–19 | Spring break — no class |
+| Tuesday, April 6 | Last day to withdraw from a class this session |
 | Wednesday, May 5 | Last day of classes |
 | May 6–7 | Reading days |
 | May 10–14 | Final exam period — **Final Project** exhibition at our assigned block |
@@ -48,7 +49,11 @@ Dates follow the TCU registrar's
 
 ### Student Resources & Policy Information
 
-Click or scan the QR code for resources to support you as a TCU student. Please
+[![Student Resources & Policy Information: scan for TCU student resources and university policies](https://cte.tcu.edu/wp-content/uploads/TCU-Syllabus-Policies-Resources.png){width="160"}](https://cte.tcu.edu/tcu-syllabus-policies/)
+
+Click or scan the QR code, or go to
+[TCU Syllabus Policies & Resources](https://cte.tcu.edu/tcu-syllabus-policies/),
+for resources to support you as a TCU student. Please
 note in particular the sections on **Student Access and Accommodation**,
 **Academic Conduct & Course Materials Policies**, and **Emergency Response & TCU
 Alert**.
@@ -331,7 +336,7 @@ Bring your laptop to every class. All required software is free.
 | :--- | :--- | :--- | :--- | :--- |
 | **1** | Structure & Surface | Structure → Surface → Behavior | *Jan 18 — MLK holiday, no class* | Jan 20 — Intro; HTML and CSS as systems; enable GitHub Pages |
 | **2** | Structure & Surface | Time Enters the System | Jan 25 — **LAB 0** | Jan 27 — **LAB 1 · PROJECT 1** |
-| **3** | Chaos & Control | Randomness as Material | Feb 1 — Live build: randomness | Feb 3 — **LAB 2**; last day to drop with a W |
+| **3** | Chaos & Control | Randomness as Material | Feb 1 — Live build: randomness | Feb 3 — **LAB 2**; last day to withdraw with no penalty (W grade) |
 | **4** | Chaos & Control | Generative Visual Systems | Feb 8 — **LAB 3** | Feb 10 — **PROJECT 2** |
 | **5** | Color & Gesture | Color as Structure | Feb 15 — Live build: one hue, then palette | Feb 17 — **LAB 4** |
 | **6** | Color & Gesture | Algorithmic Drawing & Mark-Making | Feb 22 — **LAB 5**; autopsy + studio | Feb 24 — **PROJECT 3** |

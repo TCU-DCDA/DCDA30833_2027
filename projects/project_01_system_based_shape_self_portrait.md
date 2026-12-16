@@ -64,7 +64,7 @@ treat each work as a rule set to recover, not a style to copy.
 -   Manfred Mohr — [emohr.com](https://www.emohr.com/) (his own algorithm notes)
 
 <div class="sketch-strip">
-<figure><iframe src="../sketches/interruptions.html" title="Interruptions (live recreation)" loading="lazy"></iframe><figcaption>Our live <strong>Interruptions</strong> recreation (after Molnár) — move the mouse; <a href="../sketches/interruptions.html">open full size</a></figcaption></figure>
+<figure><iframe src="../sketches/interruptions.html" title="Interruptions (live recreation)" loading="lazy"></iframe><figcaption>Our live <strong>Interruptions</strong> recreation (after Molnár) — click to redraw (it also redraws every six seconds); <a href="../sketches/interruptions.html">open full size</a></figcaption></figure>
 </div>
 
 **Autopsy questions (ask of each):**

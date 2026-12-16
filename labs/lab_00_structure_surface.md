@@ -16,7 +16,9 @@ it all. If your intro course was in Python, start there.
 
 **Your files** are already in your repo, in
 `labs/lab-00-structure-surface/`: an `index.html` with the page skeleton
-and an empty `style.css`, already linked. Do your work in those two files.
+and an empty `style.css`, already linked, plus a `reflection.md` with the
+reflection questions. Build the page in `index.html` and `style.css`; answer
+the reflection in `reflection.md`.
 
 **To see your page,** open `index.html` in a browser (double-click it, or
 drag it into a window) and refresh after every save. Right-click anything
@@ -86,7 +88,7 @@ This is a **portrait built from structure**, not appearance.
 
 ## Part 2 --- Surface as a Rule System (CSS)
 
-Now add a CSS file and apply **class-based rules**.
+Now write **class-based rules** in your `style.css` (it is already linked).
 
 ### Your CSS must include:
 
@@ -105,7 +107,7 @@ Now add a CSS file and apply **class-based rules**.
 
 ## Reflection (3--5 Sentences)
 
-Answer briefly:
+Answer briefly, in `reflection.md`:
 
 1.  What structural decision shaped the page the most?
 2.  What single CSS rule changed the mood the most?
