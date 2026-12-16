@@ -60,7 +60,7 @@ rule, and what does the rule leave undetermined?**
 
 **Where to find them (free):**
 
-- Steve Reich — Alexander Chen's [*Piano Phase* visualization](https://www.chenalexander.com/Piano-Phase), which draws each pianist as a line so you can *see* the two parts drift apart and realign
+- Steve Reich — Alexander Chen's [*Piano Phase* visualization](https://pianophase.com/), which draws each pianist as a line so you can *see* the two parts drift apart and realign
 - Terry Riley — [a playable browser *In C* by Tero Parviainen](https://teropa.info/in-c/); the code is open and worth reading alongside the sound
 - Generative music systems — [generative.fm](https://generative.fm/), a collection of free, open-source, endlessly running pieces in the Eno lineage
 - Background — Tero Parviainen, [*How Generative Music Works*](https://teropa.info/loop/), a long, free, playable essay on exactly the systems above
