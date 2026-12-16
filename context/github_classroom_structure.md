@@ -354,7 +354,8 @@ Your live site root will be:
 2. Develop iteratively, committing often
 3. Document process in `process/` folder (optional but encouraged)
 4. Write your artist statement in `README.md` (300–500 words; the Final
-   Project's goes in `statement.md`) and your reflection in `reflection.md`
+   Project's goes in `statement.md`), ending with the 2–3 questions you most
+   want addressed in feedback, and your reflection in `reflection.md`
 5. From PROJECT 5 on, keep `ai_log.md` (one line if you used no AI)
 6. Push final version before critique, and submit the folder URL and live URL
    in the project's D2L dropbox

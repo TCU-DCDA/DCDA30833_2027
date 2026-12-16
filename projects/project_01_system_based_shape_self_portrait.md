@@ -122,6 +122,7 @@ Your project folder must include:
     -   What rules govern the system?
     -   What behavior emerges from those rules?
     -   What did you discover by building it?
+    -   End with **2--3 questions** you most want addressed in feedback (they count toward the word range)
 -   `reflection.md`: your answers to the reflection questions below
 
 ------------------------------------------------------------------------

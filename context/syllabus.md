@@ -234,7 +234,8 @@ Each major project is accompanied by a short **artist statement** (300–500
 words) articulating the conceptual stakes of the system and the decisions behind
 its behavior — what the system does, not what you meant by it. It lives in the
 project folder's `README.md`; the Final Project's runs 400–600 words, in
-`statement.md`.
+`statement.md`. Every statement ends with the 2–3 questions you most want
+addressed in feedback; they count toward the word range.
 
 ### Labs, Presentations & Critiques
 

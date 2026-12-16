@@ -122,6 +122,7 @@ Your project folder must include:
     -   What rule moves the text?
     -   What does the interaction change?
     -   What state does the system dramatize?
+    -   End with **2--3 questions** you most want addressed in feedback (they count toward the word range)
 -   If you used AI text: a note on what it contributed and what you curated
 -   `reflection.md`: your answers to the reflection questions below
 

@@ -123,6 +123,8 @@ Address:
 - **The lineage:** which precedents, techniques, or classmates' work this is in
   conversation with. Per the course's framing, you are always collaborating —
   name it.
+- **Your questions:** end with the 2–3 questions you most want addressed in
+  feedback. They count toward the word range.
 
 ---
 

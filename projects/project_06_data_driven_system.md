@@ -171,6 +171,7 @@ Your project folder must include:
     - the mapping, stated as a defensible correspondence
     - **the refusal** — what the system will not show, and why that one
     - what you did with rows that didn't parse cleanly
+    - End with **2–3 questions** you most want addressed in feedback (they count toward the word range)
 - `ai_log.md`: required. If you used no AI, one line saying so is enough.
 - `reflection.md`: your answers to the reflection questions below
 

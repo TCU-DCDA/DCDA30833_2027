@@ -129,6 +129,7 @@ Your project folder must include:
     -   the palette or hue system
     -   how variation is produced
     -   what constraints shape color behavior
+    -   End with **2--3 questions** you most want addressed in feedback (they count toward the word range)
 -   `reflection.md`: your answers to the reflection questions below
 
 ------------------------------------------------------------------------

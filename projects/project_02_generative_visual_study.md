@@ -100,6 +100,7 @@ Your project folder must include:
     -   What rules govern the system?
     -   How do chance and constraint work together in it?
     -   What did you discover by building it?
+    -   End with **2--3 questions** you most want addressed in feedback (they count toward the word range)
 -   `reflection.md`: your answers to the reflection questions below
 
 ------------------------------------------------------------------------

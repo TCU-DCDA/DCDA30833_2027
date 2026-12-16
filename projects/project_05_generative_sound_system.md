@@ -176,6 +176,7 @@ Your project folder must include:
     - the rule, stated plainly enough that someone could reimplement it
     - the constraint you imposed on yourself
     - what the visual layer reports on
+    - End with **2–3 questions** you most want addressed in feedback (they count toward the word range)
 - `ai_log.md`: required. If you used no AI, one line saying so is enough.
 - `reflection.md`: your answers to the reflection questions below
 
