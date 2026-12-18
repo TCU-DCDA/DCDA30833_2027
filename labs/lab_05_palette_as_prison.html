@@ -70,7 +70,15 @@ inside it.</p>
 <li>External palettes or images</li>
 <li>Manual color placement for composition</li>
 </ul>
-<p>If a color appears that is not in your array, the rule is broken.</p>
+<p>The rule governs the colors you <strong>paint with</strong>. Every
+<code>fill()</code>, <code>stroke()</code> and <code>background()</code>
+takes its color from your array. If you paint with a color that is not
+in your array, the rule is broken.</p>
+<p>Colors that <em>emerge</em> where translucent marks overlap are a
+different matter. They are the system's output, not your choice, and
+they are allowed: a palette of four can produce a canvas of dozens. To
+work this way, give your palette entries a low alpha, for example
+<code>color(20, 90, 90, 15)</code>.</p>
 <hr />
 <h2
 id="suggested-system-prompts-choose-one-or-invent-your-own">Suggested
@@ -85,7 +93,8 @@ highlight colors.</li>
 <li><strong>Drifting Swarm:</strong> Particles that switch palette
 colors on collision.</li>
 <li><strong>Layered Density:</strong> Overdraw builds color intensity
-through repetition.</li>
+through repetition. Use low-alpha palette entries; the blends that build
+up count as the system's output (see Restrictions).</li>
 </ul>
 <hr />
 <h2 id="starter-template">Starter Template</h2>
