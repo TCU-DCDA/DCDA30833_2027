@@ -25,7 +25,7 @@
 - **Instructor Name:** Dr. Curt Rode
 - **Office Location:** Schar 2006
 - **Office Hours:** By appointment — <https://calendly.com/c-rode/appointments>
-- **Preferred Method of Contact:** Email / Slack
+- **Preferred Method of Contact:** Email
 - **Email:** c.rode@tcu.edu
 - **Response Time:** 24–48 hours
 
