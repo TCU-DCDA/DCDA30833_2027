@@ -59,7 +59,7 @@ automatically live at its own URL.
 
 | Day | Topic | In class | Due |
 | :--- | :--- | :--- | :--- |
-| **Mon** Jan 25 | Motion by rule alone | p5.js animation: `frameCount`, deterministic motion. System Autopsy: Vera Molnár, *Interruptions*. | <span class="chip chip-key">[LAB 0](../labs/lab_00_structure_surface.html)</span> |
+| **Mon** Jan 25 | Motion by rule alone | p5.js animation: `frameCount`, deterministic motion. System Autopsy: Vera Molnár, *Interruptions*, and Sol LeWitt, *Wall Drawing 289*. | <span class="chip chip-key">[LAB 0](../labs/lab_00_structure_surface.html)</span> |
 | **Wed** Jan 27 | Studio | Work session on PROJECT 1. | <span class="chip chip-key">[LAB 1](../labs/lab_01_rule_without_random.html)</span> |
 
 ### Week 3 (Feb 1–3) — Randomness as Material
