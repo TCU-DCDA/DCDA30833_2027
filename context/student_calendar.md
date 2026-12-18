@@ -37,7 +37,7 @@ GitHub Pages at its own URL, from Week 1 on.
 | **13** | Apr 19, 21 | **Data-Driven Systems.** Data that sets relationships, not just properties. | LAB 11 · PROJECT 6 |
 | **14** | Apr 26, 28 | **Translation & Failure.** System identity across rewrites; glitch as a generative force. | LAB 12 |
 | **15** | May 3, 5 | **Final System Studio.** Final build; in-progress critique. Last day of classes May 5. | LAB 13 |
-| **Finals** | Mon, May 10 | **Exhibition & Publication.** Public exhibition at our final exam block, 5:00–7:30 PM. | FINAL PROJECT · FINAL PORTFOLIO |
+| **Finals** | May 10–14 | **Exhibition & Publication.** Public exhibition Mon, May 10, 5:00–7:30 PM; portfolio due by Fri, May 14. | FINAL PROJECT · FINAL PORTFOLIO |
 
 ---
 
@@ -157,8 +157,9 @@ No class. Classes resume Monday, March 22.
 | **Mon** May 3 | Understand what your system already does | Share kept failures; final build studio. | <span class="chip chip-key">[LAB 13](../labs/lab_13_failure_harvest.html)</span> |
 | **Wed** May 5 | In-progress critique | Rehearsal critique for the exhibition. **Last day of classes.** | — |
 
-### Finals (Mon, May 10) — Exhibition & Publication
+### Finals (May 10–14) — Exhibition & Publication
 
 | Day | Topic | In class | Due |
 | :--- | :--- | :--- | :--- |
-| **Mon** May 10, 5:00–7:30 PM | Public exhibition | Each system runs live at its public URL, at our final exam block. | <span class="chip chip-project">[FINAL PROJECT](../projects/project_07_final_expressive_generative_system.html)</span> <span class="chip chip-project">[FINAL PORTFOLIO](../projects/final_portfolio.html)</span> |
+| **Mon** May 10, 5:00–7:30 PM | Public exhibition | Each system runs live at its public URL, at our final exam block, in Reed 120. | <span class="chip chip-project">[FINAL PROJECT](../projects/project_07_final_expressive_generative_system.html)</span> |
+| **Fri** May 14 | Publication | Final Portfolio due by the end of the final exam period. | <span class="chip chip-project">[FINAL PORTFOLIO](../projects/final_portfolio.html)</span> |
