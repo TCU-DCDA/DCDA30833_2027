@@ -156,9 +156,10 @@ function drawEnvelopeShape() {
   endShape();
 }
 
-function mousePressed() {
-  // Start audio context (required by browsers)
-  Tone.start();
+async function mousePressed() {
+  // Browsers keep audio locked until a click. Tone.start() unlocks it, and
+  // `await` waits until that has finished, so the first note isn't lost.
+  await Tone.start();
 
   // Update synth envelope before playing
   synth.envelope.attack = currentEnvelope.attack;
@@ -204,7 +205,7 @@ You will discover that rhythm is a system of time, not a sequence of melodies. T
 
 ## Technical Notes
 
-**Browser Audio Requirement:** Browsers require a user gesture (click, key press) before audio can play. The starter template handles this with `Tone.start()` in `mousePressed()`.
+**Browser Audio Requirement:** Browsers require a user gesture (click, key press) before audio can play. The starter template handles this with `await Tone.start()` in `mousePressed()`: unlocking audio takes a moment, so the function waits for it (that is why it is marked `async`) before playing.
 
 **Including Tone.js:** Add this to your `index.html`:
 

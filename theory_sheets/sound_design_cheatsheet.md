@@ -64,6 +64,9 @@ Tone.Transport.scheduleRepeat((time) => {
 }, "4n");
 ```
 
+Nothing scheduled on the Transport sounds until `Tone.Transport.start()` runs
+(see the gesture example in section 8).
+
 ## 5. Scales & Harmony (Minimal Music Theory)
 
 ### Major Scale Pattern
@@ -118,11 +121,13 @@ synth.chain(filter, reverb, Tone.Destination);
 
 ## 8. Interaction Patterns (p5.js + Tone.js)
 
-Tone.js must be started by a user gesture:
+Tone.js must be started by a user gesture. `Tone.start()` takes a moment, so
+wait for it (`await`, inside an `async` function) before making sound:
 
 ```js
-function mousePressed() {
-  Tone.start();
+async function mousePressed() {
+  await Tone.start();        // audio is ready once this finishes
+  Tone.Transport.start();    // start the clock, so scheduled repeats sound
   console.log("audio ready");
 }
 ```
