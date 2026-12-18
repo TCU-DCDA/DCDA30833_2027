@@ -17,7 +17,7 @@
 - **Number of Credits:** 3
 - **Course Component Type:** Studio / Lecture
 - **Class Location:** [ROOM]
-- **Class Meeting Day(s) & Time(s):** Monday / Wednesday, 80 minutes — [TIME]
+- **Class Meeting Day(s) & Time(s):** Monday / Wednesday, 80 minutes — 4:00–5:20 PM
 - **Zoom Access Information:** [IF APPLICABLE]
 
 ### Instructor
@@ -41,7 +41,8 @@
 | Tuesday, April 6 | Last day to withdraw from a class this session |
 | Wednesday, May 5 | Last day of classes |
 | May 6–7 | Reading days |
-| May 10–14 | Final exam period — **Final Project** exhibition at our assigned block |
+| May 10–14 | Final exam period |
+| Monday, May 10, 5:00–7:30 PM | **Final Project** exhibition (our final exam block) |
 | [DATE] | **Final Portfolio** due |
 
 Dates follow the TCU registrar's
@@ -247,7 +248,7 @@ succeeded. Giving and receiving feedback is required work, not a formality.
 
 **Final Project: Expressive Generative System** — a major, self-directed work
 synthesizing the semester's concepts, presented publicly during our assigned
-final exam block (May 10–14). It is followed by the **Final Portfolio**: your
+final exam block (Monday, May 10, 5:00–7:30 PM). It is followed by the **Final Portfolio**: your
 complete body of work on GitHub Pages, with a reflection.
 
 ---
@@ -359,7 +360,7 @@ Bring your laptop to every class. All required software is free.
 | **13** | Data & Society | Data-Driven Systems | Apr 19 — **LAB 11**; studio | Apr 21 — **PROJECT 6** |
 | **14** | Synthesis | Translation & Failure | Apr 26 — System identity; glitch | Apr 28 — **LAB 12** |
 | **15** | Synthesis | Final System Studio | May 3 — **LAB 13**; final build | May 5 — In-progress critique; last day of classes |
-| **Finals** | Synthesis | Exhibition & Publication | May 10–14 — **FINAL PROJECT**, public exhibition at our assigned final exam block | **FINAL PORTFOLIO** — Pages + reflection |
+| **Finals** | Synthesis | Exhibition & Publication | Mon, May 10, 5:00–7:30 PM — **FINAL PROJECT**, public exhibition at our final exam block | **FINAL PORTFOLIO** — Pages + reflection |
 
 A meeting-by-meeting view with the same dates is kept at
 [Course Schedule](student_calendar.html); the live course site is the

@@ -37,7 +37,7 @@ GitHub Pages at its own URL, from Week 1 on.
 | **13** | Apr 19, 21 | **Data-Driven Systems.** Data that sets relationships, not just properties. | LAB 11 · PROJECT 6 |
 | **14** | Apr 26, 28 | **Translation & Failure.** System identity across rewrites; glitch as a generative force. | LAB 12 |
 | **15** | May 3, 5 | **Final System Studio.** Final build; in-progress critique. Last day of classes May 5. | LAB 13 |
-| **Finals** | May 10–14 | **Exhibition & Publication.** Public exhibition at our assigned final exam block. | FINAL PROJECT · FINAL PORTFOLIO |
+| **Finals** | Mon, May 10 | **Exhibition & Publication.** Public exhibition at our final exam block, 5:00–7:30 PM. | FINAL PROJECT · FINAL PORTFOLIO |
 
 ---
 
@@ -157,8 +157,8 @@ No class. Classes resume Monday, March 22.
 | **Mon** May 3 | Understand what your system already does | Share kept failures; final build studio. | <span class="chip chip-key">[LAB 13](../labs/lab_13_failure_harvest.html)</span> |
 | **Wed** May 5 | In-progress critique | Rehearsal critique for the exhibition. **Last day of classes.** | — |
 
-### Finals (May 10–14) — Exhibition & Publication
+### Finals (Mon, May 10) — Exhibition & Publication
 
 | Day | Topic | In class | Due |
 | :--- | :--- | :--- | :--- |
-| **Exam block** | Public exhibition | Each system runs live at its public URL, at our assigned final exam block. | <span class="chip chip-project">[FINAL PROJECT](../projects/project_07_final_expressive_generative_system.html)</span> <span class="chip chip-project">[FINAL PORTFOLIO](../projects/final_portfolio.html)</span> |
+| **Mon** May 10, 5:00–7:30 PM | Public exhibition | Each system runs live at its public URL, at our final exam block. | <span class="chip chip-project">[FINAL PROJECT](../projects/project_07_final_expressive_generative_system.html)</span> <span class="chip chip-project">[FINAL PORTFOLIO](../projects/final_portfolio.html)</span> |
