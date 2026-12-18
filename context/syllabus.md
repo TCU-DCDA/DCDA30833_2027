@@ -75,8 +75,9 @@ narratives.
 
 ### Prerequisites & Concurrent Enrollment
 
-Basic programming literacy in JavaScript or Python, or permission of the
-instructor. No prior creative coding experience is required.
+Completion of at least one of the following: GEOG 30323, CRWT 30363,
+WRIT 20833, DCDA 20833, or COSC 10603; or permission of the instructor. No
+prior creative coding experience is required.
 
 ### Program & Major Connections
 
