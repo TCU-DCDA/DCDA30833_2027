@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+  DCDA 30833 deck template.
+  To start a deck: copy this folder to slide_decks/<deck_name>/, change the
+  <title> and the slides, and keep the deck.css link (one folder up).
+  Delete any example slide you don't need. Press S in the browser for
+  speaker notes.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deck Title — DCDA 30833</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/black.css">
+  <link rel="stylesheet" href="../deck.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Title -->
+      <section>
+        <p class="kicker">DCDA 30833 · Week N</p>
+        <h1>Deck Title</h1>
+        <hr>
+        <p class="soft">Creative Coding for the Humanities · Spring 2027</p>
+        <aside class="notes">Speaker notes go in an aside like this one.</aside>
+      </section>
+
+      <!-- Statement: one claim, the load-bearing words in <em> -->
+      <section>
+        <p class="kicker">The claim</p>
+        <p class="statement">A system doesn't <em>have</em> a meaning.<br>It <em>dramatizes</em> a state.</p>
+      </section>
+
+      <!-- Heading and points -->
+      <section>
+        <p class="kicker">Section label</p>
+        <h2>A heading for the idea</h2>
+        <ul>
+          <li>One point per line</li>
+          <li>Keep it to what you'll say aloud</li>
+          <li class="fragment">Reveal a point on click with <code>class="fragment"</code></li>
+        </ul>
+      </section>
+
+      <!-- Code -->
+      <section>
+        <p class="kicker">Live build</p>
+        <h2>One rule, many circles</h2>
+        <pre><code class="language-js">for (let i = 0; i &lt; 9; i++) {
+  let x = (i - 4) * 40;
+  let d = 20 + 15 * sin(t + i * 0.5);   // same rule, offset in time
+  circle(x, 0, d);
+}</code></pre>
+        <p class="soft">Predict before you run it: will they pulse together?</p>
+      </section>
+
+      <!-- Image or live sketch with caption -->
+      <section>
+        <p class="kicker">Precedent</p>
+        <h2>Interruptions, after Molnár</h2>
+        <figure>
+          <iframe src="../../sketches/interruptions.html" width="960" height="480" title="Interruptions (live)"></iframe>
+          <figcaption>Our live recreation. Click to redraw.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Two columns -->
+      <section>
+        <p class="kicker">Compare</p>
+        <h2>Two systems</h2>
+        <div class="split">
+          <div>
+            <h3>LeWitt</h3>
+            <p class="soft">Variation comes from the hands that carry out the rule.</p>
+          </div>
+          <div>
+            <h3>Molnár</h3>
+            <p class="soft">Variation comes from chance.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: true,
+      transition: 'fade',
+      controls: true,
+      progress: true,
+      center: true,
+      margin: 0.08,
+      width: 1280,
+      height: 820,
+      plugins: [ RevealNotes ]
+    });
+  </script>
+</body>
+</html>

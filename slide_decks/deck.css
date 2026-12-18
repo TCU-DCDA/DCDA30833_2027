@@ -1,0 +1,70 @@
+/* DCDA 30833 — shared slide-deck style (reveal.js 4.6.1, dark).
+   Load after reveal's black.css. Every deck links this one file, so the
+   look lives in one place. Start a new deck by copying slide_decks/template/. */
+
+:root {
+  --accent: #b5322a;        /* the course site's red */
+  --soft: #a3a299;          /* secondary text */
+  --rule: #3a3a36;          /* hairlines */
+  --code-bg: #1f1f1d;
+
+  --r-background-color: #141413;
+  --r-main-color: #ecebe5;
+  --r-heading-color: #ffffff;
+  --r-link-color: #e0584f;
+  --r-link-color-hover: #ff7a70;
+  --r-selection-background-color: var(--accent);
+  --r-main-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-heading-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --r-code-font: "SF Mono", Menlo, Consolas, monospace;
+  --r-heading-text-transform: none;
+  --r-heading-letter-spacing: -0.02em;
+  --r-heading-font-weight: 700;
+}
+
+.reveal { font-size: 32px; }
+.reveal .slides section { text-align: left; }
+
+/* Short accent bar above each slide's content, echoing the site's band. */
+.reveal .slides > section::before,
+.reveal .slides > section > section::before {
+  content: ""; position: absolute; top: -40px; left: 0;
+  width: 120px; height: 8px; background: var(--accent);
+}
+
+/* Small uppercase label above a heading. */
+.reveal .kicker {
+  color: var(--soft); font-size: .6em; margin: 0 0 .4em;
+  text-transform: uppercase; letter-spacing: .12em;
+}
+
+/* One big claim per slide; <em> marks the words that carry it. */
+.reveal .statement { font-size: 1.6em; line-height: 1.25; font-weight: 700; }
+.reveal .statement em { color: var(--accent); font-style: normal; }
+
+.reveal .soft { color: var(--soft); }
+.reveal hr { border: 0; border-top: 1px solid var(--rule); margin: .8em 0; }
+.reveal ul, .reveal ol { display: block; margin-left: 1.2em; }
+.reveal li { margin: .25em 0; }
+
+/* Code: large enough for the back row, and long lines wrap instead of clipping. */
+.reveal pre { box-shadow: none; width: 100%; font-size: .8em; }
+.reveal pre code {
+  background: var(--code-bg); border-left: 4px solid var(--accent);
+  padding: .8em 1em; line-height: 1.45; max-height: none;
+  white-space: pre-wrap; word-break: break-word;
+}
+.reveal :not(pre) > code { background: var(--code-bg); padding: .05em .3em; border-radius: 3px; }
+
+/* Image or live sketch with a caption. */
+.reveal figure { margin: 0; }
+.reveal figure img, .reveal figure iframe {
+  display: block; max-height: 520px; max-width: 100%; margin: 0; border: 0;
+}
+.reveal figcaption { color: var(--soft); font-size: .65em; margin-top: .5em; }
+
+/* Two columns: text beside an image, or two ideas side by side. */
+.reveal .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; align-items: start; }
+
+.reveal .progress { color: var(--accent); }
+.reveal .slide-number { background: transparent; color: var(--soft); font-size: 14px; }
