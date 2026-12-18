@@ -200,7 +200,7 @@ You will discover that rhythm is a system of time, not a sequence of melodies. T
 **Including Tone.js:** Add this to your `index.html`:
 
 ```html
-<script src="https://unpkg.com/tone"></script>
+<script src="https://unpkg.com/tone@15.1.22/build/Tone.js"></script>
 ```
 
 ---

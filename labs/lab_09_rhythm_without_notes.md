@@ -190,7 +190,7 @@ press calls `Tone.start()`. The template handles this.
 **Including Tone.js** — add to your `index.html`:
 
 ```html
-<script src="https://unpkg.com/tone"></script>
+<script src="https://unpkg.com/tone@15.1.22/build/Tone.js"></script>
 ```
 
 **`Transport` vs. `draw()`.** p5's `draw()` runs on the browser's animation
