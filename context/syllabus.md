@@ -18,7 +18,7 @@
 - **Course Component Type:** Studio / Lecture
 - **Class Location:** Reed 120
 - **Class Meeting Day(s) & Time(s):** Monday / Wednesday, 80 minutes — 4:00–5:20 PM
-- **Zoom Access Information:** [IF APPLICABLE]
+- **Zoom Access Information:** If applicable
 
 ### Instructor
 
