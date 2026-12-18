@@ -101,9 +101,7 @@ research.
 - **Software:** All free — the [p5.js Web Editor](https://editor.p5js.org/),
   Visual Studio Code (with the optional Live Server extension), Git (or GitHub
   Desktop), and a GitHub account. There are no software costs for this course.
-- **Texts:**
-  - *The Nature of Code*, Daniel Shiffman — free online
-  - *Getting Started with p5.js*, McCarthy, Reas, and Fry
+- **Text:** *The Nature of Code*, Daniel Shiffman — free online
 
 Additional readings are provided through the course repository. See the
 [bibliography](../readings/bibliography.html) and
