@@ -76,14 +76,18 @@ constraint.
 - **Phase Drift:** Two loops with *almost* the same interval — say 0.5s and
   0.51s. They begin together, drift apart, and eventually realign. Nothing in
   the code changes; the relationship does all the work. (This is the Steve Reich
-  move.)
+  move.) Give each loop its own copy of the synth, with identical settings, so
+  it is still one timbre. A single synth cannot start two hits at the same
+  instant, and fails with "Start time must be strictly greater than previous
+  start time" whenever the loops line up.
 - **Density Ramp:** Events per second mapped to time or to mouse position.
   Listen for the threshold where individual hits stop being countable and become
   a texture.
 - **Silence as Structure:** Design the *rests* first. Decide where nothing
   happens, then let the sound fill what's left.
 - **Nested Cycles:** One loop every 3 beats, another every 4. The combined
-  pattern takes 12 beats to repeat — a structure neither loop contains.
+  pattern takes 12 beats to repeat — a structure neither loop contains. As with
+  Phase Drift, give each loop its own identical synth.
 
 ---
 
