@@ -7,15 +7,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reset.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/black.css">
+  <link rel="stylesheet" href="../deck.css">
   <style>
-    :root {
-      --r-background-color: #111;
-      --r-main-font: system-ui, -apple-system, sans-serif;
-      --r-heading-font: system-ui, -apple-system, sans-serif;
-      --r-main-color: #eee;
-      --r-heading-color: #fff;
-      --r-link-color: #6af;
-    }
 
     .reveal {
       font-size: 32px;
@@ -40,12 +33,12 @@
       font-size: 1.2em;
       font-weight: 400;
       text-transform: none;
-      color: #999;
+      color: var(--soft);
     }
 
     .reveal blockquote {
       background: transparent;
-      border-left: 4px solid #6af;
+      border-left: 4px solid var(--accent);
       padding: 0.5em 1em;
       margin: 1em 0;
       font-style: italic;
@@ -58,18 +51,18 @@
     .reveal .attribution {
       font-style: normal;
       font-size: 0.6em;
-      color: #888;
+      color: var(--soft);
       margin-top: 0.5em;
     }
 
     .reveal .subtitle {
       font-size: 1.2em;
-      color: #888;
+      color: var(--soft);
       margin-top: 0.5em;
     }
 
     .reveal table {
-      margin: 1em auto;
+      margin: 1em 0;
       border-collapse: collapse;
       font-size: 0.8em;
     }
@@ -77,21 +70,21 @@
     .reveal table th,
     .reveal table td {
       padding: 0.5em 1em;
-      border: 1px solid #444;
+      border: 1px solid var(--rule);
       text-align: left;
     }
 
     .reveal table th {
-      background: #222;
-      color: #6af;
+      background: var(--code-bg);
+      color: var(--r-link-color);
     }
 
     .reveal .highlight {
-      color: #6af;
+      color: var(--r-link-color);
     }
 
     .reveal .dim {
-      color: #9a9a9a;
+      color: var(--soft);
     }
 
     .reveal .artist-slide {
@@ -101,7 +94,7 @@
 
     .reveal .artist-name {
       font-size: 1.1em;
-      color: #6af;
+      color: var(--r-link-color);
       text-transform: uppercase;
       letter-spacing: 0.12em;
       margin-bottom: 0.6em;
@@ -110,19 +103,19 @@
 
     .reveal .source {
       font-size: 0.5em;
-      color: #9a9a9a;
+      color: var(--soft);
       margin-top: 1em;
     }
 
     .reveal .discussion-prompt {
-      background: #1a1a2e;
+      background: var(--code-bg);
       padding: 1.5em;
       border-radius: 8px;
       text-align: left;
     }
 
     .reveal .discussion-prompt h3 {
-      color: #6af;
+      color: var(--r-link-color);
       margin-bottom: 0.5em;
     }
 
@@ -132,7 +125,7 @@
     }
 
     .reveal .principle-box {
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      background: var(--code-bg);
       padding: 1em 1.5em;
       border-radius: 8px;
       margin: 0.5em 0;
@@ -140,7 +133,7 @@
     }
 
     .reveal .principle-box h3 {
-      color: #6af;
+      color: var(--r-link-color);
       font-size: 1em;
       margin-bottom: 0.3em;
     }
@@ -148,7 +141,7 @@
     .reveal .principle-box p {
       margin: 0;
       font-size: 0.85em;
-      color: #aaa;
+      color: var(--soft);
     }
 
     .reveal .sources-list {
@@ -156,7 +149,7 @@
       text-align: left;
       columns: 2;
       column-gap: 2em;
-      color: #9a9a9a;
+      color: var(--soft);
     }
 
     .reveal .sources-list li {
@@ -166,7 +159,7 @@
     .reveal .big-question {
       font-size: 1.5em;
       font-style: italic;
-      color: #ccc;
+      color: var(--r-main-color);
     }
 
     .reveal .two-col {
@@ -201,7 +194,7 @@
 
     .reveal .two-col .image-credit {
       font-size: 0.45em;
-      color: #9a9a9a;
+      color: var(--soft);
       margin-top: 0.8em;
       text-align: center;
     }
@@ -249,7 +242,7 @@
 
     .reveal .artist-slide-with-image .image-credit {
       font-size: 0.45em;
-      color: #9a9a9a;
+      color: var(--soft);
       margin-top: 0.8em;
     }
 
@@ -272,7 +265,7 @@
 
     .reveal .artwork-slide .image-credit {
       font-size: 0.5em;
-      color: #9a9a9a;
+      color: var(--soft);
       margin-top: 0.5em;
     }
     /* --- Fit content within the slide frame (prevent below-the-fold overflow) --- */
@@ -512,10 +505,10 @@
       <!-- Slide 15: Toward the Sublime -->
       <section>
         <h2 class="dim" style="font-size: 1.2em;">A deeper current...</h2>
-        <blockquote style="font-size: 1.1em; border-color: #b483d6;">
+        <blockquote style="font-size: 1.1em; border-color: var(--accent);">
           When we encounter something beyond our comprehension—<br>
           something that exceeds our capacity to control or predict—<br>
-          we approach the territory of <span class="highlight" style="color: #b483d6;">the Sublime</span>.
+          we approach the territory of <span class="highlight" style="color: var(--r-link-color);">the Sublime</span>.
         </blockquote>
         <p class="dim" style="font-size: 0.8em; margin-top: 1.5em;">
           Discovery-based art puts us in relation to forces larger than ourselves.<br>
@@ -591,6 +584,7 @@
       controls: true,
       progress: true,
       center: true,
+      margin: 0.08,
       width: 1280,
       height: 820
     });

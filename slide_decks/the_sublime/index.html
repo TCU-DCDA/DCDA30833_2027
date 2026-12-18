@@ -7,15 +7,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reset.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/black.css">
+  <link rel="stylesheet" href="../deck.css">
   <style>
-    :root {
-      --r-background-color: #0a0a0a;
-      --r-main-font: system-ui, -apple-system, sans-serif;
-      --r-heading-font: system-ui, -apple-system, sans-serif;
-      --r-main-color: #eee;
-      --r-heading-color: #fff;
-      --r-link-color: #b483d6;
-    }
 
     .reveal {
       font-size: 32px;
@@ -40,12 +33,12 @@
       font-size: 1.2em;
       font-weight: 400;
       text-transform: none;
-      color: #999;
+      color: var(--soft);
     }
 
     .reveal blockquote {
       background: transparent;
-      border-left: 4px solid #94a;
+      border-left: 4px solid var(--accent);
       padding: 0.5em 1em;
       margin: 1em 0;
       font-style: italic;
@@ -58,18 +51,18 @@
     .reveal .attribution {
       font-style: normal;
       font-size: 0.6em;
-      color: #888;
+      color: var(--soft);
       margin-top: 0.5em;
     }
 
     .reveal .subtitle {
       font-size: 1.2em;
-      color: #888;
+      color: var(--soft);
       margin-top: 0.5em;
     }
 
     .reveal table {
-      margin: 1em auto;
+      margin: 1em 0;
       border-collapse: collapse;
       font-size: 0.8em;
     }
@@ -77,27 +70,27 @@
     .reveal table th,
     .reveal table td {
       padding: 0.5em 1em;
-      border: 1px solid #444;
+      border: 1px solid var(--rule);
       text-align: left;
     }
 
     .reveal table th {
-      background: #1a1a1a;
-      color: #b483d6;
+      background: var(--code-bg);
+      color: var(--r-link-color);
     }
 
     .reveal .highlight {
-      color: #b483d6;
+      color: var(--r-link-color);
     }
 
     .reveal .dim {
-      color: #9a9a9a;
+      color: var(--soft);
     }
 
     .reveal .big-idea {
       font-size: 1.5em;
       line-height: 1.6;
-      color: #ccc;
+      color: var(--r-main-color);
       margin: 1em 0;
     }
 
@@ -111,14 +104,14 @@
     }
 
     .reveal .comparison-box {
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      background: var(--code-bg);
       padding: 1.2em;
       border-radius: 8px;
       margin: 0.8em 0;
     }
 
     .reveal .comparison-box h3 {
-      color: #b483d6;
+      color: var(--r-link-color);
       font-size: 1.1em;
       margin-bottom: 0.5em;
       font-weight: 500;
@@ -131,16 +124,16 @@
     }
 
     .reveal .definition-box {
-      background: #1a1a2e;
+      background: var(--code-bg);
       padding: 1.5em;
       border-radius: 8px;
-      border-left: 6px solid #94a;
+      border-left: 6px solid var(--accent);
       text-align: left;
       margin: 1em 0;
     }
 
     .reveal .definition-box h3 {
-      color: #b483d6;
+      color: var(--r-link-color);
       margin-top: 0;
       font-size: 1.1em;
     }
@@ -151,10 +144,10 @@
     }
 
     .reveal .key-quote {
-      background: linear-gradient(135deg, #2a1a2e 0%, #1a1a3e 100%);
+      background: var(--code-bg);
       padding: 1.5em 2em;
       border-radius: 8px;
-      border-left: 6px solid #94a;
+      border-left: 6px solid var(--accent);
       font-size: 1.4em;
       font-style: italic;
       line-height: 1.5;
@@ -163,15 +156,15 @@
     }
 
     .reveal .discussion-prompt {
-      background: #1a1a2e;
+      background: var(--code-bg);
       padding: 1.5em;
       border-radius: 8px;
       text-align: left;
-      border: 2px solid #333;
+      border: 2px solid var(--rule);
     }
 
     .reveal .discussion-prompt h3 {
-      color: #b483d6;
+      color: var(--r-link-color);
       margin-bottom: 0.5em;
     }
 
@@ -183,7 +176,7 @@
 
     .reveal .artist-name {
       font-size: 0.9em;
-      color: #b483d6;
+      color: var(--r-link-color);
       text-transform: uppercase;
       letter-spacing: 0.15em;
       margin-bottom: 0.6em;
@@ -204,7 +197,7 @@
       text-align: left;
       columns: 2;
       column-gap: 2em;
-      color: #9a9a9a;
+      color: var(--soft);
     }
 
     .reveal .sources-list li {
@@ -212,15 +205,15 @@
     }
 
     .reveal .example-box {
-      background: #1a1a1a;
+      background: var(--code-bg);
       padding: 1em 1.5em;
       border-radius: 6px;
       margin: 0.8em 0;
-      border-left: 4px solid #555;
+      border-left: 4px solid var(--rule);
     }
 
     .reveal .example-box h4 {
-      color: #aaa;
+      color: var(--soft);
       font-size: 0.9em;
       margin: 0 0 0.5em 0;
       font-weight: 500;
@@ -229,7 +222,7 @@
     .reveal .example-box p {
       margin: 0;
       font-size: 0.85em;
-      color: #ccc;
+      color: var(--r-main-color);
       line-height: 1.5;
     }
 
@@ -243,7 +236,7 @@
 
     .reveal .section-marker {
       font-size: 0.7em;
-      color: #9a9a9a;
+      color: var(--soft);
       text-transform: uppercase;
       letter-spacing: 0.2em;
       margin-bottom: 1em;
@@ -650,7 +643,7 @@
       <!-- Slide 25: Reflection Prompt -->
       <section>
         <h2>Reflection Prompt</h2>
-        <p style="font-size: 1.1em; color: #aaa; margin-bottom: 1.5em;">In your notes or journal:</p>
+        <p style="font-size: 1.1em; color: var(--soft); margin-bottom: 1.5em;">In your notes or journal:</p>
         <blockquote style="font-size: 1.1em;">
           Describe a moment when a system you created showed you something you didn't expect. How did that feel? Did it change how you approached the work?
         </blockquote>
@@ -695,6 +688,7 @@
       controls: true,
       progress: true,
       center: true,
+      margin: 0.08,
       width: 1280,
       height: 820
     });
