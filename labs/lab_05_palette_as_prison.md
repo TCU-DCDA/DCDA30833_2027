@@ -80,17 +80,18 @@ If a color appears that is not in your array, the rule is broken.
 ## Starter Template
 
 ``` js
-let palette = [
-  color(20, 90, 90),
-  color(210, 80, 90),
-  color(50, 85, 95),
-  color(0, 0, 100)
-];
+let palette = []; // filled in setup(), once p5 and HSB mode are ready
 
 function setup() {
   createCanvas(400, 400);
   colorMode(HSB, 360, 100, 100, 100);
   noStroke();
+  palette = [
+    color(20, 90, 90),
+    color(210, 80, 90),
+    color(50, 85, 95),
+    color(0, 0, 100)
+  ];
   background(palette[0]);
 }
 
