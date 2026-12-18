@@ -22,8 +22,8 @@ GitHub Pages at its own URL, from Week 1 on.
 | Week | Dates | Focus | Due |
 | :--- | :--- | :--- | :--- |
 | **1** | Jan 20 (Jan 18 MLK) | **Structure → Surface → Behavior.** HTML as structure, CSS as a rule system; GitHub Pages goes live. | — |
-| **2** | Jan 25, 27 | **Time Enters the System.** p5.js animation driven by rule alone, no randomness. | LAB 0 · LAB 1 · PROJECT 1 |
-| **3** | Feb 1, 3 | **Randomness as Material.** What chance reveals that rules can't, and what it destroys. | LAB 2 |
+| **2** | Jan 25, 27 | **Time Enters the System.** p5.js animation driven by rule alone, no randomness. | LAB 0 · LAB 1 |
+| **3** | Feb 1, 3 | **Randomness as Material.** What chance reveals that rules can't, and what it destroys. | LAB 2 · PROJECT 1 |
 | **4** | Feb 8, 10 | **Generative Visual Systems.** Larger rule-based systems; chance given a rulebook. | LAB 3 · PROJECT 2 |
 | **5** | Feb 15, 17 | **Color as Structure.** HSB, one hue, the palette as a constraint. | LAB 4 |
 | **6** | Feb 22, 24 | **Algorithmic Drawing & Mark-Making.** The mark as a trace of process. | LAB 5 · PROJECT 3 |
@@ -60,14 +60,14 @@ automatically live at its own URL.
 | Day | Topic | In class | Due |
 | :--- | :--- | :--- | :--- |
 | **Mon** Jan 25 | Motion by rule alone | p5.js animation: `frameCount`, deterministic motion. System Autopsy: Vera Molnár, *Interruptions*. | <span class="chip chip-key">[LAB 0](../labs/lab_00_structure_surface.html)</span> |
-| **Wed** Jan 27 | Studio | Work session on PROJECT 1. | <span class="chip chip-key">[LAB 1](../labs/lab_01_rule_without_random.html)</span> <span class="chip chip-project">[PROJECT 1](../projects/project_01_system_based_shape_self_portrait.html)</span> |
+| **Wed** Jan 27 | Studio | Work session on PROJECT 1. | <span class="chip chip-key">[LAB 1](../labs/lab_01_rule_without_random.html)</span> |
 
 ### Week 3 (Feb 1–3) — Randomness as Material
 
 | Day | Topic | In class | Due |
 | :--- | :--- | :--- | :--- |
 | **Mon** Feb 1 | What does randomness reveal — and destroy? | Live build: let the machine roll, then tame it one rule at a time. Aside: seeding AI. | — |
-| **Wed** Feb 3 | Studio | Work session on LAB 2. *Last day to withdraw with no penalty (W grade).* | <span class="chip chip-key">[LAB 2](../labs/lab_02_random_without_design.html)</span> |
+| **Wed** Feb 3 | Studio | Work session on LAB 2 and PROJECT 1. *Last day to withdraw with no penalty (W grade).* | <span class="chip chip-key">[LAB 2](../labs/lab_02_random_without_design.html)</span> <span class="chip chip-project">[PROJECT 1](../projects/project_01_system_based_shape_self_portrait.html)</span> |
 
 ### Week 4 (Feb 8–10) — Generative Visual Systems
 

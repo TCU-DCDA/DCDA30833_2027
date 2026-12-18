@@ -344,8 +344,8 @@ Bring your laptop to every class. All required software is free.
 | Week | Module | Focus | Monday | Wednesday |
 | :--- | :--- | :--- | :--- | :--- |
 | **1** | Structure & Surface | Structure → Surface → Behavior | *Jan 18 — MLK holiday, no class* | Jan 20 — Intro; HTML and CSS as systems; enable GitHub Pages |
-| **2** | Structure & Surface | Time Enters the System | Jan 25 — **LAB 0** | Jan 27 — **LAB 1 · PROJECT 1** |
-| **3** | Chaos & Control | Randomness as Material | Feb 1 — Live build: randomness | Feb 3 — **LAB 2**; last day to withdraw with no penalty (W grade) |
+| **2** | Structure & Surface | Time Enters the System | Jan 25 — **LAB 0** | Jan 27 — **LAB 1** |
+| **3** | Chaos & Control | Randomness as Material | Feb 1 — Live build: randomness | Feb 3 — **LAB 2 · PROJECT 1**; last day to withdraw with no penalty (W grade) |
 | **4** | Chaos & Control | Generative Visual Systems | Feb 8 — **LAB 3** | Feb 10 — **PROJECT 2** |
 | **5** | Color & Gesture | Color as Structure | Feb 15 — Live build: one hue, then palette | Feb 17 — **LAB 4** |
 | **6** | Color & Gesture | Algorithmic Drawing & Mark-Making | Feb 22 — **LAB 5**; autopsy + studio | Feb 24 — **PROJECT 3** |
