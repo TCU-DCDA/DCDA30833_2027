@@ -1,7 +1,7 @@
 # FINAL PORTFOLIO — Published Work & Self-Evaluation
 
 **Course:** DCDA 30833 — Creative Coding for the Humanities
-**Due:** Finals week
+**Due:** By the end of the final exam period (Friday, May 14)
 **Tools:** GitHub Pages (already running since Week 1)
 **Submission:** Two D2L dropboxes. In **Final Portfolio**, your repository's GitHub URL and your portfolio's live URL. In **Final Self-Evaluation**, your self-evaluation as a document (it does not go in your repository)
 
