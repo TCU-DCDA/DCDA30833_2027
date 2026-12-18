@@ -120,7 +120,7 @@ function setup() {
   }, "8n");                                     // one tick per eighth note
 
   loop.start(0);
-  Tone.Transport.bpm.value = 120;
+  Tone.getTransport().bpm.value = 120;
 }
 
 function draw() {
@@ -149,7 +149,7 @@ function draw() {
 
 async function mousePressed() {
   await Tone.start();             // browsers require a gesture; wait for audio
-  Tone.Transport.start();         // then start the clock
+  Tone.getTransport().start();    // then start the clock
   started = true;
 }
 

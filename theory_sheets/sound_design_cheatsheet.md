@@ -57,14 +57,14 @@ const synth = new Tone.Synth().connect(filter);
 - "16n" = sixteenth note
 
 ```js
-Tone.Transport.bpm.value = 120;
+Tone.getTransport().bpm.value = 120;
 
-Tone.Transport.scheduleRepeat((time) => {
+Tone.getTransport().scheduleRepeat((time) => {
   synth.triggerAttackRelease("C4", "8n", time);
 }, "4n");
 ```
 
-Nothing scheduled on the Transport sounds until `Tone.Transport.start()` runs
+Nothing scheduled on the Transport sounds until `Tone.getTransport().start()` runs
 (see the gesture example in section 8).
 
 ## 5. Scales & Harmony (Minimal Music Theory)
@@ -116,7 +116,7 @@ new Tone.Sampler({...})
 
 ### Effects Chain
 ```js
-synth.chain(filter, reverb, Tone.Destination);
+synth.chain(filter, reverb, Tone.getDestination());
 ```
 
 ## 8. Interaction Patterns (p5.js + Tone.js)
@@ -126,8 +126,8 @@ wait for it (`await`, inside an `async` function) before making sound:
 
 ```js
 async function mousePressed() {
-  await Tone.start();        // audio is ready once this finishes
-  Tone.Transport.start();    // start the clock, so scheduled repeats sound
+  await Tone.start();             // audio is ready once this finishes
+  Tone.getTransport().start();    // start the clock, so scheduled repeats sound
   console.log("audio ready");
 }
 ```

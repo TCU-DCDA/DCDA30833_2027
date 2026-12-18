@@ -72,14 +72,14 @@ using Tone.js.</p>
 <li>"8n" = eighth note</li>
 <li>"16n" = sixteenth note</li>
 </ul>
-<div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Tone<span class="op">.</span><span class="at">Transport</span><span class="op">.</span><span class="at">bpm</span><span class="op">.</span><span class="at">value</span> <span class="op">=</span> <span class="dv">120</span><span class="op">;</span></span>
+<div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Tone<span class="op">.</span><span class="fu">getTransport</span>()<span class="op">.</span><span class="at">bpm</span><span class="op">.</span><span class="at">value</span> <span class="op">=</span> <span class="dv">120</span><span class="op">;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Tone<span class="op">.</span><span class="at">Transport</span><span class="op">.</span><span class="fu">scheduleRepeat</span>((time) <span class="kw">=&gt;</span> {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Tone<span class="op">.</span><span class="fu">getTransport</span>()<span class="op">.</span><span class="fu">scheduleRepeat</span>((time) <span class="kw">=&gt;</span> {</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  synth<span class="op">.</span><span class="fu">triggerAttackRelease</span>(<span class="st">&quot;C4&quot;</span><span class="op">,</span> <span class="st">&quot;8n&quot;</span><span class="op">,</span> time)<span class="op">;</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>}<span class="op">,</span> <span class="st">&quot;4n&quot;</span>)<span class="op">;</span></span></code></pre></div>
 <p>Nothing scheduled on the Transport sounds until
-<code>Tone.Transport.start()</code> runs (see the gesture example in
-section 8).</p>
+<code>Tone.getTransport().start()</code> runs (see the gesture example
+in section 8).</p>
 <h2 id="5-scales--harmony-minimal-music-theory">5. Scales &amp; Harmony
 (Minimal Music Theory)</h2>
 <h3 id="major-scale-pattern">Major Scale Pattern</h3>
@@ -131,15 +131,15 @@ section 8).</p>
 <h3 id="sampler">Sampler</h3>
 <div class="sourceCode" id="cb7"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> Tone<span class="op">.</span><span class="fu">Sampler</span>({<span class="op">...</span>})</span></code></pre></div>
 <h3 id="effects-chain">Effects Chain</h3>
-<div class="sourceCode" id="cb8"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>synth<span class="op">.</span><span class="fu">chain</span>(filter<span class="op">,</span> reverb<span class="op">,</span> Tone<span class="op">.</span><span class="at">Destination</span>)<span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>synth<span class="op">.</span><span class="fu">chain</span>(filter<span class="op">,</span> reverb<span class="op">,</span> Tone<span class="op">.</span><span class="fu">getDestination</span>())<span class="op">;</span></span></code></pre></div>
 <h2 id="8-interaction-patterns-p5js--tonejs">8. Interaction Patterns
 (p5.js + Tone.js)</h2>
 <p>Tone.js must be started by a user gesture. <code>Tone.start()</code>
 takes a moment, so wait for it (<code>await</code>, inside an
 <code>async</code> function) before making sound:</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">mousePressed</span>() {</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">await</span> Tone<span class="op">.</span><span class="fu">start</span>()<span class="op">;</span>        <span class="co">// audio is ready once this finishes</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  Tone<span class="op">.</span><span class="at">Transport</span><span class="op">.</span><span class="fu">start</span>()<span class="op">;</span>    <span class="co">// start the clock, so scheduled repeats sound</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">await</span> Tone<span class="op">.</span><span class="fu">start</span>()<span class="op">;</span>             <span class="co">// audio is ready once this finishes</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  Tone<span class="op">.</span><span class="fu">getTransport</span>()<span class="op">.</span><span class="fu">start</span>()<span class="op">;</span>    <span class="co">// start the clock, so scheduled repeats sound</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;audio ready&quot;</span>)<span class="op">;</span></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <p>Common mappings:</p>
