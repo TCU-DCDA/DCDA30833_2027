@@ -1,7 +1,7 @@
 # PROJECT 1 --- System-Based Shape Self-Portrait
 
 **Course:** DCDA 30833 --- Creative Coding for the Humanities\
-**Due:** Week 2 (Wednesday)\
+**Due:** Week 3 (Wednesday)\
 **Tools:** p5.js\
 **Submission:** In the PROJECT 1 dropbox in D2L, your project folder's GitHub URL and its live URL (the folder holds your artist statement and reflection)
 
