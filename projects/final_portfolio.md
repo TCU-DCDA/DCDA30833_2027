@@ -3,7 +3,7 @@
 **Course:** DCDA 30833 — Creative Coding for the Humanities
 **Due:** Finals week
 **Tools:** GitHub Pages (already running since Week 1)
-**Submission:** In the Final Portfolio dropbox in D2L, your repository's GitHub URL and your portfolio's live URL
+**Submission:** Two D2L dropboxes. In **Final Portfolio**, your repository's GitHub URL and your portfolio's live URL. In **Final Self-Evaluation**, your self-evaluation as a document (it does not go in your repository)
 
 ---
 
@@ -49,7 +49,9 @@ of you will find that the most honest option.
 
 ## Part B: The Reflection (600–900 words)
 
-Written for someone who was not in the room. Address:
+Written for someone who was not in the room, and published: write it in
+`portfolio/reflection.html`, the reflection page your portfolio already links
+to. Its six headings match the six points below. Address:
 
 1. **The arc.** What changed between LAB 0 and the Final Project? Be specific
    about a capability or a way of thinking, not "I learned a lot."
@@ -81,6 +83,11 @@ Written for someone who was not in the room. Address:
 This course does not grade individual assignments. At the end, **you propose your
 final grade.**
 
+**The self-evaluation is private.** Submit it as a document in the **Final
+Self-Evaluation** dropbox in D2L. Do not put it in your repository or on your
+portfolio: GitHub Pages publishes every file in the repository, linked or not,
+and your proposed grade is between you and me.
+
 Write **300–500 words** making the case, grounded in evidence from your portfolio
 rather than in effort alone. Useful things to weigh:
 
@@ -105,8 +112,9 @@ through. That conversation is part of the design, not a penalty.
 - [ ] Portfolio page published and reachable at a public URL
 - [ ] Six or more works, live, linked, and briefly noted
 - [ ] Every link tested from outside your own machine
-- [ ] Reflection (600–900 words) published or committed
-- [ ] Self-evaluation (300–500 words) with a proposed grade
+- [ ] Reflection (600–900 words) published at `portfolio/reflection.html`
+- [ ] Self-evaluation (300–500 words) with a proposed grade, submitted in the
+      Final Self-Evaluation dropbox in D2L and *not* in your repository
 - [ ] Repository readable — READMEs present, `ai_log.md` in every project from PROJECT 5 on
 
 ---
@@ -117,7 +125,8 @@ You enabled GitHub Pages in Week 1 and have deployed all semester. That was
 deliberate: publication has been a condition of the work rather than an event at
 the end of it.
 
-The consequence is that this portfolio is a **public artifact you keep**. It will
+The consequence is that this portfolio is a **public artifact you keep**. (The
+self-evaluation is the one piece that stays private.) It will
 outlast the course, and it is a reasonable thing to show someone — an employer, a
 graduate program, a collaborator. Build it as something you would be willing to
 send.
