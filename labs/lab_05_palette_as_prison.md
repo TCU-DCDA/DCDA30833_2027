@@ -59,7 +59,14 @@ You **may not use**:
 -   External palettes or images
 -   Manual color placement for composition
 
-If a color appears that is not in your array, the rule is broken.
+The rule governs the colors you **paint with**. Every `fill()`, `stroke()`
+and `background()` takes its color from your array. If you paint with a color
+that is not in your array, the rule is broken.
+
+Colors that *emerge* where translucent marks overlap are a different matter.
+They are the system's output, not your choice, and they are allowed: a palette
+of four can produce a canvas of dozens. To work this way, give your palette
+entries a low alpha, for example `color(20, 90, 90, 15)`.
 
 ------------------------------------------------------------------------
 
@@ -73,7 +80,8 @@ If a color appears that is not in your array, the rule is broken.
 -   **Drifting Swarm:** Particles that switch palette colors on
     collision.
 -   **Layered Density:** Overdraw builds color intensity through
-    repetition.
+    repetition. Use low-alpha palette entries; the blends that build up
+    count as the system's output (see Restrictions).
 
 ------------------------------------------------------------------------
 
