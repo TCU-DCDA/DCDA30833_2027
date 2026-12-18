@@ -64,7 +64,7 @@ dcda30833-[username]/
 └── portfolio/
     ├── index.html              # GitHub Pages landing page
     ├── style.css
-    └── reflection.md           # Final self-evaluation
+    └── reflection.html         # Semester reflection (public)
 ```
 
 **Why one repo for everything:**
@@ -115,7 +115,7 @@ GitHub Pages serves from the repo root, so the portfolio lives at `/portfolio/` 
 portfolio/
 ├── index.html          # Landing page linking to all work
 ├── style.css           # Portfolio styling
-└── reflection.md       # Final self-evaluation for ungrading
+└── reflection.html     # Semester reflection (public)
 ```
 
 ---
@@ -252,33 +252,28 @@ function draw() {
 
     <section id="reflection">
       <h2>Final Reflection</h2>
-      <p><a href="reflection.md">Read my semester reflection</a></p>
+      <p><a href="reflection.html">Read my semester reflection</a></p>
     </section>
   </main>
 </body>
 </html>
 ```
 
-### Portfolio Reflection (portfolio/reflection.md)
+### Portfolio Reflection (portfolio/reflection.html)
 
-```markdown
-# Final Reflection & Self-Evaluation
+The template's `portfolio/reflection.html` is your semester reflection, and it is
+**public**: anyone with your portfolio link can read it. Replace each placeholder
+with your own writing (600–900 words in total). Its six headings are the six
+points in [Part B of the Final Portfolio](../projects/final_portfolio.html):
+The Arc, The Turn, The Constraint That Worked, The Failure That Mattered,
+Collaboration, and What I Would Build Next.
 
-**DCDA 30833 — Creative Coding for the Humanities**
-**[Your Name]**
+### Self-Evaluation (private, in D2L)
 
-## Semester Overview
-
-[Reflect on your journey through the course. What did you learn? How did your understanding of creative coding evolve?]
-
-## Growth & Process
-
-[Describe specific moments of growth, productive failures, or breakthroughs. Reference specific labs or projects.]
-
-## Self-Evaluation
-
-[Based on your growth, effort, and the quality of your work, propose and justify your final grade.]
-```
+Your self-evaluation and proposed grade ([Part C](../projects/final_portfolio.html))
+are **not** part of your repository. Submit them as a document in the **Final
+Self-Evaluation** dropbox in D2L. Do not commit them anywhere: GitHub Pages
+publishes every file in your repository, whether or not anything links to it.
 
 ---
 
@@ -364,7 +359,9 @@ Your live site root will be:
 ### End of Semester
 
 1. Populate `portfolio/index.html` with links to your best work
-2. Write your final reflection in `portfolio/reflection.md`
+2. Write your final reflection in `portfolio/reflection.html` (public), and
+   submit your self-evaluation in the Final Self-Evaluation dropbox in D2L
+   (private; never in your repository)
 3. Confirm GitHub Pages is still serving (enabled back in Week 1) — your work has been live all semester
 4. In the Final Portfolio dropbox in D2L, submit your repository's GitHub URL and your portfolio URL: `https://[username].github.io/[repo-name]/portfolio/`
 
