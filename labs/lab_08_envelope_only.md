@@ -83,6 +83,7 @@ let currentEnvelope = {
 };
 
 const PITCH = "C4"; // ONE pitch — never change this
+const NOTE_LENGTH = 1.0; // seconds from note-on to note-off (the drawing uses it too)
 
 function setup() {
   createCanvas(400, 400);
@@ -113,11 +114,12 @@ function draw() {
 }
 
 function drawEnvelopeShape() {
-  // Simple visualization of ADSR shape
+  // A straight-line sketch of the ADSR shape. It uses the same numbers the
+  // synth uses, NOTE_LENGTH included, so what you see is what you hear.
   let startX = 50;
   let endX = width - 50;
-  let baseY = height / 2 + 50;
-  let peakY = height / 2 - 50;
+  let baseY = height / 2 + 50;   // level 0: silence
+  let peakY = height / 2 - 50;   // level 1: full volume
 
   stroke(100, 200, 255);
   strokeWeight(2);
@@ -128,22 +130,29 @@ function drawEnvelopeShape() {
   let s = currentEnvelope.sustain;
   let r = currentEnvelope.release;
 
-  let total = a + d + 0.5 + r; // normalize timing
-  let w = endX - startX;
+  let total = NOTE_LENGTH + r;   // note-on until the sound is gone
+  let timeToX = (t) => startX + (t / total) * (endX - startX);
+  let levelToY = (level) => baseY - level * (baseY - peakY);
 
-  let attackEnd = startX + (a / total) * w;
-  let decayEnd = attackEnd + (d / total) * w;
-  let sustainEnd = decayEnd + (0.5 / total) * w;
-  let releaseEnd = sustainEnd + (r / total) * w;
-
-  let sustainY = baseY - (peakY - baseY) * (s - 1);
+  let levelAtNoteOff;
 
   beginShape();
-  vertex(startX, baseY);                    // start at zero
-  vertex(attackEnd, peakY);                 // attack to peak
-  vertex(decayEnd, sustainY);               // decay to sustain level
-  vertex(sustainEnd, sustainY);             // hold sustain
-  vertex(releaseEnd, baseY);                // release to zero
+  vertex(timeToX(0), levelToY(0));                 // note-on, from silence
+  if (a >= NOTE_LENGTH) {
+    // Note-off arrives during the attack: the peak is never reached
+    levelAtNoteOff = NOTE_LENGTH / a;
+  } else {
+    vertex(timeToX(a), levelToY(1));               // attack to the peak
+    if (a + d >= NOTE_LENGTH) {
+      // Note-off arrives during the decay
+      levelAtNoteOff = 1 - (1 - s) * (NOTE_LENGTH - a) / d;
+    } else {
+      vertex(timeToX(a + d), levelToY(s));         // decay to the sustain level
+      levelAtNoteOff = s;                          // hold it until note-off
+    }
+  }
+  vertex(timeToX(NOTE_LENGTH), levelToY(levelAtNoteOff)); // note-off
+  vertex(timeToX(NOTE_LENGTH + r), levelToY(0));          // release to silence
   endShape();
 }
 
@@ -157,8 +166,8 @@ function mousePressed() {
   synth.envelope.sustain = currentEnvelope.sustain;
   synth.envelope.release = currentEnvelope.release;
 
-  // Trigger the ONE note
-  synth.triggerAttackRelease(PITCH, "2n");
+  // Trigger the ONE note, held for the same NOTE_LENGTH the drawing shows
+  synth.triggerAttackRelease(PITCH, NOTE_LENGTH);
 }
 
 function mouseMoved() {
