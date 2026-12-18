@@ -163,9 +163,9 @@ identical synth.</li>
 <span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>       width <span class="op">/</span> <span class="dv">2</span><span class="op">,</span> height <span class="op">-</span> <span class="dv">24</span>)<span class="op">;</span></span>
 <span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">mousePressed</span>() {</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  Tone<span class="op">.</span><span class="fu">start</span>()<span class="op">;</span>                                 <span class="co">// browsers require a gesture</span></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>  Tone<span class="op">.</span><span class="at">Transport</span><span class="op">.</span><span class="fu">start</span>()<span class="op">;</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="kw">async</span> <span class="kw">function</span> <span class="fu">mousePressed</span>() {</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  <span class="cf">await</span> Tone<span class="op">.</span><span class="fu">start</span>()<span class="op">;</span>             <span class="co">// browsers require a gesture; wait for audio</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>  Tone<span class="op">.</span><span class="at">Transport</span><span class="op">.</span><span class="fu">start</span>()<span class="op">;</span>         <span class="co">// then start the clock</span></span>
 <span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>  started <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
 <span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
@@ -202,7 +202,8 @@ accompaniment to a picture.</p>
 <h2 id="technical-notes">Technical Notes</h2>
 <p><strong>Browser audio requires a gesture.</strong> Nothing will sound
 until a click or key press calls <code>Tone.start()</code>. The template
-handles this.</p>
+handles this, and waits for audio to be ready (<code>await</code>)
+before starting the Transport.</p>
 <p><strong>Including Tone.js</strong> — add to your
 <code>index.html</code>:</p>
 <div class="sourceCode" id="cb2"><pre

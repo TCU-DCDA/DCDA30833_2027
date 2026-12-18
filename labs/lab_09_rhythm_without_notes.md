@@ -147,9 +147,9 @@ function draw() {
        width / 2, height - 24);
 }
 
-function mousePressed() {
-  Tone.start();                                 // browsers require a gesture
-  Tone.Transport.start();
+async function mousePressed() {
+  await Tone.start();             // browsers require a gesture; wait for audio
+  Tone.Transport.start();         // then start the clock
   started = true;
 }
 
@@ -189,7 +189,8 @@ as the primary material rather than as accompaniment to a picture.
 ## Technical Notes
 
 **Browser audio requires a gesture.** Nothing will sound until a click or key
-press calls `Tone.start()`. The template handles this.
+press calls `Tone.start()`. The template handles this, and waits for audio to be
+ready (`await`) before starting the Transport.
 
 **Including Tone.js** — add to your `index.html`:
 
