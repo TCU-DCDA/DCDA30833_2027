@@ -77,7 +77,7 @@ Each choice → leads to different states.
 Example:
 ```js
 if (choice === "forest") {
-  text("You walk into the dark trees...");
+  text("You walk into the dark trees...", 50, 100);   // text, x, y
 }
 ```
 
