@@ -296,13 +296,25 @@ you break things and learn from the wreckage without paying for it in points.
 ### Late Work
 
 - **Labs:** accepted up to one week late. The point is completion and learning, not penalty.
-- **Projects:** should arrive on time for critique. A late project may miss its critique window, which costs you feedback and costs your classmates your work — the real penalty, and not one I impose.
+- **Projects:** should arrive on time for critique. A late project may miss its critique window, which costs you feedback and costs your classmates your work — the real penalty.
+- **Feedback window:** Feedback is most useful while we're still working with the material, so I give written feedback on projects that arrive within one week of the due date. A project that arrives later still counts as part of your body of work and still belongs in your portfolio, but it may come back without written comments unless we've agreed on a new date beforehand.
 
 ### Participation, Engagement & Attendance
 
 Coding is a practice, not a theory. Much of our time is studio time, where
 debugging happens with other people in the room. Attendance matters here for the
 same reason it matters in a studio art course: the work happens in the room.
+
+**Engagement check-ins.** Twice in the semester, at midterm and at the end of
+the course, I'll give you a short written assessment of your participation,
+attendance, and enrichment, marked *Exceeds expectations*, *Meets
+expectations*, or *Not yet*. These aren't grades and carry no points. They tell
+you how I'm seeing your engagement, so that your self-evaluation can respond to
+it. The end-of-course check-in arrives before your self-evaluation is due.
+
+**Enrichment** means making a concerted, consistent effort to benefit your
+classmates. There's no one way to do it, but attending class and turning in your
+work silently from your seat is not it.
 
 ---
 
