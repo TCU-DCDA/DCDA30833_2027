@@ -59,7 +59,7 @@ colors appear, *where*, and *how often.*
 **Where to find them (free):**
 
 -   Josef Albers — [the Albers Foundation](https://www.albersfoundation.org/), a [p5.js recreation](https://medium.com/@romapandya49/making-a-generative-recreation-of-paintings-by-vera-molnar-and-josef-albers-in-p5-js-436ce07462e7), and our own [live recreation](../sketches/homage.html)
--   Gerhard Richter — [Colour Charts at gerhard-richter.com](https://www.gerhard-richter.com/)
+-   Gerhard Richter — [The Met's *Painting After All* exhibition guide](https://www.metmuseum.org/exhibitions/listings/2020/gerhard-richter-painting-after-all/exhibition-guide): open "Chromatic Abstractions" for the *Color Charts* in the gallery
 -   Bridget Riley — [*True Stripes* at Tate Etc](https://www.tate.org.uk/tate-etc/issue-66-summer-2025/true-stripes-bridget-riley) (view-only; observe the system)
 
 **Autopsy questions (ask of each):**
@@ -74,7 +74,7 @@ colors appear, *where*, and *how often.*
 5.  If you changed one rule, what would happen?
 
 *In class: examine 2--3 of these together at the project's launch
-(~20--30 minutes), then carry the same questions into your own build.*
+(~10--15 minutes), then carry the same questions into your own build.*
 
 ------------------------------------------------------------------------
 
