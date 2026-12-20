@@ -72,7 +72,7 @@ stakes rather than as a neutral input.
    means"?
 5. What does this mapping make impossible to notice?
 
-*In class: examine 2–3 of these together at the project's launch (~20–30
+*In class: examine 2–3 of these together at the project's launch (~15
 minutes), then carry the same questions into your own build.*
 
 ---

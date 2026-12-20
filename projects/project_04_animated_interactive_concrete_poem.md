@@ -69,7 +69,7 @@ rule moves the text, and what does the reader's action actually change?
 4.  What state does the behavior dramatize, setting aside "what it says"?
 5.  If you changed one rule, or removed the interaction, what would happen?
 
-*In class: examine 2--3 of these together at the project's launch (~20--30
+*In class: examine 2--3 of these together at the project's launch (~15
 minutes), then carry the same questions into your own build.*
 
 ------------------------------------------------------------------------

@@ -75,7 +75,7 @@ rule, and what does the rule leave undetermined?**
 5. If you changed one rule, what would happen — and would it still be the same
    piece?
 
-*In class: examine 2–3 of these together at the project's launch (~20–30
+*In class: examine 2–3 of these together at the project's launch (~15
 minutes), then carry the same questions into your own build.*
 
 ---
