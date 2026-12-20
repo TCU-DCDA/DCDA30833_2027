@@ -97,6 +97,8 @@ Use anything real. Some free sources with no signup:
 let table;
 let rows = [];
 let index = 0;
+let lo, hi;
+const COLUMN = "value";                    // <- your column name, exactly as in the header
 
 function preload() {
   // Any CSV with a header row. Swap in your own.
@@ -109,21 +111,40 @@ function setup() {
   noStroke();
   background(200, 20, 12);
 
-  // Pull one column out as numbers, discarding anything unparseable
-  for (let r = 0; r < table.getRowCount(); r++) {
-    let v = parseFloat(table.getString(r, "value"));   // <- your column name
-    if (!isNaN(v)) rows.push(v);
+  if (!table.columns.includes(COLUMN)) {
+    console.log(`No column named "${COLUMN}". The columns are:`, table.columns);
+    return;
   }
+
+  // Pull one column out as numbers. Keep a cell only if the WHOLE cell is a
+  // number once thousands commas are removed: parseFloat("12abc") would
+  // quietly give 12, and parseFloat("1,200") would give 1.
+  let rejected = [];
+  for (let r = 0; r < table.getRowCount(); r++) {
+    let cell = table.getString(r, COLUMN).replace(/,/g, "").trim();
+    let v = Number(cell);
+    if (cell !== "" && Number.isFinite(v)) rows.push(v);
+    else rejected.push(table.getString(r, COLUMN));
+  }
+  // Look at what you threw away: it is part of the mapping too.
+  console.log(`Kept ${rows.length} of ${table.getRowCount()} rows. Rejected:`, rejected);
+
+  lo = min(rows);
+  hi = max(rows);
 }
 
 function draw() {
-  if (rows.length === 0) return;
+  if (rows.length === 0) {                 // nothing usable: say so, don't draw a blank
+    fill(0, 0, 100);
+    text("No numbers to map. Open the console (F12).", 20, height / 2);
+    noLoop();
+    return;
+  }
 
-  // The whole lab lives in these three lines.
+  // The whole lab lives in these lines.
   let v = rows[index % rows.length];
-  let lo = min(rows);
-  let hi = max(rows);
-  let size = map(v, lo, hi, 4, 90);      // <- the consequential decision
+  // If every value is the same, lo equals hi and map() would divide by zero.
+  let size = lo === hi ? 47 : map(v, lo, hi, 4, 90);   // <- the consequential decision
 
   fill(200, 70, 95, 40);
   ellipse(random(width), random(height), size);
@@ -169,9 +190,12 @@ Load in `preload()`; p5 waits.
 will block the data load for security reasons. Use the p5.js Web Editor, VS Code's
 Live Server, or push to GitHub Pages — where your sketch is already published.
 
-**Clean your numbers.** Real data has blanks, footnote markers, and text in
-numeric columns. The `isNaN()` guard in the template is not decoration; expect to
-need it.
+**Clean your numbers.** Real data has blanks, footnote markers, thousands
+commas, and text in numeric columns. The template's number check is not
+decoration; expect to need it. Read the console line it prints: if most rows
+were rejected, or none were kept, fix the data or the column name before you
+fix the mapping. (It removes every comma, so a file that writes decimals as
+`1,5` needs a different rule.)
 
 ---
 
