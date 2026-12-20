@@ -148,10 +148,9 @@ surprised you visually?
 
 This project trains you to treat **color as behavior**, not surface.
 
-Next, you will apply systems thinking to:
-
--   **drawing and mark-making**
--   **particles, stroke, and gesture**
+In Week 6, while you finish this project, the course applies systems
+thinking to **drawing and mark-making** (particles, stroke, and gesture).
+After it, in Week 7, the material becomes **text**.
 
 ------------------------------------------------------------------------
 
