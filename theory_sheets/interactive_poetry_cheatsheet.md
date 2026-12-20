@@ -162,35 +162,40 @@ at the last *n* words you've written (the **state**), pick one of their recorded
 followers at random, add it, repeat. The number *n* is the chain's **order**.
 
 ```js
-// BUILD: for every run of n words, record the word that followed it
-function buildModel(lines, n) {
-  let model = {};
-  for (let line of lines) {
-    let words = line.trim().split(/\s+/).concat([null]);  // null = "the line ended here"
-    for (let i = 0; i < words.length - n; i++) {
-      let state = words.slice(i, i + n).join(" ");
-      if (!model[state]) model[state] = [];
-      model[state].push(words[i + n]);  // keep repeats: the list IS the probability
+// BUILD: for every run of n units, record the unit that followed it
+function buildModel(sequences, n) {
+  // A Map, not {}: a plain object already has keys such as "constructor",
+  // so a source containing that word would break the model.
+  let model = new Map();
+  for (let seq of sequences) {
+    seq = seq.concat([null]);                  // null = "the line ended here"
+    for (let i = 0; i < seq.length - n; i++) {
+      let state = seq.slice(i, i + n).join(" ");  // n units as one key
+      if (!model.has(state)) model.set(state, []);
+      model.get(state).push(seq[i + n]);       // keep repeats: the list IS the probability
     }
   }
   return model;
 }
 
-// WALK: look up the last n words, pick a follower, repeat
-function generate(model, start, n) {
-  let out = start.split(" ");          // start with n words that open a source line
+// WALK: look up the last n units, pick a follower, repeat
+function generate(model, sequences, n) {
+  let starts = sequences.filter(seq => seq.length >= n);
+  let out = random(starts).slice(0, n);        // begin the way a source line begins
   while (out.length < 100) {
     let state = out.slice(-n).join(" ");
-    let next = random(model[state]);   // p5's random(array) picks one item
-    if (next === null) break;          // reached a place where a line ended
+    let next = random(model.get(state));       // p5's random(array) picks one item
+    if (next === null) break;                  // reached a place where a line ended
     out.push(next);
   }
-  return out.join(" ");
+  return out;                                  // an array of units
 }
 
+// THE UNIT: here, words. Split each line into words, and join the output with spaces.
 let lines = ["the cat sat on the mat", "the dog sat on the log"];
-let model = buildModel(lines, 1);
-text(generate(model, "the", 1), 20, 50);   // e.g. "the dog sat on the mat"
+let sequences = lines.map(line => line.trim().split(/\s+/));
+let model = buildModel(sequences, 1);
+text(generate(model, sequences, 1).join(" "), 20, 50);   // e.g. "the dog sat on the mat"
 ```
 
 **Where it gets interesting: crossroads.** A state with only one recorded
@@ -210,8 +215,10 @@ How fast the crossroads vanish depends on the source: a few stanzas run out by
 *n* = 3, while a 4,000-word essay still branches at *n* = 4.
 
 **Things to try:**
-- Change the unit: split into letters (`[...line]`) instead of words. Same
-  algorithm, different material.
+- Change the unit to letters: build the sequences with
+  `lines.map(line => [...line])`, and join the output with `""` instead of
+  `" "` (the spaces are now letters in the source). Same algorithm, different
+  material.
 - Feed it two sources at once. Shared words become crossroads *between* texts.
 - Compare lineated verse to prose. One sequence per line means the chain starts
   and stops where the source's lines do, so lineation becomes part of the
