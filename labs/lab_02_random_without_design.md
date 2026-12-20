@@ -85,7 +85,11 @@ Answer briefly:
 
 ## What This Lab Prepares You For
 
-Next week, in **Lab 3 (Controlled Randomness)**, you will combine these two worlds. You will learn to:
+**Lab 3 (Controlled Randomness)** combines these two worlds, and it starts as
+soon as this one is in. You already saw its technique in Monday's live build
+(Feb 1), where chaos was tamed one rule at a time. Start Lab 3 in Wednesday's
+studio (Feb 3), the day this lab is due; Lab 3 itself is due **Monday, Feb 8**.
+In it you will:
 
 -   Tame randomness
 -   Use probability

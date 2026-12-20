@@ -53,7 +53,7 @@ contained** — which is the question a final project puts to you in miniature.
 
 **Where to find them (free):**
 
-- Vera Molnár — our [live *Interruptions* recreation](../sketches/interruptions.html) and a [p5.js walkthrough of *Structures de Quadrilatères*](https://cagrimmett.com/2022/03/08/how-to-create-vera-molnars-structure-de-quadrilateres-in-p5-js/)
+- Vera Molnár — our [live *Interruptions* recreation](../sketches/interruptions.html) and a [p5.js walkthrough of *Structure de Quadrilatères*](https://cagrimmett.com/2022/03/08/how-to-create-vera-molnars-structure-de-quadrilateres-in-p5-js/)
 - Harold Cohen — [the Computer History Museum's AARON materials](https://computerhistory.org/blog/harold-cohen-and-aaron-a-40-year-collaboration/)
 - Casey Reas — [*Software Structures* at the Whitney's artport](https://artport.whitney.org/commissions/software-structures-2016/text.html)
 
