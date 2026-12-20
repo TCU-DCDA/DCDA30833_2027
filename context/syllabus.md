@@ -100,7 +100,7 @@ research.
   an iPad or Chromebook is your only computer, contact the instructor to make
   alternative arrangements.
 - **Software:** All free — the [p5.js Web Editor](https://editor.p5js.org/),
-  Visual Studio Code (with the optional Live Server extension), Git (or GitHub
+  Visual Studio Code (with the Live Server extension), Git (or GitHub
   Desktop), and a GitHub account. There are no software costs for this course.
 - **Text:** *The Nature of Code*, Daniel Shiffman — free online
 

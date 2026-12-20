@@ -158,6 +158,8 @@ Using no AI is a documented choice; say so in `ai_log.md` (one line is enough).
   (do not rely on a live API that may be down at critique)
 - Cite the source and the retrieval date in the README
 - Runs in a browser from your GitHub Pages URL with no setup
+- Preview it locally with Live Server, not by double-clicking `index.html`:
+  the browser blocks data loads from `file://` (see LAB 10)
 
 ---
 

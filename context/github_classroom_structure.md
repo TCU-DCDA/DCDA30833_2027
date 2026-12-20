@@ -21,8 +21,9 @@ This minimizes overhead, shows the full semester arc in commit history, and natu
 **Created from template:** [`DCDA30833-template`](https://github.com/TCU-DCDA/DCDA30833-template) (a GitHub *template repository* — see [Getting Your Repository](#getting-your-repository) below)
 
 This is the layout by the **end** of the semester. The template starts you off
-with Labs 0 and 1 and Project 1 already in place (starter files included); you
-add the other lab folders as you go, and fill the empty project folders.
+with Labs 0 and 1 and Project 1 already in place (starter files included). The
+other project folders are there too, each holding a placeholder page until you
+start that project; you add the other lab folders as you go.
 
 ```
 dcda30833-[username]/
@@ -139,7 +140,7 @@ This repository contains all my work for DCDA 30833.
 
 ## Running Sketches
 
-Open any `index.html` in a browser, or use the Live Server extension in VS Code.
+Preview locally with VS Code's Live Server extension, or view the live site.
 
 ## Portfolio
 
@@ -159,7 +160,7 @@ View my portfolio at: [GitHub Pages URL]
 
 ## Running the Sketch
 
-Open `index.html` in a browser or view live at: [GitHub Pages URL]
+Preview with Live Server, or view live at: [GitHub Pages URL]
 
 ## Process Notes
 
@@ -335,26 +336,55 @@ Your live site root will be:
 2. Find or make the lab's folder. **Labs 0 and 1 are already in your repo**
    with their starter files; work in those. From Lab 2 on, create
    `labs/lab-XX-name/` and add `index.html`, `sketch.js`, and `reflection.md`
-   (copying Lab 1's `index.html` is the easiest way to get a working wrapper)
-3. Code, experiment, break things
-4. Commit frequently with meaningful messages
-5. Write `reflection.md` before the due date
-6. Commit the finished work, **including the reflection**
-7. Push to GitHub: `git push`, then open the lab's live URL to confirm it's there
-8. Submit the folder URL and live URL in the lab's D2L dropbox
+   (copying Lab 1's `index.html` is the easiest way to get a working wrapper;
+   for Labs 8 and 9, add the Tone.js `<script>` line the lab gives you)
+3. Add a link to the new lab in `labs/index.html`, below the line for Lab 1
+4. Code, experiment, break things, previewing with Live Server (see
+   [Previewing Locally](#previewing-locally))
+5. Commit frequently with meaningful messages
+6. Write `reflection.md` before the due date
+7. Commit the finished work, **including the reflection**
+8. Push to GitHub: `git push`, then open your Labs page live and follow the
+   new link, to check both the link and the sketch
+9. Submit the folder URL and live URL in the lab's D2L dropbox
 
 ### Project Workflow
 
+Project 1 comes with starter files. Every other project already has its folder,
+holding a placeholder page, and links on your Projects page and portfolio, so
+you don't add any links.
+
 1. Navigate to `projects/` and find your project folder
-2. Develop iteratively, committing often
-3. Document process in `process/` folder (optional but encouraged)
-4. Write your artist statement in `README.md` (300–500 words; the Final
+2. Replace the placeholder `index.html` with a copy of Project 1's (for
+   PROJECT 5, copy your Lab 8 wrapper instead: it already loads Tone.js), and
+   add your `sketch.js`
+3. Develop iteratively, previewing with Live Server and committing often
+4. Document process in `process/` folder (optional but encouraged)
+5. Write your artist statement in `README.md` (300–500 words; the Final
    Project's goes in `statement.md`), ending with the 2–3 questions you most
    want addressed in feedback, and your reflection in `reflection.md`
-5. From PROJECT 5 on, keep `ai_log.md` (one line if you used no AI)
-6. Push final version before critique, and submit the folder URL and live URL
-   in the project's D2L dropbox
-7. Be prepared to run code live in class
+6. From PROJECT 5 on, keep `ai_log.md` (one line if you used no AI)
+7. Push final version before critique, then open the project from your live
+   Projects page and portfolio: if you see the placeholder, the new
+   `index.html` wasn't pushed
+8. Submit the folder URL and live URL in the project's D2L dropbox
+9. Be prepared to run code live in class
+
+### Previewing Locally
+
+There are two ways to look at your work before you push, and they behave
+differently:
+
+- **Opening the file** (double-clicking `index.html`; the address starts with
+  `file://`) works for Lab 0 and for any sketch that is only code.
+- **A local server** (VS Code's **Live Server** extension: right-click
+  `index.html` → **Open with Live Server**; the address starts with
+  `http://127.0.0.1`) works for everything, and reloads on every save.
+
+Make Live Server your habit from Week 1. Once a sketch loads a file, such as
+the CSV or JSON data in LAB 10 and PROJECT 6, a font or a sound, the browser
+blocks it when the page comes from `file://`, and the sketch stays blank. Your
+live GitHub Pages URL is served, so it always loads files.
 
 ### End of Semester
 
@@ -436,4 +466,6 @@ root URL shows the landing page, not Lab 0.
 - **404 on a sketch folder:** that folder is missing an `index.html`, or the URL doesn't match the folder name.
 - **Works locally, blank when live:** almost always a **case-sensitivity** mismatch. GitHub Pages is case-sensitive; `Sketch.js` referenced as `sketch.js` fails on the server though it worked on macOS/Windows. Match capitalization exactly.
 - **Sketch loads but is empty:** open the browser console (F12). A failed `<script src>` path or a missing library tag is the usual cause.
+- **Blank locally, fine when live:** you opened `index.html` from `file://` and the sketch loads a data, font or sound file. Use Live Server (see [Previewing Locally](#previewing-locally)).
+- **A project page still shows "Not built yet":** that's the template's placeholder. Replace its `index.html` with your wrapper and push.
 - **Old version showing:** the browser cached it — hard-refresh (Cmd/Ctrl+Shift+R), and confirm the latest commit was actually pushed.

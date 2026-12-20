@@ -237,9 +237,11 @@ class beats a tag), and if they're equally specific, the later rule wins.
 ## 11. Seeing Your Work
 
 - **Open the file:** double-click `index.html`, or drag it into a browser
-  window. Refresh after every save.
-- **VS Code Live Server** (optional extension): reloads the page whenever you
-  save.
+  window. Refresh after every save. Fine for pages like Lab 0.
+- **VS Code Live Server** (extension): right-click `index.html` → *Open with
+  Live Server*. Reloads the page whenever you save, and it is the one to use
+  for sketches: once a sketch loads a data, font or sound file (LAB 10 on), a
+  page opened as a file can't load it.
 - **Inspect:** right-click any element → *Inspect*. The browser shows the
   nesting and every rule applied to that element. Uncheck a rule to switch it
   off. This is the fastest way to answer "why does it look like that?"
