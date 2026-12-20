@@ -307,8 +307,10 @@ same reason it matters in a studio art course: the work happens in the room.
 
 **Engagement check-ins.** Twice in the semester, at midterm and at the end of
 the course, I'll give you a short written assessment of your participation,
-attendance, and enrichment, marked *Exceeds expectations*, *Meets
-expectations*, or *Not yet*. These aren't grades and carry no points. They tell
+attendance, and enrichment, marked *Exceeds expectations* or *Meets
+expectations*. At midterm the third mark is *Not yet*, because there's still
+time; at the end of the course it is *Below expectations*. These aren't grades
+and carry no points. They tell
 you how I'm seeing your engagement, so that your self-evaluation can respond to
 it. The end-of-course check-in arrives before your self-evaluation is due.
 
