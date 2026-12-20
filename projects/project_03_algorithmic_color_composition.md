@@ -124,7 +124,7 @@ You may not use unconstrained RGB randomness.
 
 Your project folder must include:
 
--   `sketch.js`
+-   `index.html` and `sketch.js`
 -   A `README.md` artist statement (300--500 words) addressing:
     -   the palette or hue system
     -   how variation is produced

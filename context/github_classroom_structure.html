@@ -44,8 +44,9 @@ href="https://github.com/TCU-DCDA/DCDA30833-template"><code>DCDA30833-template</
 href="#getting-your-repository">Getting Your Repository</a> below)</p>
 <p>This is the layout by the <strong>end</strong> of the semester. The
 template starts you off with Labs 0 and 1 and Project 1 already in place
-(starter files included); you add the other lab folders as you go, and
-fill the empty project folders.</p>
+(starter files included). The other project folders are there too, each
+holding a placeholder page until you start that project; you add the
+other lab folders as you go.</p>
 <pre><code>dcda30833-[username]/
 ├── README.md
 ├── labs/
@@ -147,7 +148,7 @@ class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb5-1"><
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Running Sketches</span></span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>Open any <span class="in">`index.html`</span> in a browser, or use the Live Server extension in VS Code.</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>Preview locally with VS Code&#39;s Live Server extension, or view the live site.</span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## Portfolio</span></span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
@@ -165,7 +166,7 @@ class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb6-1"><
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Running the Sketch</span></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>Open <span class="in">`index.html`</span> in a browser or view live at: <span class="co">[</span><span class="ot">GitHub Pages URL</span><span class="co">]</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>Preview with Live Server, or view live at: <span class="co">[</span><span class="ot">GitHub Pages URL</span><span class="co">]</span></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Process Notes</span></span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
@@ -344,20 +345,31 @@ your repo</strong> with their starter files; work in those. From Lab 2
 on, create <code>labs/lab-XX-name/</code> and add
 <code>index.html</code>, <code>sketch.js</code>, and
 <code>reflection.md</code> (copying Lab 1's <code>index.html</code> is
-the easiest way to get a working wrapper)</li>
-<li>Code, experiment, break things</li>
+the easiest way to get a working wrapper; for Labs 8 and 9, add the
+Tone.js <code>&lt;script&gt;</code> line the lab gives you)</li>
+<li>Add a link to the new lab in <code>labs/index.html</code>, below the
+line for Lab 1</li>
+<li>Code, experiment, break things, previewing with Live Server (see <a
+href="#previewing-locally">Previewing Locally</a>)</li>
 <li>Commit frequently with meaningful messages</li>
 <li>Write <code>reflection.md</code> before the due date</li>
 <li>Commit the finished work, <strong>including the
 reflection</strong></li>
-<li>Push to GitHub: <code>git push</code>, then open the lab's live URL
-to confirm it's there</li>
+<li>Push to GitHub: <code>git push</code>, then open your Labs page live
+and follow the new link, to check both the link and the sketch</li>
 <li>Submit the folder URL and live URL in the lab's D2L dropbox</li>
 </ol>
 <h3 id="project-workflow">Project Workflow</h3>
+<p>Project 1 comes with starter files. Every other project already has
+its folder, holding a placeholder page, and links on your Projects page
+and portfolio, so you don't add any links.</p>
 <ol type="1">
 <li>Navigate to <code>projects/</code> and find your project folder</li>
-<li>Develop iteratively, committing often</li>
+<li>Replace the placeholder <code>index.html</code> with a copy of
+Project 1's (for PROJECT 5, copy your Lab 8 wrapper instead: it already
+loads Tone.js), and add your <code>sketch.js</code></li>
+<li>Develop iteratively, previewing with Live Server and committing
+often</li>
 <li>Document process in <code>process/</code> folder (optional but
 encouraged)</li>
 <li>Write your artist statement in <code>README.md</code> (300–500
@@ -366,10 +378,30 @@ with the 2–3 questions you most want addressed in feedback, and your
 reflection in <code>reflection.md</code></li>
 <li>From PROJECT 5 on, keep <code>ai_log.md</code> (one line if you used
 no AI)</li>
-<li>Push final version before critique, and submit the folder URL and
-live URL in the project's D2L dropbox</li>
+<li>Push final version before critique, then open the project from your
+live Projects page and portfolio: if you see the placeholder, the new
+<code>index.html</code> wasn't pushed</li>
+<li>Submit the folder URL and live URL in the project's D2L dropbox</li>
 <li>Be prepared to run code live in class</li>
 </ol>
+<h3 id="previewing-locally">Previewing Locally</h3>
+<p>There are two ways to look at your work before you push, and they
+behave differently:</p>
+<ul>
+<li><strong>Opening the file</strong> (double-clicking
+<code>index.html</code>; the address starts with <code>file://</code>)
+works for Lab 0 and for any sketch that is only code.</li>
+<li><strong>A local server</strong> (VS Code's <strong>Live
+Server</strong> extension: right-click <code>index.html</code> →
+<strong>Open with Live Server</strong>; the address starts with
+<code>http://127.0.0.1</code>) works for everything, and reloads on
+every save.</li>
+</ul>
+<p>Make Live Server your habit from Week 1. Once a sketch loads a file,
+such as the CSV or JSON data in LAB 10 and PROJECT 6, a font or a sound,
+the browser blocks it when the page comes from <code>file://</code>, and
+the sketch stays blank. Your live GitHub Pages URL is served, so it
+always loads files.</p>
 <h3 id="end-of-semester">End of Semester</h3>
 <ol type="1">
 <li>Populate <code>portfolio/index.html</code> with links to your best
@@ -493,6 +525,13 @@ macOS/Windows. Match capitalization exactly.</li>
 <li><strong>Sketch loads but is empty:</strong> open the browser console
 (F12). A failed <code>&lt;script src&gt;</code> path or a missing
 library tag is the usual cause.</li>
+<li><strong>Blank locally, fine when live:</strong> you opened
+<code>index.html</code> from <code>file://</code> and the sketch loads a
+data, font or sound file. Use Live Server (see <a
+href="#previewing-locally">Previewing Locally</a>).</li>
+<li><strong>A project page still shows "Not built yet":</strong> that's
+the template's placeholder. Replace its <code>index.html</code> with
+your wrapper and push.</li>
 <li><strong>Old version showing:</strong> the browser cached it —
 hard-refresh (Cmd/Ctrl+Shift+R), and confirm the latest commit was
 actually pushed.</li>

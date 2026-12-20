@@ -21,7 +21,9 @@ reflection questions. Build the page in `index.html` and `style.css`; answer
 the reflection in `reflection.md`.
 
 **To see your page,** open `index.html` in a browser (double-click it, or
-drag it into a window) and refresh after every save. Right-click anything
+drag it into a window) and refresh after every save. Opening the file this way
+is fine for Lab 0; for sketches, get used to VS Code's Live Server instead,
+because from LAB 10 on a page opened as a file can't load data. Right-click anything
 and choose *Inspect* to see the nesting the browser actually built.
 
 **The five ideas you need:**
