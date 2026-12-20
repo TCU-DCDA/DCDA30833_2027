@@ -10,8 +10,11 @@ A practical reference for students working with sound in the browser using Tone.
 - Reference: A4 = 440 Hz.
 
 ### Amplitude (Loudness)
-- Loudness represented as gain or decibels (dB).
-- 0 dB = maximum; -6 dB or lower is safer.
+- Loudness is set as gain (a multiplier) or in decibels (dB).
+- 0 dB means "unchanged" (gain 1), not "maximum." Positive values boost:
+  +6 dB roughly doubles the signal.
+- Voices add up. Two loud voices together can pass the output's limit and
+  distort, so turn each one down: `synth.volume.value = -12;` (in dB).
 
 ### Waveforms (Oscillator Types)
 - sine – smooth, pure
@@ -110,9 +113,17 @@ new Tone.PolySynth(Tone.Synth)
 ```
 
 ### Sampler
+Plays recorded sounds instead of synthesizing them. Give it a few recorded
+notes and it pitches them to fill in the rest:
 ```js
-new Tone.Sampler({...})
+const piano = new Tone.Sampler({
+  urls: { C4: "C4.mp3", A4: "A4.mp3" },
+  baseUrl: "https://tonejs.github.io/audio/salamander/",
+  onload: () => console.log("samples loaded")
+}).toDestination();
 ```
+A Sampler loads sound files, so wait for "samples loaded" before playing it, and
+preview with Live Server, not by opening `index.html` as a file.
 
 ### Effects Chain
 ```js
@@ -161,12 +172,16 @@ Common mappings:
 
 ## 10. Starter Sound Recipes
 
+Each recipe ends with `.toDestination()`, which connects it to your speakers.
+To run it through an effect instead, replace that with `.connect(filter)` or
+use `.chain(...)` (section 7). A voice connected to nothing makes no sound.
+
 ### Soft Pad
 ```js
 const synth = new Tone.Synth({
   oscillator: { type: "sine" },
   envelope: { attack: 1.2, release: 2 }
-});
+}).toDestination();
 ```
 
 ### Lead Synth
@@ -174,7 +189,7 @@ const synth = new Tone.Synth({
 const synth = new Tone.Synth({
   oscillator: { type: "sawtooth" },
   envelope: { attack: 0.01, decay: 0.2, sustain: 0.4, release: 0.3 }
-});
+}).toDestination();
 ```
 
 ### Bass
@@ -182,7 +197,7 @@ const synth = new Tone.Synth({
 const synth = new Tone.MonoSynth({
   oscillator: { type: "square" },
   filterEnvelope: { baseFrequency: 50, octaves: 2 }
-});
+}).toDestination();
 ```
 
 ## 11. Sound Thinking Prompts
