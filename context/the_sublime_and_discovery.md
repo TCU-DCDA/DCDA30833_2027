@@ -48,7 +48,7 @@ Key Romantic themes relevant to this course:
 | Exceeds comprehension | Exceeds intention |
 | Overwhelms the viewer | Surprises the maker |
 | Nature as force | System as collaborator |
-| Witness, not master | Explorer, not author |
+| Witness, not commander | Explorer, not author |
 | Awe in the face of magnitude | Wonder in the face of emergence |
 
 ### The Artist in Relation to Something Larger
@@ -96,7 +96,7 @@ The sublime is not explicitly named in most course sessions, but it underlies se
 1. **Lab 01: Rule Without Random** — Deterministic systems that produce unexpected complexity
 2. **Lab 03: Controlled Randomness** — Taming chance while allowing it to exceed intention
 3. **Lab 13: Failure Harvest** — Glitches and errors as productive encounters with the unintended
-4. **Project 3: Generative System** — Designing a system whose output surprises you
+4. **Project 2: Generative Visual Study** — Designing a system whose output surprises you
 
 ### Pedagogical Application
 
