@@ -301,6 +301,7 @@
       <section>
         <h2>Enable It Once (Week 1)</h2>
         <ul class="steps">
+          <li>First, check your repo lists <code>labs</code>, <code>projects</code> and <code>portfolio</code> (empty? see below)</li>
           <li>In your repo on GitHub, go to <strong>Settings → Pages</strong></li>
           <li>Source: <strong>Deploy from a branch</strong></li>
           <li>Branch: <strong>main</strong>, folder: <strong>/ (root)</strong></li>
@@ -316,6 +317,8 @@
           The most common mistake is trying to serve from /portfolio — that option does not exist
           in the menu, and even if it did it would hide all the labs. Root serving is the whole trick.
           The first build takes a minute or two; don't panic at an initial 404.
+          Before Pages, glance at each student's repo: an empty one ("Quick setup" page) was made
+          with New repository instead of Use this template. Delete it and redo it from the template.
         </aside>
       </section>
 
@@ -386,6 +389,7 @@
         <div class="two-col">
           <div class="comparison-box">
             <h3>Symptom</h3>
+            <p>Repo is empty ("Quick setup" page)</p>
             <p>Blank page right after enabling</p>
             <p>Live page is blank, worked locally</p>
             <p>404 on a sketch folder</p>
@@ -393,6 +397,7 @@
           </div>
           <div class="comparison-box">
             <h3>Cause / Fix</h3>
+            <p>Made with <em>New repository</em> — delete it, use the template</p>
             <p>Still building — up to 10 min; check Settings → Pages</p>
             <p><span class="highlight">Case-sensitivity:</span> match <code>sketch.js</code> exactly</p>
             <p>Folder missing an <code>index.html</code></p>

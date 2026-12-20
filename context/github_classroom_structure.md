@@ -289,6 +289,12 @@ in Week 1, and use that copy all semester.
 2. Set **Owner** to your own GitHub account, name it (e.g., `dcda30833-yourname`),
    choose **Public**, and click **Create repository**. You are now on *your*
    copy; check that the address shows your username, not `TCU-DCDA`.
+
+   **Check that it isn't empty.** Your new repo should list the folders
+   `labs`, `projects` and `portfolio`. If instead GitHub shows a "Quick setup"
+   page with no files, you clicked **New repository** rather than **Use this
+   template**. Delete it (Settings → General → Danger Zone → **Delete this
+   repository**) and start again at step 1.
 3. Clone **your copy**, not the template:
    - **GitHub Desktop:** File → Clone repository → pick `dcda30833-yourname` →
      choose where to save it → Clone.
@@ -462,6 +468,7 @@ root URL shows the landing page, not Lab 0.
 
 ### Troubleshooting (the common failures)
 
+- **Your new repo is empty** (a "Quick setup" page, no `labs` folder): it was made with **New repository**, not **Use this template**, so the starter files never arrived. Delete it and create it again from the template (see [Getting Your Repository](#getting-your-repository)).
 - **Blank page / 404 right after enabling:** the first build usually takes a minute or two but can take up to 10. Check **Settings → Pages**: when it shows "Your site is live at…", click **Visit site**. The **Actions** tab shows the build in progress. Don't change settings while it's still building.
 - **404 on a sketch folder:** that folder is missing an `index.html`, or the URL doesn't match the folder name.
 - **Works locally, blank when live:** almost always a **case-sensitivity** mismatch. GitHub Pages is case-sensitive; `Sketch.js` referenced as `sketch.js` fails on the server though it worked on macOS/Windows. Match capitalization exactly.
