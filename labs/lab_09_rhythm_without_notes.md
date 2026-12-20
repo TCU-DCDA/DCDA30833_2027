@@ -45,7 +45,11 @@ material is the **relationship between events**, not the events.
 
 You **must use**:
 
-- A **single unchanging sound** — one pitch, one envelope, one timbre
+- A **single unchanging sound** — one pitch, one envelope, one timbre. Every
+  hit must sound the same as every other. Some instruments move inside a single
+  hit: the starter's `MembraneSynth` drops sharply in pitch over its first
+  0.05 seconds, which is what makes it a drum. That is part of its one timbre,
+  and it is allowed, as long as it is identical on every hit.
 - Tone.js `Transport` and at least one `Tone.Loop` (or a sequence)
 - Variation through **time only**:
     - interval or subdivision
@@ -57,7 +61,7 @@ You **must use**:
 
 You **may not use**:
 
-- Melody, chords, or any pitch change
+- Melody, chords, or any change of pitch from one hit to the next
 - More than one timbre or instrument
 - Effects (reverb, delay, filters)
 - Pre-recorded audio, samples, or drum loops
@@ -97,7 +101,7 @@ constraint.
 let events = [];              // recent events, for the visual
 let probability = 0.5;        // chance any given step fires
 
-const PITCH = "C3";           // ONE pitch — never changes
+const PITCH = "C3";           // ONE pitch — the same note on every hit
 let synth;
 let started = false;
 
@@ -107,6 +111,8 @@ function setup() {
   textAlign(CENTER, CENTER);
   noStroke();
 
+  // A MembraneSynth is a drum: each hit starts high and drops to C3 in
+  // 0.05 s. That drop is the same every time, so it is one timbre, not a pitch change.
   synth = new Tone.MembraneSynth({
     envelope: { attack: 0.001, decay: 0.2, sustain: 0, release: 0.1 }
   }).toDestination();
