@@ -59,7 +59,7 @@ treat each work as a rule set to recover, not a style to copy.
 **Where to find them (free):**
 
 -   Sol LeWitt — [*A Wall Drawing Retrospective* on Google Arts & Culture](https://artsandculture.google.com/story/sol-lewitt-a-wall-drawing-retrospective-mass-moca/ygWRcTdreqHKIA) and [MASS MoCA's Wall Drawing 289](https://massmoca.org/event/walldrawing289/), which shows an instruction and its execution — the written rule *is* the work
--   Vera Molnár — a [p5.js walkthrough](https://cagrimmett.com/2022/03/08/how-to-create-vera-molnars-structure-de-quadrilateres-in-p5-js/) and our own [live recreation](../sketches/interruptions.html)
+-   Vera Molnár — a [p5.js walkthrough of *Structure de Quadrilatères*](https://cagrimmett.com/2022/03/08/how-to-create-vera-molnars-structure-de-quadrilateres-in-p5-js/) and our own [live recreation](../sketches/interruptions.html)
 -   Manfred Mohr — [emohr.com](https://www.emohr.com/) (his own algorithm notes)
 
 <div class="sketch-strip">

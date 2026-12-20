@@ -19,6 +19,10 @@ You will build a system where randomness exists, but it is **tamed, shaped, and 
 
 You will move from "anything can happen" to "only specific, interesting things can happen."
 
+**When:** you saw the technique in Week 3's Monday live build ("tame it, one rule
+at a time"). Start in Wednesday's studio (Feb 3), once Lab 2 is turned in; this
+lab is due the following Monday (Feb 8).
+
 ---
 
 ## Restrictions
