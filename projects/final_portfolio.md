@@ -102,8 +102,9 @@ Be accurate rather than modest or generous. Students routinely under-propose;
 that is not humility, it is a less useful self-assessment. If you think the
 evidence supports an A, say so and show the evidence.
 
-If my assessment differs significantly from yours, we will meet and talk it
-through. That conversation is part of the design, not a penalty.
+If my assessment differs significantly from yours, I'll explain the difference
+in writing in D2L when I post your final grade. That explanation is part of the
+design, not a penalty.
 
 ---
 
