@@ -272,6 +272,10 @@ percentage weight. The full set of work expected of you is:
 is live on GitHub Pages. To turn one in, submit two links in its **D2L
 dropbox**: the GitHub URL of its folder and its live URL.
 
+**Seeing feedback.** Written feedback on labs and projects comes back in each
+assignment's D2L dropbox. Critique adds spoken feedback in class, and your
+midterm and end-of-course engagement check-ins arrive in D2L as well.
+
 Your final grade is arrived at through the self-evaluation described below,
 based on the whole of that record.
 
