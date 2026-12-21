@@ -37,7 +37,7 @@ GitHub Pages at its own URL, from Week 1 on.
 | **13** | Apr 19, 21 | **Data-Driven Systems.** Data that sets relationships, not just properties. | LAB 11 · PROJECT 6 |
 | **14** | Apr 26, 28 | **Translation & Failure.** System identity across rewrites; glitch as a generative force. | LAB 12 |
 | **15** | May 3, 5 | **Final System Studio.** Final build; in-progress critique. Last day of classes May 5. | LAB 13 |
-| **Finals** | May 10–14 | **Exhibition & Publication.** Public exhibition Mon, May 10, 5:00–7:30 PM; portfolio due the same day. | FINAL PROJECT · FINAL PORTFOLIO |
+| **Finals** | May 10–14 | **Exhibition & Publication.** Public exhibition Mon, May 10, 5:00–7:30 PM; portfolio due that night, 11:59 PM. | FINAL PROJECT · FINAL PORTFOLIO |
 
 ---
 
