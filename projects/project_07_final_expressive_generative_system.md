@@ -1,10 +1,11 @@
 # FINAL PROJECT — Expressive Generative System
 
-**Course:** DCDA 30833 — Creative Coding for the Humanities
-**Due:** Monday, May 10, 5:00–7:30 PM — public exhibition at our final exam block
-**Studio:** Week 15 (final build Monday; in-progress critique Wednesday)
-**Tools:** Your choice, from anything the course has used
-**Submission:** In the Final Project dropbox in D2L, your project folder's GitHub URL and its live URL (the folder holds your artist statement)
+**Course:** DCDA 30833 — Creative Coding for the Humanities\
+**Due:** Monday, May 10, 5:00–7:30 PM — public exhibition at our final exam block\
+**Studio:** Week 15 (final build Monday; in-progress critique Wednesday)\
+**Tools:** Your choice, from anything the course has used\
+**Submission:** In the Final Project dropbox in D2L, your project folder's GitHub URL and its live URL (the folder holds your artist statement)\
+**Cover memo:** In the same dropbox, a few lines asking the questions you most want feedback on: where you're stuck, what you're unsure of, what didn't work ([syllabus](../context/syllabus.html#course-assignments--final-grade))
 
 ---
 

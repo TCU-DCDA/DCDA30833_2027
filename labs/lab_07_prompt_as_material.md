@@ -1,9 +1,10 @@
 # LAB 7 — Prompt as Material
 
-**Course:** DCDA 30833 — Creative Coding for the Humanities
-**Due:** Week 8 (Monday)
-**Tools:** p5.js + AI assistant (Claude, ChatGPT, or similar)
-**Submission:** In the LAB 7 dropbox in D2L, your lab folder's GitHub URL and its live URL
+**Course:** DCDA 30833 — Creative Coding for the Humanities\
+**Due:** Week 8 (Monday)\
+**Tools:** p5.js + AI assistant (Claude, ChatGPT, or similar)\
+**Submission:** In the LAB 7 dropbox in D2L, your lab folder's GitHub URL and its live URL\
+**Cover memo:** In the same dropbox, a few lines asking the questions you most want feedback on: where you're stuck, what you're unsure of, what didn't work ([syllabus](../context/syllabus.html#course-assignments--final-grade))
 
 ---
 
