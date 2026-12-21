@@ -3,7 +3,8 @@
 **Course:** DCDA 30833 — Creative Coding for the Humanities
 **Due:** Week 14 (Wednesday)
 **Tools:** p5.js and/or Tone.js — whatever the destination medium needs
-**Submission:** In the LAB 12 dropbox in D2L, your lab folder's GitHub URL and its live URL — the translation plus a short note
+**Submission:** In the LAB 12 dropbox in D2L, your lab folder's GitHub URL and its live URL — the translation plus a short note\
+**Cover memo:** In the same dropbox, a few lines asking the questions you most want feedback on: where you're stuck, what you're unsure of, what didn't work ([syllabus](../context/syllabus.html#course-assignments--final-grade))
 
 ---
 

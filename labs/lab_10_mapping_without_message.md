@@ -3,7 +3,8 @@
 **Course:** DCDA 30833 — Creative Coding for the Humanities
 **Due:** Week 12 (Wednesday)
 **Tools:** p5.js + a CSV or JSON file
-**Submission:** In the LAB 10 dropbox in D2L, your lab folder's GitHub URL and its live URL (commit the data file with it)
+**Submission:** In the LAB 10 dropbox in D2L, your lab folder's GitHub URL and its live URL (commit the data file with it)\
+**Cover memo:** In the same dropbox, a few lines asking the questions you most want feedback on: where you're stuck, what you're unsure of, what didn't work ([syllabus](../context/syllabus.html#course-assignments--final-grade))
 
 ---
 
