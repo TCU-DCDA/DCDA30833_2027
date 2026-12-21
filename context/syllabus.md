@@ -272,6 +272,12 @@ percentage weight. The full set of work expected of you is:
 is live on GitHub Pages. To turn one in, submit two links in its **D2L
 dropbox**: the GitHub URL of its folder and its live URL.
 
+**Cover memo.** Every lab and project you submit includes a short cover memo,
+entered in its D2L dropbox along with your two links. Use it to ask one or more
+questions that will get you the feedback you most want: where you're stuck,
+what you're unsure of, what you tried that didn't work. Your questions shape
+the feedback you get.
+
 **Seeing feedback.** Written feedback on labs and projects comes back in each
 assignment's D2L dropbox. Critique adds spoken feedback in class, and your
 midterm and end-of-course engagement check-ins arrive in D2L as well.
