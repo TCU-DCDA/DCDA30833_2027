@@ -43,7 +43,7 @@
 | May 6–7 | Reading days |
 | May 10–14 | Final exam period |
 | Monday, May 10, 5:00–7:30 PM | **Final Project** exhibition (our final exam block) |
-| Friday, May 14 | **Final Portfolio** due by the end of the final exam period |
+| Monday, May 10, 11:59 PM | **Final Portfolio** and self-evaluation due |
 
 Dates follow the TCU registrar's
 [Spring academic dates](https://registrar.tcu.edu/spring-academic-dates.php).
@@ -266,7 +266,7 @@ percentage weight. The full set of work expected of you is:
 | Artist statements | One per project | With each project |
 | Critique participation | Ongoing | Throughout |
 | Final Project | 1 | Finals period |
-| Final Portfolio & self-evaluation | 1 | By Friday, May 14 (end of the final exam period) |
+| Final Portfolio & self-evaluation | 1 | By Monday, May 10, 11:59 PM |
 
 **Submitting work.** Every lab and project lives in your course repository and
 is live on GitHub Pages. To turn one in, submit two links in its **D2L
@@ -373,7 +373,7 @@ Bring your laptop to every class. All required software is free.
 | **13** | Data & Society | Data-Driven Systems | Apr 19 — **LAB 11**; studio | Apr 21 — **PROJECT 6** |
 | **14** | Synthesis | Translation & Failure | Apr 26 — System identity; glitch | Apr 28 — **LAB 12** |
 | **15** | Synthesis | Final System Studio | May 3 — **LAB 13**; final build | May 5 — In-progress critique; last day of classes |
-| **Finals** | Synthesis | Exhibition & Publication | Mon, May 10, 5:00–7:30 PM — **FINAL PROJECT**, public exhibition at our final exam block | **FINAL PORTFOLIO** due by Fri, May 14 — Pages + reflection |
+| **Finals** | Synthesis | Exhibition & Publication | Mon, May 10, 5:00–7:30 PM — **FINAL PROJECT**, public exhibition at our final exam block | **FINAL PORTFOLIO** due Mon, May 10, 11:59 PM — Pages + reflection |
 
 A meeting-by-meeting view with the same dates is kept at
 [Course Schedule](student_calendar.html); the live course site is the
