@@ -38,7 +38,7 @@
 | Monday, January 25 | Last day for enrollment or changing classes |
 | Wednesday, February 3 | Last day to withdraw from a course with no penalty (W grade) |
 | March 15–19 | Spring break — no class |
-| Tuesday, April 6 | Last day to withdraw from a class this session |
+| Tuesday, April 6 | Last day students may withdraw from a class this session |
 | Wednesday, May 5 | Last day of classes |
 | May 6–7 | Reading days |
 | May 10–14 | Final exam period |
