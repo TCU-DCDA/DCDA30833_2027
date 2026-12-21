@@ -298,7 +298,8 @@ At the end of the semester you submit your portfolio together with a
 effort, and the quality of the work. The portfolio is public; the
 self-evaluation is private, submitted in its own D2L dropbox and never in your
 repository. If my assessment differs significantly from
-yours, we meet and discuss it.
+yours, I'll explain the difference in writing in D2L when I post your final
+grade.
 
 **Why ungrading?** Creative coding requires risk-taking and productive failure.
 Traditional grading punishes failure, which drives students toward safe,
