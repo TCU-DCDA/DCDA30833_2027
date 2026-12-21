@@ -164,16 +164,18 @@ Upon successful completion of this course, students will be able to:
 
 This course serves the following DCDA program outcomes:
 
-1. Students will critically assess the social and/or historical contexts of
+1. Students will develop at least basic proficiency with at least one coding
+   language. (DCDA01)
+2. Students will critically assess the social and/or historical contexts of
    digital cultures by interrogating the norms and conventions of those cultures
    and the values they represent.
-2. Students will demonstrate an ability to compose digital arguments.
 
-The first is carried by the precedent autopsies, which situate a system in the
-moment that produced it, and by the data unit (Weeks 12–13), where mapping and
-normalization are treated as value-laden acts rather than neutral ones. The
-second is carried by every project: each is a working system published to the
-open web and accompanied by an artist statement that argues for what it does.
+The first is carried by every lab and project: each is working JavaScript
+(p5.js), published to the open web, that you must be able to explain line by
+line. The second is carried by the precedent autopsies, which situate a system
+in the moment that produced it, and by the data unit (Weeks 12–13), where
+mapping and normalization are treated as value-laden acts rather than neutral
+ones.
 
 ### TCU Outcomes: Core Curriculum & Finding Ourselves in Community
 
