@@ -1,8 +1,8 @@
 # LAB 9 — Rhythm Without Notes
 
-**Course:** DCDA 30833 — Creative Coding for the Humanities
-**Due:** Week 10 (Wednesday)
-**Tools:** p5.js + Tone.js
+**Course:** DCDA 30833 — Creative Coding for the Humanities\
+**Due:** Week 10 (Wednesday)\
+**Tools:** p5.js + Tone.js\
 **Submission:** In the LAB 9 dropbox in D2L, your lab folder's GitHub URL and its live URL\
 **Cover memo:** In the same dropbox, a few lines asking the questions you most want feedback on: where you're stuck, what you're unsure of, what didn't work ([syllabus](../context/syllabus.html#course-assignments--final-grade))
 

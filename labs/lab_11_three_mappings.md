@@ -1,8 +1,8 @@
 # LAB 11 — Three Mappings, Same Data
 
-**Course:** DCDA 30833 — Creative Coding for the Humanities
-**Due:** Week 13 (Monday)
-**Tools:** p5.js (Tone.js optional)
+**Course:** DCDA 30833 — Creative Coding for the Humanities\
+**Due:** Week 13 (Monday)\
+**Tools:** p5.js (Tone.js optional)\
 **Submission:** In the LAB 11 dropbox in D2L, your lab folder's GitHub URL and its live URL — three sketches plus a short note\
 **Cover memo:** In the same dropbox, a few lines asking the questions you most want feedback on: where you're stuck, what you're unsure of, what didn't work ([syllabus](../context/syllabus.html#course-assignments--final-grade))
 
