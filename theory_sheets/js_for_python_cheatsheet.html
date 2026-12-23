@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript for Python Programmers — Cheat Sheet — DCDA 30833</title>
+  <link rel="stylesheet" href="../assets/assignment.css">
+  <style>:root { --accent: #2f4b9b; }</style>
+</head>
+<body>
+  <div class="accent-band"></div>
+  <div class="sheet">
+    <div class="crumb"><a href="../index.html">DCDA 30833</a> &nbsp;/&nbsp; Theory Sheets</div>
+    <nav class="subnav">
+      <a href="../index.html#schedule">Schedule</a>
+      <a href="../index.html#theory">Theory Sheets</a>
+      <a href="../index.html#decks">Slide Decks</a>
+      <a href="../index.html#resources">Tools &amp; Resources</a>
+    </nav>
+    <div class="content">
+<h1 id="javascript-for-python-programmers">JavaScript for Python
+Programmers</h1>
+<p>p5.js is JavaScript. If your intro course was in Python, you already
+know how to think in variables, loops, conditions and functions. That
+logic carries over unchanged; what changes is the punctuation. This
+sheet puts the two side by side so you can translate what you know
+instead of starting over.</p>
+<p>Read it once before Week 2, then keep it open beside your sketch.</p>
+<hr />
+<h2 id="1-the-big-difference-braces-not-indentation">1. The Big
+Difference: Braces, Not Indentation</h2>
+<p>In Python, indentation <strong>is</strong> the structure. In
+JavaScript, curly braces are the structure, and indentation is only for
+the people reading it.</p>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if x &gt; 10:</code></td>
+<td><code>if (x &gt; 10) {</code></td>
+</tr>
+<tr>
+<td><code>    print("big")</code></td>
+<td><code>  console.log("big");</code></td>
+</tr>
+<tr>
+<td><em>(the block ends when the indent ends)</em></td>
+<td><code>}</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Every <code>{</code> needs a <code>}</code>.</strong> A
+missing brace is the most common error in your first week. VS Code
+highlights the matching brace when your cursor is next to one; use
+that.</li>
+<li><strong>Conditions go in parentheses:</strong>
+<code>if (x &gt; 10)</code>, <code>while (alive)</code>.</li>
+<li><strong>Semicolons end statements.</strong> JavaScript usually
+guesses right if you leave one out, but end each line with
+<code>;</code> anyway and you'll never have to wonder.</li>
+<li><strong>Indent anyway.</strong> The browser ignores it, but you
+can't read your own code without it. Right-click → <em>Format
+Document</em> in VS Code fixes it for you.</li>
+</ul>
+<hr />
+<h2 id="2-everyday-translations">2. Everyday Translations</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New variable</td>
+<td><code>x = 5</code></td>
+<td><code>let x = 5;</code></td>
+</tr>
+<tr>
+<td>A value that never changes</td>
+<td><code>SIZE = 400</code> <em>(by convention)</em></td>
+<td><code>const SIZE = 400;</code></td>
+</tr>
+<tr>
+<td>Change a variable</td>
+<td><code>x = x + 1</code></td>
+<td><code>x = x + 1;</code> or <code>x++;</code></td>
+</tr>
+<tr>
+<td>Print to check a value</td>
+<td><code>print(x)</code></td>
+<td><code>console.log(x);</code> <em>(or p5's
+<code>print(x);</code>)</em></td>
+</tr>
+<tr>
+<td>Comment</td>
+<td><code># note</code></td>
+<td><code>// note</code></td>
+</tr>
+<tr>
+<td>Multi-line comment</td>
+<td><code>"""..."""</code></td>
+<td><code>/* ... */</code></td>
+</tr>
+<tr>
+<td>True / false / nothing</td>
+<td><code>True</code>, <code>False</code>, <code>None</code></td>
+<td><code>true</code>, <code>false</code>, <code>null</code></td>
+</tr>
+<tr>
+<td>And / or / not</td>
+<td><code>and</code>, <code>or</code>, <code>not</code></td>
+<td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td>
+</tr>
+<tr>
+<td>Equal?</td>
+<td><code>==</code></td>
+<td><code>===</code> <em>(three)</em></td>
+</tr>
+<tr>
+<td>Not equal?</td>
+<td><code>!=</code></td>
+<td><code>!==</code></td>
+</tr>
+<tr>
+<td>Whole-number division</td>
+<td><code>7 // 2</code></td>
+<td><code>floor(7 / 2)</code> <em>(p5)</em> or
+<code>Math.floor(7 / 2)</code></td>
+</tr>
+<tr>
+<td>Power</td>
+<td><code>2 ** 3</code></td>
+<td><code>2 ** 3</code> <em>(same)</em></td>
+</tr>
+<tr>
+<td>Remainder</td>
+<td><code>7 % 2</code></td>
+<td><code>7 % 2</code> <em>(same)</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>let</code> the first time, never again.</strong> Write
+<code>let x = 5;</code> when a variable is born, and plain
+<code>x = 6;</code> after that. Writing <code>let x</code> twice in the
+same place is an error.</p>
+<p><strong>Use <code>===</code>.</strong> JavaScript's <code>==</code>
+tries to be helpful by converting types first, so <code>"5" == 5</code>
+is true. <code>===</code> compares without converting, which is what
+Python's <code>==</code> does.</p>
+<hr />
+<h2 id="3-conditions">3. Conditions</h2>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Python</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> mood <span class="op">==</span> <span class="st">&quot;calm&quot;</span>:</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    speed <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> mood <span class="op">==</span> <span class="st">&quot;restless&quot;</span>:</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    speed <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    speed <span class="op">=</span> <span class="dv">2</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// JavaScript</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (mood <span class="op">===</span> <span class="st">&quot;calm&quot;</span>) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  speed <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (mood <span class="op">===</span> <span class="st">&quot;restless&quot;</span>) {</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  speed <span class="op">=</span> <span class="dv">4</span><span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  speed <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><code>elif</code> becomes <code>else if</code>, two words.</p>
+<hr />
+<h2 id="4-loops">4. Loops</h2>
+<p>The counting loop looks the least like Python, and you'll write it
+constantly.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Python</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// JavaScript</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">10</span><span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(i)<span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Read the three parts inside the parentheses as <em>start here; keep
+going while this is true; after each pass, do this.</em>
+<code>i++</code> means "add one to <code>i</code>."</p>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>for i in range(10):</code></td>
+<td><code>for (let i = 0; i &lt; 10; i++) {</code></td>
+</tr>
+<tr>
+<td><code>for i in range(0, 400, 20):</code></td>
+<td><code>for (let i = 0; i &lt; 400; i += 20) {</code></td>
+</tr>
+<tr>
+<td><code>for word in words:</code></td>
+<td><code>for (let word of words) {</code></td>
+</tr>
+<tr>
+<td><code>while alive:</code></td>
+<td><code>while (alive) {</code></td>
+</tr>
+</tbody>
+</table>
+<p>Watch the last-but-one: it's <code>of</code>, not <code>in</code>.
+JavaScript also has a <code>for...in</code>, but it walks over positions
+and property names, not values. You almost never want it.</p>
+<hr />
+<h2 id="5-functions">5. Functions</h2>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Python</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> wobble(x, amount):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">+</span> amount <span class="op">*</span> <span class="fl">0.5</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// JavaScript</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">wobble</span>(x<span class="op">,</span> amount) {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> x <span class="op">+</span> amount <span class="op">*</span> <span class="fl">0.5</span><span class="op">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><code>def</code> becomes <code>function</code>, and the body goes in
+braces. Calling it is the same: <code>wobble(200, 10)</code>.</p>
+<hr />
+<h2 id="6-lists--arrays-dictionaries--objects">6. Lists → Arrays,
+Dictionaries → Objects</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Make a list</td>
+<td><code>words = ["ash", "tide"]</code></td>
+<td><code>let words = ["ash", "tide"];</code></td>
+</tr>
+<tr>
+<td>Add to the end</td>
+<td><code>words.append("salt")</code></td>
+<td><code>words.push("salt");</code></td>
+</tr>
+<tr>
+<td>How many?</td>
+<td><code>len(words)</code></td>
+<td><code>words.length</code> <em>(no parentheses)</em></td>
+</tr>
+<tr>
+<td>First / last</td>
+<td><code>words[0]</code>, <code>words[-1]</code></td>
+<td><code>words[0]</code>, <code>words[words.length - 1]</code></td>
+</tr>
+<tr>
+<td>A slice</td>
+<td><code>words[1:3]</code></td>
+<td><code>words.slice(1, 3)</code></td>
+</tr>
+<tr>
+<td>Make a dictionary</td>
+<td><code>p = {"x": 10, "y": 20}</code></td>
+<td><code>let p = { x: 10, y: 20 };</code></td>
+</tr>
+<tr>
+<td>Read a value</td>
+<td><code>p["x"]</code></td>
+<td><code>p.x</code> <em>(or <code>p["x"]</code>)</em></td>
+</tr>
+</tbody>
+</table>
+<p>Negative indexes don't count from the end in JavaScript:
+<code>words[-1]</code> is just <code>undefined</code>.</p>
+<hr />
+<h2 id="7-strings">7. Strings</h2>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>JavaScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>f"size is {d}"</code></td>
+<td><code>`size is ${d}`</code> <em>(backticks)</em></td>
+</tr>
+<tr>
+<td><code>len(s)</code></td>
+<td><code>s.length</code></td>
+</tr>
+<tr>
+<td><code>s.upper()</code></td>
+<td><code>s.toUpperCase()</code></td>
+</tr>
+<tr>
+<td><code>s.split(" ")</code></td>
+<td><code>s.split(" ")</code> <em>(same)</em></td>
+</tr>
+<tr>
+<td><code>str(5)</code>, <code>int("5")</code></td>
+<td><code>String(5)</code>, <code>Number("5")</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-p5js-has-no-main">8. p5.js Has No <code>main</code></h2>
+<p>A Python script runs top to bottom and stops. A p5.js sketch doesn't.
+You write two functions, and p5.js calls them for you:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> x <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>               <span class="co">// variables up here live as long as the sketch does</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">setup</span>() {       <span class="co">// runs once, at the start</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">createCanvas</span>(<span class="dv">400</span><span class="op">,</span> <span class="dv">400</span>)<span class="op">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">draw</span>() {        <span class="co">// runs again, about 60 times a second, forever</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">background</span>(<span class="dv">20</span>)<span class="op">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">circle</span>(x<span class="op">,</span> <span class="dv">200</span><span class="op">,</span> <span class="dv">40</span>)<span class="op">;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  x <span class="op">=</span> x <span class="op">+</span> <span class="dv">1</span><span class="op">;</span>             <span class="co">// the change carries into the next frame</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>You never call <code>setup()</code> or <code>draw()</code> yourself.
+That's the biggest shift from Python: you're not writing a set of
+instructions that runs and stops; you're writing a rule that runs every
+frame. A variable that has to remember something between frames, such as
+a position, goes at the top, outside both functions.</p>
+<p>Functions like <code>mousePressed()</code> and
+<code>keyPressed()</code> work the same way: define them, and p5.js
+calls them when the event happens.</p>
+<hr />
+<h2 id="9-when-it-breaks">9. When It Breaks</h2>
+<p>Open the browser console (F12, or right-click → <em>Inspect</em> →
+<strong>Console</strong>). It's the JavaScript equivalent of Python's
+traceback, and it names the line.</p>
+<table>
+<thead>
+<tr>
+<th>The console says</th>
+<th>Usually means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Unexpected token</code> or
+<code>Unexpected end of input</code></td>
+<td>A missing <code>}</code> or <code>)</code>, often on an earlier line
+than the one named</td>
+</tr>
+<tr>
+<td><code>x is not defined</code></td>
+<td>A typo, or a variable made with <code>let</code> inside one function
+and used in another</td>
+</tr>
+<tr>
+<td><code>Identifier 'x' has already been declared</code></td>
+<td>You wrote <code>let x</code> twice</td>
+</tr>
+<tr>
+<td>Nothing at all, and a blank page</td>
+<td>Check the console anyway; then check that <code>index.html</code>
+loads <code>sketch.js</code> with that exact spelling</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Case matters,</strong> as in Python:
+<code>createCanvas</code> works, <code>createcanvas</code> doesn't.</p>
+<hr />
+<p>See also the <a href="html_css_cheatsheet.html">HTML &amp; CSS cheat
+sheet</a> for the page your sketch lives in, and the <a
+href="https://p5js.org/reference/">p5.js reference</a> for every drawing
+function.</p>
+    </div>
+    <div class="sheet-footer">
+      DCDA 30833 — Creative Coding for the Humanities · <a href="../index.html">Back to schedule</a>
+    </div>
+  </div>
+</body>
+</html>

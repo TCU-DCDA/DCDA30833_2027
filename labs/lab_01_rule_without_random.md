@@ -8,6 +8,27 @@
 
 ------------------------------------------------------------------------
 
+## Before You Start
+
+**This is the first lab you build on your own laptop.** If you haven't
+installed VS Code, its Live Server extension and GitHub Desktop, we do it in the
+first 15 minutes of Monday's class, then copy your repo onto your laptop
+([steps](../context/github_classroom_structure.html#week-2-work-on-your-laptop)).
+
+**Your files** are already in your repo, in `labs/lab-01-rule-without-random/`:
+an `index.html` that loads p5.js and then your `sketch.js`, a `sketch.js`
+starter, and a `reflection.md`. Open your repo's folder in VS Code, right-click
+`index.html`, and choose **Open with Live Server**. The page reloads every time
+you save. When it works, commit and push from GitHub Desktop, and check the live
+URL a minute later.
+
+**If your intro course was in Python,** read the
+[JavaScript for Python Programmers](../theory_sheets/js_for_python_cheatsheet.html)
+sheet first. p5.js is JavaScript: the logic you already know carries over, and
+the sheet translates the punctuation.
+
+------------------------------------------------------------------------
+
 ## Purpose
 
 This lab demonstrates that **emergent behavior does not require

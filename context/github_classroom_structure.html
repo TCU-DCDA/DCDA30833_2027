@@ -294,7 +294,31 @@ with no files, you clicked <strong>New repository</strong> rather than
 <strong>Use this template</strong>. Delete it (Settings → General →
 Danger Zone → <strong>Delete this repository</strong>) and start again
 at step 1.</p></li>
-<li><p>Clone <strong>your copy</strong>, not the template:</p>
+<li><p>Enable GitHub Pages once (see <a
+href="#github-pages-setup">GitHub Pages Setup</a>).</p></li>
+<li><p>Work on LAB 0 in the browser: on your repo's page, press the
+period key (<code>.</code>) to open github.dev, VS Code running in the
+browser. Edit the files, then open the Source Control panel (the
+branching icon), type a short message, and click <strong>Commit &amp;
+Push</strong>. Your live page updates about a minute later.</p></li>
+<li><p>When LAB 0 is done, turn it in: submit its <strong>folder
+URL</strong> and <strong>live URL</strong> in the LAB 0 dropbox in D2L
+(see <a href="#turning-in-work">Turning In Work</a>).</p></li>
+</ol>
+<p>That's all for Week 1: copy the template, enable Pages, and build Lab
+0 in the browser. You need a GitHub account and a browser, nothing
+installed.</p>
+<h3 id="week-2-work-on-your-laptop">Week 2: Work on Your Laptop</h3>
+<p>From LAB 1 on, you work on your own laptop. We do this setup in the
+first 15 minutes of Monday's class in Week 2; do it beforehand if you
+can.</p>
+<ol type="1">
+<li>Install <a href="https://code.visualstudio.com/">Visual Studio
+Code</a>, then its <strong>Live Server</strong> extension (Extensions
+panel → search "Live Server" → Install).</li>
+<li>Install <a href="https://desktop.github.com/">GitHub Desktop</a> and
+sign in with your GitHub account.</li>
+<li>Clone <strong>your copy</strong>, not the template:
 <ul>
 <li><strong>GitHub Desktop:</strong> File → Clone repository → pick
 <code>dcda30833-yourname</code> → choose where to save it → Clone.</li>
@@ -303,13 +327,12 @@ at step 1.</p></li>
 <code>git clone [url]</code> and <code>cd [repo-name]</code> to move
 into the new folder.</li>
 </ul></li>
-<li><p>Enable GitHub Pages once (see <a
-href="#github-pages-setup">GitHub Pages Setup</a>).</p></li>
-<li><p>When LAB 0 is done, turn it in: submit its <strong>folder
-URL</strong> and <strong>live URL</strong> in the LAB 0 dropbox in D2L
-(see <a href="#turning-in-work">Turning In Work</a>).</p></li>
+<li>Open the cloned folder in VS Code (File → Open Folder). Your Lab 0
+work is already there, because you committed it to the same repo.</li>
+<li>Turn on two-factor authentication if GitHub hasn't made you do it
+yet (Settings → Password and authentication), with an authenticator app
+on your phone.</li>
 </ol>
-<p>That's all: copy the template, enable Pages, and turn in Lab 0.</p>
 <h3 id="turning-in-work">Turning In Work</h3>
 <p>Every lab and project is turned in the same way. In that assignment's
 <strong>D2L dropbox</strong>, submit two links:</p>
@@ -325,22 +348,23 @@ load, see <a
 href="#troubleshooting-the-common-failures">Troubleshooting</a>.</p>
 <hr />
 <h2 id="workflow-for-students">Workflow for Students</h2>
-<h3 id="initial-setup-week-1">Initial Setup (Week 1)</h3>
+<h3 id="initial-setup-weeks-12">Initial Setup (Weeks 1–2)</h3>
 <ol type="1">
-<li>Create your repo from the <a
+<li><p>Create your repo from the <a
 href="https://github.com/TCU-DCDA/DCDA30833-template">course
 template</a> ("Use this template" → "Create a new repository"), or
-accept the GitHub Classroom link if your section uses it</li>
-<li>Clone your repo locally (your copy, not the template; see <a
-href="#getting-your-repository">Getting Your Repository</a>)</li>
-<li>Open the cloned folder in VS Code</li>
-<li>Familiarize yourself with the folder structure</li>
-<li><strong>Enable GitHub Pages now, not at the end of the
+accept the GitHub Classroom link if your section uses it</p></li>
+<li><p><strong>Enable GitHub Pages now, not at the end of the
 semester</strong> (Settings → Pages → Source: Deploy from a branch →
 Branch: <code>main</code>, folder: <code>/ (root)</code> → Save). Once
 Lab 0 is pushed, it is live on the web — and so is every lab and project
 after it. Deployment becomes a routine part of each assignment, not a
-finals-week scramble.</li>
+finals-week scramble.</p></li>
+<li><p>Build LAB 0 in the browser, in github.dev (see <a
+href="#week-1">Week 1</a>)</p></li>
+<li><p>In Week 2, clone your repo, open it in VS Code, and get to know
+the folder structure (see <a href="#week-2-work-on-your-laptop">Week
+2</a>)</p></li>
 </ol>
 <p>Your live site root will be:
 <code>https://[username].github.io/[repo-name]/</code></p>
@@ -404,7 +428,7 @@ Server</strong> extension: right-click <code>index.html</code> →
 <code>http://127.0.0.1</code>) works for everything, and reloads on
 every save.</li>
 </ul>
-<p>Make Live Server your habit from Week 1. Once a sketch loads a file,
+<p>Make Live Server your habit from Week 2. Once a sketch loads a file,
 such as the CSV or JSON data in LAB 10 and PROJECT 6, a font or a sound,
 the browser blocks it when the page comes from <code>file://</code>, and
 the sketch stays blank. Your live GitHub Pages URL is served, so it
@@ -425,8 +449,9 @@ GitHub URL and your portfolio URL:
 </ol>
 <hr />
 <h2 id="git-basics">Git Basics</h2>
-<p>You need only a little Git. We cover it in Week 1 alongside Lab
-0.</p>
+<p>You need only a little Git. In Week 1, github.dev's <strong>Commit
+&amp; Push</strong> button does it for you; we cover the rest in Week 2,
+when you clone your repo.</p>
 <p><strong>Essential commands:</strong></p>
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="pp">[</span><span class="ss">url</span><span class="pp">]</span>          <span class="co"># Get your copy (once, at start)</span></span>

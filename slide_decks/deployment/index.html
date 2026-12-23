@@ -344,7 +344,7 @@
       <!-- Slide 7: The publish loop -->
       <section>
         <h2>The Publish Loop</h2>
-        <p class="dim" style="font-size: 0.85em;">After Week 1, publishing is just your normal Git workflow:</p>
+        <p class="dim" style="font-size: 0.85em;">This week: <strong>Commit &amp; Push</strong> in github.dev. From Week 2, on your laptop:</p>
         <div class="terminal">
           <span class="comment"># work on your sketch, then…</span><br>
           <span class="prompt">$</span> git add .<br>
@@ -356,10 +356,11 @@
           Push to submit. The same push <span class="highlight">publishes</span>.
         </p>
         <aside class="notes">
-          Tie this back to the Git commands they learn for submission. There is no extra deployment
-          step — commit and push is the whole loop. Encourage them to open their live URL after each
-          push to confirm it worked, and to paste the live URL into their reflection/README.
-          GUI users (GitHub Desktop / VS Code Source Control) get the same result via buttons.
+          In Week 1 nobody needs Git installed: github.dev (press the period key on the repo page)
+          commits and pushes with one button. In Week 2, students clone the repo and use GitHub
+          Desktop, which does these same three steps with buttons; the commands are here for anyone
+          who prefers the terminal. Either way, there is no extra deployment step — commit and push
+          is the whole loop. Encourage them to open their live URL after each push to confirm it worked.
         </aside>
       </section>
 
@@ -370,16 +371,17 @@
           <h3>Watch (then you'll do it):</h3>
           <ol>
             <li>Enable Pages on a fresh repo (root serving)</li>
-            <li>Open the live root URL — the landing page, linking to Labs</li>
-            <li>Go straight to <code>…/labs/lab-00-structure-surface/</code></li>
-            <li>Edit one CSS rule, commit, push</li>
-            <li>Refresh the Lab 0 URL — watch the change appear</li>
+            <li>On the repo page, press <kbd>.</kbd> — github.dev opens</li>
+            <li>Edit one CSS rule in Lab 0's <code>style.css</code></li>
+            <li>Source Control → message → <strong>Commit &amp; Push</strong></li>
+            <li>Refresh <code>…/labs/lab-00-structure-surface/</code> — watch the change appear</li>
           </ol>
         </div>
         <aside class="notes">
-          Keep the demo to ~5 minutes. The payoff moment is step 4 — editing a color, pushing, and
+          Keep the demo to ~5 minutes. The payoff moment is step 5 — editing a color, pushing, and
           seeing it change on the public web. That's what makes "the repo is the website" concrete.
-          Have a repo prepared with Lab 0 already committed so there's something to show immediately.
+          Have a repo prepared with Pages already built so there's something to show immediately;
+          a fresh repo's first build can take a few minutes.
         </aside>
       </section>
 
@@ -415,21 +417,23 @@
 
       <!-- Slide 10: In-class exercise -->
       <section>
-        <h2>In-Class Exercise (10 min)</h2>
+        <h2>In-Class Exercise (20 min)</h2>
         <div class="discussion-prompt">
-          <h3>On your own repo, right now:</h3>
+          <h3>Right now, in your browser:</h3>
           <ol>
+            <li>Copy the course template (<strong>Use this template</strong>, Public); check it lists <code>labs</code></li>
             <li>Enable GitHub Pages (root serving)</li>
-            <li>Open your Lab 0 page at <code>…/labs/lab-00-structure-surface/</code></li>
-            <li>Make one visible change, commit, and push</li>
-            <li>Refresh and confirm the change is live</li>
+            <li>Press <kbd>.</kbd>, open Lab 0's <code>index.html</code>, make one visible change, <strong>Commit &amp; Push</strong></li>
+            <li>Open <code>…/labs/lab-00-structure-surface/</code> and confirm the change is live</li>
             <li>Open your folder on GitHub and your live page: those two links are what you submit in the LAB 0 dropbox in D2L</li>
           </ol>
         </div>
         <aside class="notes">
           This is the real objective of the session: everyone leaves with Pages enabled and one
-          confirmed publish. Circulate and help — the blockers will be (a) serving from the wrong
-          folder, (b) the first-build delay, (c) a missing index.html. Having everyone open their own
+          confirmed publish, using only a browser. Circulate and help — the blockers will be
+          (a) an account that can't create a repo yet because its email isn't verified, (b) an empty
+          repo made with New repository, (c) serving from the wrong folder, (d) the first-build delay.
+          Students who arrive with no account should start signing up during the welcome. Having everyone open their own
           live URL is the quick check that it actually works; those two links (folder and live page)
           are how every assignment is turned in, in its D2L dropbox.
         </aside>
@@ -439,7 +443,7 @@
       <section>
         <h2>Studio Work</h2>
         <ul style="font-size: 1em;">
-          <li>Finish Lab 0 and confirm it's live</li>
+          <li>Finish Lab 0 in github.dev and confirm it's live (no installs needed)</li>
           <li>Browse two classmates' live pages — notice how structure reads as a public artifact</li>
           <li>Optional: personalize the landing page at your repo root (it already links to Labs, Projects, and Portfolio)</li>
         </ul>
@@ -449,7 +453,7 @@
         <aside class="notes">
           Set the semester-long expectation here. The optional root landing page is a nice habit —
           it becomes the seed of their final portfolio, growing all semester instead of being built
-          from scratch in Week 16. Browsing classmates' pages reinforces that this is a public,
+          from scratch at the end of the semester. Browsing classmates' pages reinforces that this is a public,
           shared studio.
         </aside>
       </section>

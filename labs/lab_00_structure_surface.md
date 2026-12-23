@@ -21,11 +21,19 @@ and an empty `style.css`, already linked, plus a `reflection.md` with the
 reflection questions. Build the page in `index.html` and `style.css`; answer
 the reflection in `reflection.md`.
 
-**To see your page,** open `index.html` in a browser (double-click it, or
-drag it into a window) and refresh after every save. Opening the file this way
-is fine for Lab 0; for sketches, get used to VS Code's Live Server instead,
-because from LAB 10 on a page opened as a file can't load data. Right-click anything
-and choose *Inspect* to see the nesting the browser actually built.
+**You need only a browser for this lab.** On your repo's page on GitHub,
+press the period key (`.`). That opens github.dev, which is VS Code running in
+the browser, with your repo's files on the left. Edit there. To save your work
+to GitHub, open the Source Control panel (the branching icon on the left), type a
+short message saying what you changed, and click **Commit & Push**. There's
+nothing to install yet; we set up VS Code on your own laptop in Week 2. If you
+already have it set up, work there instead.
+
+**To see your page,** open its live URL,
+`https://[username].github.io/[repo-name]/labs/lab-00-structure-surface/`,
+about a minute after each commit. If the old version is still showing, wait a
+little and hard-refresh (Ctrl+Shift+R, or Cmd+Shift+R on a Mac). Right-click
+anything and choose *Inspect* to see the nesting the browser actually built.
 
 **The five ideas you need:**
 
