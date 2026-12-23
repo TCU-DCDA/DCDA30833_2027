@@ -156,7 +156,10 @@ Using no AI is a documented choice; say so in `ai_log.md` (one line is enough).
 
 - **p5.js**; Tone.js if your system is sonic
 - Data loaded in `preload()` from a CSV or JSON file **committed to your repo**
-  (do not rely on a live API that may be down at critique)
+  (do not rely on a live API that may be down at critique). The committed file
+  is public: the same rules as
+  [LAB 10](../labs/lab_10_mapping_without_message.html#finding-data) apply to
+  personal data, and to the p5.js reference version.
 - Cite the source and the retrieval date in the README
 - Runs in a browser from your GitHub Pages URL with no setup
 - Preview it locally with Live Server, not by double-clicking `index.html`:

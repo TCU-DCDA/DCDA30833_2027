@@ -3,6 +3,7 @@
 **Course:** DCDA 30833 — Creative Coding for the Humanities\
 **Due:** Week 10 (Wednesday)\
 **Tools:** p5.js + Tone.js\
+**Bring:** headphones (wired if you can: Bluetooth delay blurs rhythm)\
 **Submission:** In the LAB 9 dropbox in D2L, your lab folder's GitHub URL and its live URL\
 **Cover memo:** In the same dropbox, a few lines asking the questions you most want feedback on: where you're stuck, what you're unsure of, what didn't work ([syllabus](../context/syllabus.html#course-assignments--final-grade))
 
@@ -199,7 +200,7 @@ as the primary material rather than as accompaniment to a picture.
 press calls `Tone.start()`. The template handles this, and waits for audio to be
 ready (`await`) before starting the Transport.
 
-**Including Tone.js** — add to your `index.html`:
+**Including Tone.js** — add this line to your `index.html`, in the `<head>`, right under the p5.js line, so it loads before `sketch.js`:
 
 ```html
 <script src="https://unpkg.com/tone@15.1.22/build/Tone.js"></script>

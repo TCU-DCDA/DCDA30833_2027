@@ -23,6 +23,8 @@
 Humanities<br />
 <strong>Due:</strong> Week 9 (Wednesday)<br />
 <strong>Tools:</strong> p5.js + Tone.js<br />
+<strong>Bring:</strong> headphones, to every class in Weeks 9–11 (wired
+if you can)<br />
 <strong>Submission:</strong> In the LAB 8 dropbox in D2L, your lab
 folder's GitHub URL and its live URL<br />
 <strong>Cover memo:</strong> In the same dropbox, a few lines asking the
@@ -236,8 +238,10 @@ handles this with <code>await Tone.start()</code> in
 <code>mousePressed()</code>: unlocking audio takes a moment, so the
 function waits for it (that is why it is marked <code>async</code>)
 before playing.</p>
-<p><strong>Including Tone.js:</strong> Add this to your
-<code>index.html</code>:</p>
+<p><strong>Including Tone.js:</strong> Add this line to your
+<code>index.html</code>, in the <code>&lt;head&gt;</code>, right under
+the p5.js line. It has to come before <code>sketch.js</code>, or the
+console says <code>Tone is not defined</code>:</p>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;https://unpkg.com/tone@15.1.22/build/Tone.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div>
 <hr />

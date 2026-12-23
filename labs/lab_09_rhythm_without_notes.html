@@ -23,6 +23,8 @@
 Humanities<br />
 <strong>Due:</strong> Week 10 (Wednesday)<br />
 <strong>Tools:</strong> p5.js + Tone.js<br />
+<strong>Bring:</strong> headphones (wired if you can: Bluetooth delay
+blurs rhythm)<br />
 <strong>Submission:</strong> In the LAB 9 dropbox in D2L, your lab
 folder's GitHub URL and its live URL<br />
 <strong>Cover memo:</strong> In the same dropbox, a few lines asking the
@@ -215,8 +217,9 @@ accompaniment to a picture.</p>
 until a click or key press calls <code>Tone.start()</code>. The template
 handles this, and waits for audio to be ready (<code>await</code>)
 before starting the Transport.</p>
-<p><strong>Including Tone.js</strong> — add to your
-<code>index.html</code>:</p>
+<p><strong>Including Tone.js</strong> — add this line to your
+<code>index.html</code>, in the <code>&lt;head&gt;</code>, right under
+the p5.js line, so it loads before <code>sketch.js</code>:</p>
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;https://unpkg.com/tone@15.1.22/build/Tone.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div>
 <p><strong><code>Transport</code> vs. <code>draw()</code>.</strong> p5's
