@@ -93,8 +93,21 @@ global indicator</a></li>
 open data</a></li>
 <li><strong>Your own logs</strong> — steps, screen time, sleep,
 listening history. Small personal datasets often map more interestingly
-than large public ones, because you know what the numbers cost.</li>
+than large public ones, because you know what the numbers cost. Request
+them early: some services take days to send an export, and some send
+formats other than CSV or JSON.</li>
 </ul>
+<p><strong>Your data will be public.</strong> You commit the file to a
+public repo, and it's served from your live site. Before you commit
+personal data, keep only the column you're mapping, and remove names,
+places, exact times and anything else that identifies you or other
+people. If that isn't possible, choose public data.</p>
+<p><strong>Name the file <code>data.csv</code> (or
+<code>data.json</code>)</strong> and put it beside
+<code>sketch.js</code>. Downloads often arrive with names like
+<code>Sheet1 - steps.csv</code>, and GitHub Pages treats
+<code>Data.csv</code> and <code>data.csv</code> as different files, even
+when your laptop doesn't.</p>
 <hr />
 <h2
 id="suggested-system-prompts-choose-one-or-invent-your-own">Suggested
@@ -200,12 +213,17 @@ Data-Driven Expressive System</strong>.</p>
 <p><strong><code>preload()</code> matters.</strong> Data loading is
 asynchronous. If you call <code>loadTable()</code> in
 <code>setup()</code> your sketch will run before the file arrives and
-fail confusingly. Load in <code>preload()</code>; p5 waits.</p>
+fail confusingly. Load in <code>preload()</code>; p5 waits. The current
+p5js.org reference shows <code>await loadTable(...)</code> instead:
+that's p5.js version 2, and in this course's version 1.9 it gives you an
+empty table with no error. Use the <a
+href="https://archive.p5js.org/reference/#/p5/loadTable">p5.js 1.x
+reference</a>.</p>
 <p><strong>Local files need a server.</strong> Opening
 <code>index.html</code> directly from your hard drive will block the
-data load for security reasons. Use the p5.js Web Editor, VS Code's Live
-Server, or push to GitHub Pages — where your sketch is already
-published.</p>
+data load for security reasons. Open it with VS Code's Live Server (the
+address starts with <code>127.0.0.1</code>), or push to GitHub Pages,
+where your sketch is already published.</p>
 <p><strong>Clean your numbers.</strong> Real data has blanks, footnote
 markers, thousands commas, and text in numeric columns. The template's
 number check is not decoration; expect to need it. Read the console line

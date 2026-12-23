@@ -96,12 +96,18 @@ research.
   class and install software on. It must run Visual Studio Code and a current
   web browser (Chrome, Firefox, Safari or Edge), with working audio output for
   the sound unit. Most laptops from the last several years meet this.
+- **Headphones:** For the sound unit (Weeks 9–11), bring headphones to every
+  class, so twenty sketches don't play into one room. Wired is best: Bluetooth
+  adds a delay you can hear in rhythm work. Any cheap pair will do.
 - **iPads and Chromebooks:** These devices are not supported in this course. If
   an iPad or Chromebook is your only computer, contact the instructor to make
   alternative arrangements.
 - **Software:** All free — the [p5.js Web Editor](https://editor.p5js.org/),
   Visual Studio Code (with the Live Server extension), Git (or GitHub
   Desktop), and a GitHub account. There are no software costs for this course.
+  The course uses p5.js version 1.9; look things up in the
+  [p5.js 1.x reference](https://archive.p5js.org/reference/), because the current p5js.org reference
+  describes version 2, which loads files differently.
 - **Text:** *The Nature of Code*, Daniel Shiffman — free online
 
 Additional readings are provided through the course repository. See the

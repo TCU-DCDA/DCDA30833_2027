@@ -3,6 +3,7 @@
 **Course:** DCDA 30833 — Creative Coding for the Humanities\
 **Due:** Week 9 (Wednesday)\
 **Tools:** p5.js + Tone.js\
+**Bring:** headphones, to every class in Weeks 9–11 (wired if you can)\
 **Submission:** In the LAB 8 dropbox in D2L, your lab folder's GitHub URL and its live URL\
 **Cover memo:** In the same dropbox, a few lines asking the questions you most want feedback on: where you're stuck, what you're unsure of, what didn't work ([syllabus](../context/syllabus.html#course-assignments--final-grade))
 
@@ -208,7 +209,7 @@ You will discover that rhythm is a system of time, not a sequence of melodies. T
 
 **Browser Audio Requirement:** Browsers require a user gesture (click, key press) before audio can play. The starter template handles this with `await Tone.start()` in `mousePressed()`: unlocking audio takes a moment, so the function waits for it (that is why it is marked `async`) before playing.
 
-**Including Tone.js:** Add this to your `index.html`:
+**Including Tone.js:** Add this line to your `index.html`, in the `<head>`, right under the p5.js line. It has to come before `sketch.js`, or the console says `Tone is not defined`:
 
 ```html
 <script src="https://unpkg.com/tone@15.1.22/build/Tone.js"></script>

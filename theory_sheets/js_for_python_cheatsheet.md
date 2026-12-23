@@ -214,5 +214,6 @@ the JavaScript equivalent of Python's traceback, and it names the line.
 ---
 
 See also the [HTML & CSS cheat sheet](html_css_cheatsheet.html) for the page
-your sketch lives in, and the [p5.js reference](https://p5js.org/reference/)
-for every drawing function.
+your sketch lives in, and the [p5.js 1.x reference](https://archive.p5js.org/reference/)
+for every drawing function. (The course uses p5.js 1.9; the current p5js.org
+reference describes version 2.)

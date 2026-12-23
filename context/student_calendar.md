@@ -104,9 +104,12 @@ automatically live at its own URL.
 | **Mon** Mar 8 | Does the reader enter the system, or just operate it? | Live builds: the word notices you; the reader is inside the system. System Autopsy: Gomringer, bpNichol, Parrish. Studio. | <span class="chip chip-key">[LAB 7](../labs/lab_07_prompt_as_material.html)</span> |
 | **Wed** Mar 10 | Studio | Work session on PROJECT 4, which closes the first half of the course. | <span class="chip chip-project">[PROJECT 4](../projects/project_04_animated_interactive_concrete_poem.html)</span> |
 
+**Bring headphones after the break.** The sound unit starts Monday, March 22,
+and runs through Week 11. Bring headphones (wired if you can) to every class.
+
 ### Spring Break (Mar 15–19)
 
-No class. Classes resume Monday, March 22.
+No class. Classes resume Monday, March 22. Bring headphones.
 
 ### Week 9 (Mar 22–24) — Sound as Expressive System
 
@@ -127,7 +130,7 @@ No class. Classes resume Monday, March 22.
 | Day | Topic | In class | Due |
 | :--- | :--- | :--- | :--- |
 | **Mon** Apr 5 | What keeps being worth hearing? | Live builds: interaction that changes the rules; slow variables. System Autopsy: Reich, Riley, Eno-lineage generative systems. Studio. | — |
-| **Wed** Apr 7 | Studio | Work session on PROJECT 5. | <span class="chip chip-project">[PROJECT 5](../projects/project_05_generative_sound_system.html)</span> |
+| **Wed** Apr 7 | Studio | Work session on PROJECT 5. Before Monday, find a real dataset for LAB 10 (a CSV or JSON file, at least 50 rows) and bring it to class. | <span class="chip chip-project">[PROJECT 5](../projects/project_05_generative_sound_system.html)</span> |
 
 ### Week 12 (Apr 12–14) — Data as Poetic Constraint
 

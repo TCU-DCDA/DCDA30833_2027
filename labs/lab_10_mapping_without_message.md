@@ -71,7 +71,18 @@ Use anything real. Some free sources with no signup:
 - **data.gov** — [US federal open data](https://data.gov/)
 - **Your own logs** — steps, screen time, sleep, listening history. Small personal
   datasets often map more interestingly than large public ones, because you know
-  what the numbers cost.
+  what the numbers cost. Request them early: some services take days to send an
+  export, and some send formats other than CSV or JSON.
+
+**Your data will be public.** You commit the file to a public repo, and it's
+served from your live site. Before you commit personal data, keep only the
+column you're mapping, and remove names, places, exact times and anything else
+that identifies you or other people. If that isn't possible, choose public data.
+
+**Name the file `data.csv` (or `data.json`)** and put it beside `sketch.js`.
+Downloads often arrive with names like `Sheet1 - steps.csv`, and GitHub Pages
+treats `Data.csv` and `data.csv` as different files, even when your laptop
+doesn't.
 
 ---
 
@@ -185,11 +196,15 @@ System**.
 
 **`preload()` matters.** Data loading is asynchronous. If you call `loadTable()`
 in `setup()` your sketch will run before the file arrives and fail confusingly.
-Load in `preload()`; p5 waits.
+Load in `preload()`; p5 waits. The current p5js.org reference shows
+`await loadTable(...)` instead: that's p5.js version 2, and in this course's
+version 1.9 it gives you an empty table with no error. Use the
+[p5.js 1.x reference](https://archive.p5js.org/reference/#/p5/loadTable).
 
 **Local files need a server.** Opening `index.html` directly from your hard drive
-will block the data load for security reasons. Use the p5.js Web Editor, VS Code's
-Live Server, or push to GitHub Pages — where your sketch is already published.
+will block the data load for security reasons. Open it with VS Code's Live
+Server (the address starts with `127.0.0.1`), or push to GitHub Pages, where
+your sketch is already published.
 
 **Clean your numbers.** Real data has blanks, footnote markers, thousands
 commas, and text in numeric columns. The template's number check is not
