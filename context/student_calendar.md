@@ -50,7 +50,7 @@ Each due item links to its assignment page.
 | Day | Topic | In class | Due |
 | :--- | :--- | :--- | :--- |
 | **Mon** Jan 18 | *MLK holiday — no class* | | |
-| **Wed** Jan 20 | Intro: a page is not drawn, it is derived | Live build: structure only (HTML), then surface as rules (CSS). Enable GitHub Pages (serve from repo root) and publish. | <span class="chip">LAB 0 assigned</span> |
+| **Wed** Jan 20 | Intro: a page is not drawn, it is derived | Live build: structure only (HTML), then surface as rules (CSS). Copy the course template, enable GitHub Pages (serve from repo root), and publish a first edit from the browser. Bring a laptop and your GitHub login. | <span class="chip">LAB 0 assigned</span> |
 
 Enable Pages once this week. Every lab and project you push afterward is
 automatically live at its own URL.
@@ -59,8 +59,8 @@ automatically live at its own URL.
 
 | Day | Topic | In class | Due |
 | :--- | :--- | :--- | :--- |
-| **Mon** Jan 25 | Motion by rule alone | p5.js animation: `frameCount`, deterministic motion. System Autopsy: Vera Molnár, *Interruptions*, and Sol LeWitt, *Wall Drawing 289*. | <span class="chip chip-key">[LAB 0](../labs/lab_00_structure_surface.html)</span> |
-| **Wed** Jan 27 | Studio | Work session on PROJECT 1. | <span class="chip chip-key">[LAB 1](../labs/lab_01_rule_without_random.html)</span> |
+| **Mon** Jan 25 | Motion by rule alone | Laptop setup: VS Code, Live Server, GitHub Desktop, clone your repo. Then p5.js animation: `frameCount`, deterministic motion. | <span class="chip chip-key">[LAB 0](../labs/lab_00_structure_surface.html)</span> |
+| **Wed** Jan 27 | Studio | System Autopsy: Vera Molnár, *Interruptions*, and Sol LeWitt, *Wall Drawing 289*. Then a work session on PROJECT 1. | <span class="chip chip-key">[LAB 1](../labs/lab_01_rule_without_random.html)</span> |
 
 ### Week 3 (Feb 1–3) — Randomness as Material
 
