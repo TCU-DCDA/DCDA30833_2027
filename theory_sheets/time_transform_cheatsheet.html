@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time & Transformation — Cheat Sheet — DCDA 30833</title>
+  <link rel="stylesheet" href="../assets/assignment.css">
+  <style>:root { --accent: #2f4b9b; }</style>
+</head>
+<body>
+  <div class="accent-band"></div>
+  <div class="sheet">
+    <div class="crumb"><a href="../index.html">DCDA 30833</a> &nbsp;/&nbsp; Theory Sheets</div>
+    <nav class="subnav">
+      <a href="../index.html#schedule">Schedule</a>
+      <a href="../index.html#theory">Theory Sheets</a>
+      <a href="../index.html#decks">Slide Decks</a>
+      <a href="../index.html#resources">Tools &amp; Resources</a>
+    </nav>
+    <div class="content">
+<h1 id="time--transformation">Time &amp; Transformation</h1>
+<p>A p5.js sketch doesn't draw a picture. It runs a rule sixty times a
+second, and whatever you see is what the rule does over time. This sheet
+covers the pieces LAB 1 and PROJECT 1 are built from: the clock, the
+waves, the loop, and the transformations that move the canvas itself.
+None of it uses chance.</p>
+<p>Keep it open beside your sketch from Week 2 on. For the punctuation,
+see <a href="js_for_python_cheatsheet.html">JavaScript for Python
+Programmers</a>.</p>
+<hr />
+<h2 id="1-the-frame-loop">1. The Frame Loop</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">setup</span>() {        <span class="co">// runs once, when the page loads</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">createCanvas</span>(<span class="dv">400</span><span class="op">,</span> <span class="dv">400</span>)<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">draw</span>() {         <span class="co">// runs again every frame, about 60 times a second</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">background</span>(<span class="dv">20</span>)<span class="op">;</span>         <span class="co">// paint over the last frame</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">circle</span>(<span class="dv">200</span><span class="op">,</span> <span class="dv">200</span><span class="op">,</span> <span class="dv">80</span>)<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<ul>
+<li><strong>You never call <code>setup()</code> or
+<code>draw()</code>.</strong> p5.js calls them. There is no
+<code>main</code>.</li>
+<li><strong><code>background()</code> erases.</strong> Leave it out and
+every frame paints over the last one: a smear, or a trail, if you want
+one.</li>
+<li><strong>Save to see a change.</strong> Live Server reloads the page
+only when the file is saved. In VS Code, an unsaved file shows a dot on
+its tab.</li>
+</ul>
+<hr />
+<h2 id="2-where-things-are">2. Where Things Are</h2>
+<ul>
+<li>The origin, <code>(0, 0)</code>, is the <strong>top-left
+corner</strong>. <code>x</code> grows to the right and <code>y</code>
+grows <strong>down</strong>.</li>
+<li><code>width</code> and <code>height</code> are the canvas size, so
+<code>(width / 2, height / 2)</code> is the center.</li>
+<li><code>circle(x, y, d)</code> is drawn from its center.
+<code>rect(x, y, w, h)</code> is drawn from its top-left corner unless
+you put <code>rectMode(CENTER)</code> in <code>setup()</code>, as the
+LAB 1 starter does; then rectangles are drawn from their center
+too.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A gray, from 0 (black) to 255 (white)</td>
+<td><code>fill(240);</code> or <code>background(20);</code></td>
+</tr>
+<tr>
+<td>Red, green, blue, each 0–255</td>
+<td><code>fill(255, 120, 0);</code></td>
+</tr>
+<tr>
+<td>No outline / no fill</td>
+<td><code>noStroke();</code> / <code>noFill();</code></td>
+</tr>
+<tr>
+<td>Outline color and thickness</td>
+<td><code>stroke(200); strokeWeight(2);</code></td>
+</tr>
+</tbody>
+</table>
+<p>Colors and outlines stay set until you change them, for every shape
+that follows.</p>
+<hr />
+<h2 id="3-the-clock-framecount">3. The Clock:
+<code>frameCount</code></h2>
+<p><code>frameCount</code> is the number of frames drawn so far: 1, 2,
+3, and up, forever. Anything that reads it changes over time.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">circle</span>(frameCount<span class="op">,</span> <span class="dv">200</span><span class="op">,</span> <span class="dv">40</span>)<span class="op">;</span>   <span class="co">// slides right, and leaves the canvas forever</span></span></code></pre></div>
+<p><strong>Scale it before you use it.</strong> Raw
+<code>frameCount</code> climbs by 60 every second, which is too fast for
+most rules. The LAB 1 starter makes a slower clock:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> t <span class="op">=</span> frameCount <span class="op">*</span> <span class="fl">0.02</span><span class="op">;</span>     <span class="co">// climbs by about 1.2 every second</span></span></code></pre></div>
+<p>Change <code>0.02</code> and you change the tempo of everything that
+reads <code>t</code>. A rate is a temperament: <code>0.005</code> is
+patient, <code>0.1</code> is frantic.</p>
+<p><strong>Make it repeat with <code>%</code>.</strong> <code>%</code>
+gives the remainder after dividing, so <code>frameCount % 120</code>
+counts 0 to 119, then starts over.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">circle</span>(frameCount <span class="op">%</span> width<span class="op">,</span> <span class="dv">200</span><span class="op">,</span> <span class="dv">40</span>)<span class="op">;</span>   <span class="co">// crosses, then returns to the left</span></span></code></pre></div>
+<hr />
+<h2 id="4-waves-sin-and-cos">4. Waves: <code>sin()</code> and
+<code>cos()</code></h2>
+<p><code>sin(t)</code> swings smoothly between <strong>−1 and
+1</strong>, forever, as <code>t</code> climbs. Scale and shift it to get
+the range you want:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> d <span class="op">=</span> <span class="dv">80</span> <span class="op">+</span> <span class="dv">40</span> <span class="op">*</span> <span class="fu">sin</span>(t)<span class="op">;</span>   <span class="co">// 80 ± 40, so between 40 and 120</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">circle</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> d)<span class="op">;</span>            <span class="co">// a circle that breathes</span></span></code></pre></div>
+<p>The pattern is always <strong>center + amount × sin(t)</strong>.</p>
+<ul>
+<li><strong>Speed:</strong> <code>sin(t * 3)</code> swings three times
+as fast.</li>
+<li><strong>Offset:</strong> <code>sin(t + 1)</code> is the same wave, a
+little ahead. Give each shape a different offset and they stop moving
+together (see section 5).</li>
+<li><strong><code>cos(t)</code></strong> is the same wave, a quarter
+turn behind <code>sin(t)</code>. Used together they trace a circle:</li>
+</ul>
+<div class="sourceCode" id="cb6"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> x <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> <span class="fu">cos</span>(t)<span class="op">;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> y <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> <span class="fu">sin</span>(t)<span class="op">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">circle</span>(x<span class="op">,</span> y<span class="op">,</span> <span class="dv">20</span>)<span class="op">;</span>           <span class="co">// orbits the origin at a distance of 100</span></span></code></pre></div>
+<p>(Because <code>y</code> counts down, it orbits clockwise.)</p>
+<hr />
+<h2 id="5-repetition-for-loops">5. Repetition: <code>for</code>
+Loops</h2>
+<div class="sourceCode" id="cb7"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">9</span><span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// runs 9 times, with i = 0, 1, 2 ... 8</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>In Python this is <code>for i in range(9):</code>. Read it as
+<em>start <code>i</code> at 0; keep going while <code>i &lt; 9</code>;
+add one each pass.</em></p>
+<p><strong>One rule plus an offset</strong> is the move behind most of
+LAB 1:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">9</span><span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> x <span class="op">=</span> (i <span class="op">-</span> <span class="dv">4</span>) <span class="op">*</span> <span class="dv">40</span><span class="op">;</span>               <span class="co">// nine positions, centered on 0</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> d <span class="op">=</span> <span class="dv">20</span> <span class="op">+</span> <span class="dv">15</span> <span class="op">*</span> <span class="fu">sin</span>(t <span class="op">+</span> i <span class="op">*</span> <span class="fl">0.5</span>)<span class="op">;</span> <span class="co">// the same rule, a little later each time</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">circle</span>(x<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> d)<span class="op">;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Every circle follows the same rule, and a wave runs across the row.
+No line of the code describes a wave.</p>
+<p><strong>A grid is a loop inside a loop:</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">let</span> row <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> row <span class="op">&lt;</span> <span class="dv">5</span><span class="op">;</span> row<span class="op">++</span>) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> col <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> col <span class="op">&lt;</span> <span class="dv">5</span><span class="op">;</span> col<span class="op">++</span>) {</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> x <span class="op">=</span> (col <span class="op">-</span> <span class="dv">2</span>) <span class="op">*</span> <span class="dv">60</span><span class="op">;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> y <span class="op">=</span> (row <span class="op">-</span> <span class="dv">2</span>) <span class="op">*</span> <span class="dv">60</span><span class="op">;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">circle</span>(x<span class="op">,</span> y<span class="op">,</span> <span class="dv">20</span> <span class="op">+</span> <span class="dv">10</span> <span class="op">*</span> <span class="fu">sin</span>(t <span class="op">+</span> row <span class="op">+</span> col))<span class="op">;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<hr />
+<h2 id="6-transformation-moving-the-canvas-not-the-shape">6.
+Transformation: Moving the Canvas, Not the Shape</h2>
+<p><code>translate()</code>, <code>rotate()</code> and
+<code>scale()</code> don't move a shape. They move the
+<strong>coordinate system</strong>, and every shape drawn afterward
+lands in the moved system.</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">translate</span>(width <span class="op">/</span> <span class="dv">2</span><span class="op">,</span> height <span class="op">/</span> <span class="dv">2</span>)<span class="op">;</span>   <span class="co">// (0, 0) is now the center of the canvas</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">circle</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">80</span>)<span class="op">;</span>                   <span class="co">// so this circle is centered</span></span></code></pre></div>
+<p>After <code>translate()</code>, negative coordinates are normal:
+<code>(-100, 0)</code> is 100 to the left of the new origin.</p>
+<p><strong><code>rotate()</code> turns the whole coordinate
+system</strong> around the current origin:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">translate</span>(width <span class="op">/</span> <span class="dv">2</span><span class="op">,</span> height <span class="op">/</span> <span class="dv">2</span>)<span class="op">;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rotate</span>(t)<span class="op">;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">circle</span>(<span class="dv">100</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">20</span>)<span class="op">;</span>   <span class="co">// &quot;100 to the right&quot; keeps turning, so the circle orbits</span></span></code></pre></div>
+<ul>
+<li><strong><code>rotate()</code> takes radians, not degrees.</strong> A
+full turn is <code>TWO_PI</code>, about 6.28.
+<code>rotate(frameCount)</code> turns a whole radian (about 57°) every
+frame, a blur. Use a scaled clock: <code>rotate(t)</code> or
+<code>rotate(t * 0.5)</code>.</li>
+<li><strong><code>scale(s)</code></strong> multiplies sizes:
+<code>scale(2)</code> doubles everything after it, outlines included.
+<code>scale(1 + 0.2 * sin(t))</code> makes the whole drawing
+breathe.</li>
+<li><strong>Order matters.</strong> <code>translate()</code> then
+<code>rotate()</code> spins a shape in place at its new spot.
+<code>rotate()</code> then <code>translate()</code> swings it around the
+old origin.</li>
+</ul>
+<p><strong>Transformations add up within a frame, then reset.</strong>
+Two <code>rotate(0.1)</code> calls in a row turn by <code>0.2</code>.
+But every time <code>draw()</code> starts over, the coordinate system is
+back to normal, so <code>rotate(t)</code> doesn't speed up frame after
+frame; it's <code>t</code> that grows.</p>
+<hr />
+<h2 id="7-push-and-pop-transforming-one-thing-at-a-time">7.
+<code>push()</code> and <code>pop()</code>: Transforming One Thing at a
+Time</h2>
+<p>Rotate inside a loop and every shape after the first is affected by
+all the rotations before it. <code>push()</code> saves the coordinate
+system; <code>pop()</code> puts it back.</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode js"><code class="sourceCode javascript"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">translate</span>(width <span class="op">/</span> <span class="dv">2</span><span class="op">,</span> height <span class="op">/</span> <span class="dv">2</span>)<span class="op">;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">9</span><span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">push</span>()<span class="op">;</span>                        <span class="co">// save</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">translate</span>((i <span class="op">-</span> <span class="dv">4</span>) <span class="op">*</span> <span class="dv">40</span><span class="op">,</span> <span class="dv">0</span>)<span class="op">;</span>    <span class="co">// move to this shape&#39;s spot</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rotate</span>(t <span class="op">+</span> i <span class="op">*</span> <span class="fl">0.3</span>)<span class="op">;</span>           <span class="co">// turn around its own center</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rect</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">25</span><span class="op">,</span> <span class="dv">25</span>)<span class="op">;</span>            <span class="co">// with rectMode(CENTER) in setup()</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pop</span>()<span class="op">;</span>                         <span class="co">// restore, ready for the next one</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Every <code>push()</code> needs a <code>pop()</code>, like braces.
+Without them, the row would swing around the center as one piece.</p>
+<hr />
+<h2 id="8-when-it-breaks">8. When It Breaks</h2>
+<p>Open the browser console: F12, or right-click → <em>Inspect</em> →
+<strong>Console</strong>. It names the error and the line.</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Usually means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A blank page, and <code>circel is not defined</code> (or
+similar)</td>
+<td>A misspelled function name. Case matters: <code>frameCount</code>,
+not <code>framecount</code></td>
+</tr>
+<tr>
+<td>Everything spins in a blur</td>
+<td><code>rotate(frameCount)</code>: scale the clock first</td>
+</tr>
+<tr>
+<td>Shapes stuck in the top-left corner</td>
+<td><code>translate()</code> is missing, or comes after the shapes</td>
+</tr>
+<tr>
+<td>The whole row swings instead of each shape turning</td>
+<td>Missing <code>push()</code> / <code>pop()</code> around each
+shape</td>
+</tr>
+<tr>
+<td>A smear instead of motion</td>
+<td><code>background()</code> is missing from <code>draw()</code>, or
+it's in <code>setup()</code></td>
+</tr>
+<tr>
+<td>Your change doesn't show</td>
+<td>The file isn't saved, or you're looking at the live URL before
+pushing</td>
+</tr>
+</tbody>
+</table>
+<p>The <a
+href="js_for_python_cheatsheet.html#9-when-it-breaks">JavaScript for
+Python Programmers</a> sheet covers the syntax errors.</p>
+<hr />
+<p>See also the <a href="https://archive.p5js.org/reference/">p5.js 1.x
+reference</a> for every function here. (The course uses p5.js 1.9; the
+current p5js.org reference describes version 2.)</p>
+    </div>
+    <div class="sheet-footer">
+      DCDA 30833 — Creative Coding for the Humanities · <a href="../index.html">Back to schedule</a>
+    </div>
+  </div>
+</body>
+</html>

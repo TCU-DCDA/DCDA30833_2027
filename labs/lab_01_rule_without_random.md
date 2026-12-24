@@ -27,6 +27,11 @@ URL a minute later.
 sheet first. p5.js is JavaScript: the logic you already know carries over, and
 the sheet translates the punctuation.
 
+**Everything this lab uses** --- `frameCount`, `sin()`, loops, `translate()`,
+`rotate()`, `push()` and `pop()` --- is on the
+[Time & Transformation cheat sheet](../theory_sheets/time_transform_cheatsheet.html),
+with the examples from Monday's session.
+
 ------------------------------------------------------------------------
 
 ## Purpose
@@ -53,8 +58,12 @@ You **may use**:
 -   `for` loops
 -   `sin()` and `cos()`
 -   `frameCount`
--   `translate()`, `rotate()`, `scale()`
--   arithmetic operators
+-   `translate()`, `rotate()`, `scale()`, with `push()` and `pop()`
+    around them
+-   loops inside loops (for grids)
+-   arithmetic operators, including `%`
+-   color and shape functions: `fill()`, `stroke()`, `circle()`, `rect()`,
+    and the rest
 
 You **may not use**:
 
