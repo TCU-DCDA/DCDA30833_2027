@@ -102,9 +102,11 @@ research.
 - **iPads and Chromebooks:** These devices are not supported in this course. If
   an iPad or Chromebook is your only computer, contact the instructor to make
   alternative arrangements.
-- **Software:** All free — the [p5.js Web Editor](https://editor.p5js.org/),
-  Visual Studio Code (with the Live Server extension), Git (or GitHub
-  Desktop), and a GitHub account. There are no software costs for this course.
+- **Software:** All free — Visual Studio Code (with the Live Server
+  extension), GitHub Desktop (or Git), and a GitHub account. In Week 1 you need
+  only a browser; we install the rest together in Week 2. All coursework is
+  built in your own repo and published from it, not in the p5.js Web Editor.
+  There are no software costs for this course.
   The course uses p5.js version 1.9; look things up in the
   [p5.js 1.x reference](https://archive.p5js.org/reference/), because the current p5js.org reference
   describes version 2, which loads files differently.
