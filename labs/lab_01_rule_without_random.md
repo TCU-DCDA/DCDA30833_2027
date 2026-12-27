@@ -108,7 +108,7 @@ function draw() {
 
 ## Reflection (3--5 Sentences)
 
-Answer briefly:
+Answer briefly, in `reflection.md`:
 
 1.  What rule or formula controlled your system?
 2.  What surprised you about the resulting behavior?
