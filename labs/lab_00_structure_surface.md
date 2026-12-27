@@ -90,8 +90,12 @@ Create a simple HTML page that represents *something about you* using
     -   grouping
     -   containment
 
-Think in terms of: - layers - categories - relationships - emphasis
-through nesting
+Think in terms of:
+
+-   layers
+-   categories
+-   relationships
+-   emphasis through nesting
 
 This is a **portrait built from structure**, not appearance.
 
@@ -128,7 +132,11 @@ Answer briefly, in `reflection.md`:
 
 ## What This Lab Prepares You For
 
-Next week, you will: - Add **time** - Add **motion** - Add **behavior**
+Next week, you will:
+
+-   Add **time**
+-   Add **motion**
+-   Add **behavior**
 
 This lab proves you already know how to build expressive systems before
 JavaScript enters the picture.
