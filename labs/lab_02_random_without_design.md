@@ -14,7 +14,8 @@
 folder, make a new folder named `lab-02-random-without-design/`. Copy Lab 1's
 `index.html` into it and change the page title. Then add two new files:
 `sketch.js`, where you paste the starter template below, and `reflection.md`,
-for your reflection answers. The
+for your reflection answers. Finally, add a link to the new lab in
+`labs/index.html`, below the line for Lab 1. The
 [weekly lab workflow](../context/github_classroom_structure.html#weekly-lab-workflow)
 has the full steps.
 
