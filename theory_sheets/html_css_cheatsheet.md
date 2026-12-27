@@ -11,7 +11,7 @@ inside an HTML page, so this is the floor the rest of the course stands on.
 
 | | HTML | CSS |
 |---|---|---|
-| Answers | What is this, and what contains it? | How should things like this behave? |
+| Answers | What is this, and what contains it? | How should everything of this kind look? |
 | Made of | Elements nested inside elements | Rules matched to elements |
 | Lives in | `index.html` | `style.css` |
 | Without the other | A plain, flush-left page | Rules with nothing to act on |
