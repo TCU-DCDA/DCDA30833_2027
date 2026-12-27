@@ -162,6 +162,24 @@ content  → the text
 .group { padding: 1rem; margin-bottom: 2rem; border-left: 2px solid #999; }
 ```
 
+### Side by side (optional)
+Blocks stack by default. To set them next to each other, put the rule on the
+**parent**:
+
+```css
+.pair { display: flex; gap: 1rem; }
+```
+
+```html
+<div class="pair">
+  <div>work</div>
+  <div>school</div>
+</div>
+```
+
+Only the direct children of `.pair` line up. Anything nested deeper still
+stacks.
+
 ### Type
 ```css
 p { font-family: Georgia, serif; font-size: 1.1rem; line-height: 1.6;
