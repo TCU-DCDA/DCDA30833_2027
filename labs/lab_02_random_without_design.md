@@ -8,6 +8,18 @@
 
 ---
 
+## Before You Start
+
+**This is the first lab without a starter folder.** In your repo's `labs/`
+folder, make a new folder named `lab-02-random-without-design/`. Copy Lab 1's
+`index.html` into it and change the page title. Then add two new files:
+`sketch.js`, where you paste the starter template below, and `reflection.md`,
+for your reflection answers. The
+[weekly lab workflow](../context/github_classroom_structure.html#weekly-lab-workflow)
+has the full steps.
+
+---
+
 ## Purpose
 
 This lab explores the opposite extreme of Lab 1. Where Lab 1 was **all rule and no chance**, this lab is **all chance and no rule**.
@@ -76,7 +88,7 @@ function draw() {
 
 ## Reflection (3–5 Sentences)
 
-Answer briefly:
+Answer briefly, in `reflection.md`:
 
 1.  How does this "pure randomness" feel compared to the "pure rules" of Lab 1?
 2.  What is frustrating or limiting about having no control over the composition?
